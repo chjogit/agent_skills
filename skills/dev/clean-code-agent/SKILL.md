@@ -1,14 +1,69 @@
 ---
 name: clean-code-agent
-description: Write maintainable, readable, and intentional code. Prefer clarity over cleverness. Explicit error handling and clear naming.
+description: 코드를 새로 쓰거나 리팩터링·리뷰할 때 사용. 이름이 의도를 말하게, 함수는 한 가지 일만, 실패는 조용히 삼키지 않게 고치고, code_health.py로 긴 함수·깊은 중첩·조용한 실패를 잡은 뒤 code_health.py same으로 리팩터링 전후 동작이 같은지 확인한다.
 license: MIT
 ---
 
 # Clean Code Agent
 
-## Principles
-- Names reveal intent.
-- Functions do one thing.
-- Explicit error handling (no silent failures).
-- Prefer boring, well-understood solutions.
-- Tests describe behavior, not implementation.
+읽는 사람이 다음에 무엇이 일어날지 맞힐 수 있는 코드를 쓴다. 영리함보다 지루하고 잘 알려진 방법을 고른다.
+
+**고정할 것**: 외부 동작(입력 → 출력, 종료 코드), 공개 인터페이스, 오류를 드러내는 방식.
+**변수로 둘 것**: 내부 구조, 함수 나누기, 이름, 자료구조.
+
+## 원칙
+
+| 원칙 | 구체적으로 |
+|---|---|
+| 이름이 의도를 말한다 | 함수는 무엇을 돌려주는지(`paid_revenue`), 변수는 무엇을 담는지(`order_subtotal`). `data`, `tmp`, `proc`, `do_*`, 루프 밖 한 글자 금지 |
+| 함수는 한 가지 일 | 40줄 안쪽. 단계가 여러 개면 단계마다 함수 |
+| 얕게 | 조건·반복 중첩 3단계까지. 조기 반환(`if not x: return`), 안쪽 반복은 함수로 |
+| 실패는 드러낸다 | `except:` 금지. 예상한 예외만 이름으로 잡고, 무시하면 `# 왜 안전한지`를 적는다. 사용자에게 영향이 있으면 로그나 경고를 남긴다 |
+| 숫자에 이름을 | 할인율, 한도, 시간 같은 값은 상수나 표 한 곳에(`COUPON_RATE = {...}`) |
+| 지루한 해법 | 표준 라이브러리 → 널리 쓰는 라이브러리 → 직접 구현 순서 |
+| 테스트는 행동을 | 구현을 따라 쓰지 않는다(`robust-testing`) |
+
+## 절차
+
+### 새로 쓸 때
+1. 함수 이름과 시그니처부터 쓴다. 이름만 읽어도 흐름이 보여야 한다.
+2. 실패 경로를 먼저 정한다: 어떤 입력이 잘못될 수 있고, 그때 무엇을 하는가(거부, 기본값 + 경고, 예외).
+3. 쓴 뒤 `code_health.py`를 돌려 FAIL을 고친다.
+
+### 리팩터링할 때
+1. **동작을 고정한다**: 고치기 전 코드를 실행하는 명령을 정한다(대표 입력 몇 개). 테스트가 있으면 테스트 명령.
+2. 한 번에 하나씩 바꾼다: 이름 → 함수 추출 → 중첩 줄이기 → 숫자에 이름.
+3. 바꿀 때마다 확인한다:
+   ```bash
+   python scripts/code_health.py same "python old.py input.json" "python new.py input.json"
+   ```
+   stdout과 종료 코드가 같아야 한다. stderr의 새 경고는 의도한 것인지 확인한다(예: 전에는 조용히 넘어가던 잘못된 쿠폰을 이제 경고).
+4. 동작을 **일부러** 바꿔야 하면(버그 수정) 리팩터링과 다른 커밋으로 나눈다.
+
+### 리뷰할 때
+`code_health.py`의 FAIL·WARN을 먼저 보고, 남은 판단(경계가 맞는가, 이름이 도메인 용어와 맞는가)만 사람이 본다.
+
+## 의도 이탈 제거
+
+- 받는 사람이 보는 것은 코드가 아니라 **동작**이다. 리팩터링 뒤 실제 입력으로 돌려 출력을 눈으로 본다.
+- 요청하지 않은 변경(포맷 전체 변경, 관련 없는 파일 수정, 새 의존성)은 이탈이다. 되돌리거나 따로 제안한다.
+- 사람이 먼저 찾은 문제면 그 종류를 잡는 규칙을 `code_health.py`에 더한다.
+
+## 검사
+
+```bash
+python scripts/code_health.py <파일.py | 폴더> [--max-lines 40] [--max-depth 3] [--max-args 5]
+python scripts/code_health.py same "<전 명령>" "<후 명령>" [--runs 3]
+```
+
+| 항목 | 판정 |
+|---|---|
+| `except:` (bare) | FAIL |
+| `except Exception` 후 `pass`·`continue`만 | FAIL (이유 주석이 있으면 WARN) |
+| 이름 붙은 예외를 이유 없이 무시 | WARN |
+| 함수 80줄 초과 / 40줄 초과 | FAIL / WARN |
+| 중첩 5단계 이상 / 4단계 | FAIL / WARN |
+| 매개변수 6개 이상, 모호한 이름, 이름 없는 숫자 3개 이상 | WARN |
+| `same`: stdout 또는 종료 코드가 달라짐 | FAIL |
+
+Python을 읽는다(AST). 다른 언어는 같은 원칙으로 사람이 보고, `same`은 언어와 상관없이 쓸 수 있다.

@@ -20,7 +20,7 @@
 ```console
 $ python3 scripts/verify.py run --cmd "python3 -m unittest discover -s examples/before" --out examples/before/verification.md
 FAIL  (0.1s)  python3 -m unittest discover -s examples/before
-report: ./examples/before/verification.md  (fill the empty sections before reporting done)
+report: ./examples/before/verification.md  (fill it, then: python verify.py check examples/before/verification.md)
 ```
 
 → exit **1**
@@ -38,14 +38,21 @@ FAILED (failures=2)
 
 ### 적용 후: 검사를 돌린 뒤의 보고
 
-고친 뒤 같은 테스트를 다시 돌려 통과를 확인했다. 명령, exit code, 출력이 verification.md에 남는다.
+고친 뒤 같은 테스트를 다시 돌려 통과를 확인했다. 보고서에는 요청 원문, 받는 사람이 보는 결과물, 그 안의 의도 이탈과 처리가 남고, check가 빈칸을 막는다.
 
-예제: [`examples/after/price.py`](examples/after/price.py)
+예제: [`examples/after/price.py`](examples/after/price.py), [`examples/after/report.md`](examples/after/report.md)
 
 ```console
 $ python3 scripts/verify.py run --cmd "python3 -m unittest discover -s examples/after" --out examples/after/verification.md
 PASS  (0.1s)  python3 -m unittest discover -s examples/after
-report: ./examples/after/verification.md  (fill the empty sections before reporting done)
+report: ./examples/after/verification.md  (fill it, then: python verify.py check examples/after/verification.md)
+```
+
+→ exit **0**
+
+```console
+$ python3 scripts/verify.py check examples/after/report.md
+result: PASS (0 fail)  examples/after/report.md
 ```
 
 → exit **0**
@@ -54,7 +61,7 @@ report: ./examples/after/verification.md  (fill the empty sections before report
 
 - '잘 동작합니다'라는 말 대신 exit code와 출력이 증거로 남는다.
 - 파이썬 round()의 은행가 반올림(28,050 → 28,000)이 테스트로 드러났다.
-- 보고서에는 '검증하지 못한 것'과 '열린 위험' 칸이 있다. 채우기 전에는 완료라고 하지 않는다.
+- 의도 이탈: 받는 사람이 보는 값(28100.0원)까지 확인해 없앴다. 처리하지 않은 이탈이나 빈칸이 남은 보고서는 check가 exit 1로 막는다.
 
 ### 직접 비교하기
 
@@ -65,6 +72,7 @@ cd skills/test/independent-verification
 python3 scripts/verify.py run --cmd "python3 -m unittest discover -s examples/before" --out examples/before/verification.md
 python3 -m unittest discover -s examples/before 2>&1 | grep -E '^(FAIL|AssertionError)'
 python3 scripts/verify.py run --cmd "python3 -m unittest discover -s examples/after" --out examples/after/verification.md
+python3 scripts/verify.py check examples/after/report.md
 ```
 
 ## 설치

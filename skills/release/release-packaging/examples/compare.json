@@ -1,0 +1,43 @@
+{
+ "scenario": "WarmSaturator 1.3.0을 빌드해서 판매 페이지에 올려 줘.",
+ "before": {
+  "title": "손으로 올린 릴리스",
+  "desc": "package.json과 CMake만 1.3.0으로 올리고 빌드했다. 설치 프로그램 스크립트와 앱 안의 버전은 1.2.0 그대로, 변경 기록도 없다. 압축 파일에는 .env와 개발 PC 경로가 들어갔다.",
+  "show": [
+   {
+    "file": "examples/before/CHANGELOG.md"
+   },
+   {
+    "file": "examples/before/installer/WarmSaturator.iss",
+    "lines": 2
+   }
+  ],
+  "run": [
+   "python3 examples/make_examples.py > /dev/null && python3 scripts/release_check.py examples/before --version 1.3.0 --install-cmd \"unzip -q {artifact} -d {tmp} && python3 {tmp}/app/main.py --version\""
+  ]
+ },
+ "after": {
+  "title": "한 곳에서 올리고 검사한 릴리스",
+  "desc": "모든 버전이 1.3.0, 변경 기록에 추가·수정·알려진 문제, 파일 이름에 버전, 서명한 뒤 만든 SHA256SUMS. 압축 파일을 풀어 실행하면 1.3.0이라고 답한다.",
+  "show": [
+   {
+    "file": "examples/after/CHANGELOG.md",
+    "lines": 11
+   }
+  ],
+  "run": [
+   "python3 scripts/release_check.py examples/after --version 1.3.0 --install-cmd \"unzip -q {artifact} -d {tmp} && python3 {tmp}/app/main.py --version\""
+  ]
+ },
+ "changes": [
+  "버전이 다섯 곳에서 1.3.0으로 같아졌다. 전에는 설치 스크립트, 앱 코드, 실행 파일이 1.2.0이었다.",
+  "압축을 풀어 실행하면 1.3.0이라고 답한다. 전에는 새 버전을 판다고 하고 옛 버전이 설치됐다.",
+  "압축 파일에서 .env(키 문자열), 개발 PC 경로, .DS_Store, __pycache__가 빠지고 LICENSE가 들어갔다.",
+  "파일 이름에 버전이 붙고, SHA256SUMS로 고객이 내려받은 파일을 확인할 수 있다. 설치 파일은 서명 테이블을 갖는다(예제 파일은 헤더만 있는 시험용)."
+ ],
+ "max_lines": 13,
+ "cleanup": [
+  "examples/before/dist",
+  "examples/after/dist"
+ ]
+}

@@ -103,7 +103,7 @@ def main():
             n = len(open(claude, encoding="utf-8").read().splitlines())
             if n > 50:
                 fails.append(f"{claude} is {n} lines; keep the root map near 40 and point to detail docs")
-        except FileNotFoundError:
+        except FileNotFoundError:  # no CLAUDE.md in this project: nothing to size-check
             pass
         open_done = sum(1 for l in real if l.strip().startswith("- [ ]"))
         print(f"done-when: {len(real) - open_done}/{len(real)} checked")

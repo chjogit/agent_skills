@@ -8,6 +8,8 @@ For every skills/<category>/<skill>/examples/compare.json it
   2. renders the shown material (code excerpt, page screenshot, Mermaid, Blender preview, waveform, image),
   3. draws one comparison card twice: docs/compare-wide.png (side by side) and docs/compare-narrow.png (stacked),
   4. writes README.md: a <picture> that picks the narrow card on small screens, then the same comparison as text.
+Screenshots are taken after entrance animations finish, and every page screenshot and card is checked for glyphs
+cut off by overflow boxes (anti-ui-slop-pro's clipped-text check); any hit makes the build exit 1.
 
 compare.json
 {
@@ -29,6 +31,7 @@ import html, json, os, re, shutil, subprocess, sys, tempfile
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 HERE = os.path.dirname(os.path.abspath(__file__))
 TMP = tempfile.mkdtemp(prefix="before-after-")
+CLIPPED, PROBLEMS = None, []   # set in main(): pixel check for cut-off glyphs, and what it found
 WIDE, NARROW = 1040, 400
 REPO = "chjogit/agent_skills"  # GitHub owner/repo used in the install command
 
@@ -95,7 +98,15 @@ def render_items(items, skill_dir, page, tag):
             page.set_viewport_size({"width": w, "height": h})
             page.goto("file://" + os.path.join(skill_dir, it["shot"]))
             page.wait_for_timeout(300)
-            page.screenshot(path=png)
+            # wait for entrance animations (line reveals etc.) to finish, so nothing is captured half-way
+            page.evaluate("""() => Promise.race([
+              Promise.all(document.getAnimations().filter(a => a.effect && a.effect.getTiming().iterations !== Infinity).map(a => a.finished.catch(() => {}))),
+              new Promise(r => setTimeout(r, 4000))])""")
+            page.wait_for_timeout(200)
+            if CLIPPED:
+                cut, _ = CLIPPED(page)
+                PROBLEMS.extend(f"{it['shot']} @{w}: clipped text {c}" for c in cut)
+            page.screenshot(path=png, animations="disabled")
             out.append(("img", it["shot"], png))
         elif "mermaid" in it:
             src = open(os.path.join(skill_dir, it["mermaid"]), encoding="utf-8").read()
@@ -276,8 +287,22 @@ def readme(meta, rel, spec, results, skill_dir):
     return "\n".join(L)
 
 
+def clip_checker():
+    """Reuse anti-ui-slop-pro's pixel check for glyphs cut off by overflow boxes (None if that skill is absent)."""
+    import importlib.util
+    path = os.path.join(ROOT, "skills", "ui", "anti-ui-slop-pro", "scripts", "render.py")
+    if not os.path.isfile(path):
+        return None
+    spec = importlib.util.spec_from_file_location("render_check", path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod.clipped_text
+
+
 def main():
     from playwright.sync_api import sync_playwright
+    global CLIPPED
+    CLIPPED = clip_checker()
 
     only = set(sys.argv[1:])
     specs = []
@@ -301,6 +326,14 @@ def main():
             for f in spec.get("cleanup", []):
                 fp = os.path.join(d, f)
                 shutil.rmtree(fp) if os.path.isdir(fp) else (os.path.exists(fp) and os.remove(fp))
+            # claims must match what the reader sees: every decimal number in "changes" has to appear in an output or shown file
+            seen = "\n".join("\n".join(r["lines"]) for s_ in results.values() for r in s_)
+            seen += "\n".join(open(os.path.join(d, it["file"]), encoding="utf-8").read()
+                              for s_ in ("before", "after") for it in spec[s_].get("show", []) if "file" in it)
+            for ch in spec.get("changes", []):
+                for num in re.findall(r"(?<![\d.])\d+\.\d+(?![\d.])", ch):
+                    if num not in seen:
+                        PROBLEMS.append(f"{rel}: '달라진 점' says {num}, which no output or shown file contains: '{ch[:60]}'")
             items = {s: render_items(spec[s].get("show", []), d, shot_page, f"{os.path.basename(d)}-{s}") for s in ("before", "after")}
             ml = spec.get("max_lines", 14)
             doc = card(meta.get("name", os.path.basename(d)), spec,
@@ -313,6 +346,12 @@ def main():
                 pg = browser.new_page(viewport={"width": width, "height": 600}, device_scale_factor=2)
                 pg.goto("file://" + page_file)
                 pg.wait_for_load_state("networkidle")
+                if CLIPPED:
+                    for y in range(0, pg.evaluate("document.documentElement.scrollHeight"), 600):
+                        pg.evaluate(f"scrollTo(0, {y})")
+                        cut, _ = CLIPPED(pg)
+                        PROBLEMS.extend(f"{rel} card @{width}: clipped text {c}" for c in cut)
+                    pg.evaluate("scrollTo(0, 0)")
                 png = os.path.join(d, "docs", out)
                 pg.screenshot(path=png, full_page=True)
                 shrink(png)
@@ -322,6 +361,11 @@ def main():
             print(f"{rel}: README.md + docs/compare-*.png  (exit {codes})")
         browser.close()
     shutil.rmtree(TMP, ignore_errors=True)
+    # what the reader will see must match what was meant: stop on cut-off text in any card or screenshot
+    for p in dict.fromkeys(PROBLEMS):
+        print(f"[FAIL] {p}")
+    if PROBLEMS:
+        sys.exit(1)
 
 
 if __name__ == "__main__":

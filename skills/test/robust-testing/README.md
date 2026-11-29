@@ -31,7 +31,7 @@ findings: 4
 ```console
 $ cd examples && python3 -m pytest -q before
 ...                                                                      [100%]
-3 passed in 0.51s
+3 passed in 0.52s
 ```
 
 → exit **0**

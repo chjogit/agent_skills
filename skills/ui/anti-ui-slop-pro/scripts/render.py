@@ -6,6 +6,9 @@ Writes <out>/<width>-fold.png and <width>-full.png (state shots as state-<name>-
 <out>/render-report.json, then prints FAIL/WARN lines. Checks:
   overflow     page scrolls sideways, or an element sticks out of the viewport
   text-spill   text wider than its box (clipped or spilling)
+  clipped-text glyph ink cut off by an overflow: hidden/clip box once animations have finished (pixel compare with
+               clipping turned off; ellipsis, line-clamp and [data-truncate] count as intended). 1440 and 390.
+Every screenshot is taken after finite animations have finished, so no half-drawn entrance is captured.
   long-value   the same after every e-mail on the page is replaced by a 64-character one (390 only)
   broken-img   an <img> that did not load; empty-visual: an img/video/canvas drawn at 0 size
   hero-fold    h1 and the primary action not both inside the first screen at 1440x900 and 1280x800
@@ -31,6 +34,79 @@ import functools, http.server, json, os, sys, threading
 from urllib.parse import quote
 
 from playwright.sync_api import sync_playwright
+
+SETTLE_JS = """() => {
+  for (const a of document.getAnimations()) {
+    const t = a.effect && a.effect.getTiming();
+    if (t && t.iterations !== Infinity) { try { a.finish(); } catch (e) {} }
+  }
+}"""
+
+FREEZE_JS = """(on) => {
+  let s = document.getElementById('__freeze');
+  if (on && !s) { s = document.createElement('style'); s.id = '__freeze'; s.textContent = 'canvas, video, iframe { visibility: hidden !important; } *, *::before, *::after { caret-color: transparent !important; }'; document.head.appendChild(s); }
+  if (!on && s) s.remove();
+  for (const a of document.getAnimations()) { const t = a.effect && a.effect.getTiming(); if (t && t.iterations === Infinity) { try { on ? a.pause() : a.play(); } catch (e) {} } }
+}"""
+
+CLIPPERS_JS = """() => {
+  const out = [], meant = [];
+  document.querySelectorAll('[data-clipcheck]').forEach(e => e.removeAttribute('data-clipcheck'));
+  for (const el of document.querySelectorAll('body *')) {
+    const cs = getComputedStyle(el);
+    if (!/hidden|clip/.test(cs.overflowX + ' ' + cs.overflowY)) continue;
+    const text = (el.innerText || '').trim();
+    if (!text) continue;
+    const r = el.getBoundingClientRect();
+    if (r.width < 2 || r.height < 2 || r.bottom <= 0 || r.top >= innerHeight || r.right <= 0 || r.left >= innerWidth) continue;
+    let o = 1, n = el; while (n && n !== document.documentElement) { const c = getComputedStyle(n); if (c.visibility === 'hidden' || c.display === 'none') { o = 0; break; } o *= parseFloat(c.opacity); n = n.parentElement; }
+    if (o < 0.5) continue;
+    if (cs.textOverflow === 'ellipsis' || (cs.webkitLineClamp && cs.webkitLineClamp !== 'none') || el.hasAttribute('data-truncate')) { meant.push(text.slice(0, 40)); continue; }
+    el.setAttribute('data-clipcheck', out.length);
+    const fs = parseFloat(getComputedStyle(el).fontSize) || 16;
+    out.push({ i: out.length, x: r.left, y: r.top, w: r.width, h: r.height, pad: Math.min(48, Math.max(8, fs * 0.6)), text: text.replace(/\\s+/g, ' ').slice(0, 40) });
+  }
+  return { boxes: out, meant };
+}"""
+
+
+def clipped_text(page, max_boxes=60):
+    """Text whose glyph ink is cut by an overflow: hidden/clip box, after animations have finished.
+    Screenshot the box with a margin as it is and again with overflow: visible on that box; ink that appears
+    outside the box only in the second shot was being cut off. Returns (clipped, intentional_truncations)."""
+    import io
+    from PIL import Image, ImageChops
+    page.evaluate(SETTLE_JS)
+    page.evaluate(FREEZE_JS, True)
+    page.wait_for_timeout(60)
+    found = page.evaluate(CLIPPERS_JS)
+    vw, vh = page.viewport_size["width"], page.viewport_size["height"]
+    bad = []
+    for b in found["boxes"][:max_boxes]:
+        x0, y0 = max(0, b["x"] - b["pad"]), max(0, b["y"] - b["pad"])
+        x1, y1 = min(vw, b["x"] + b["w"] + b["pad"]), min(vh, b["y"] + b["h"] + b["pad"])
+        if x1 - x0 < 2 or y1 - y0 < 2:
+            continue
+        clip = {"x": x0, "y": y0, "width": x1 - x0, "height": y1 - y0}
+        a = Image.open(io.BytesIO(page.screenshot(clip=clip, animations="disabled"))).convert("RGB")
+        page.evaluate("(i) => document.querySelector(`[data-clipcheck='${i}']`).style.setProperty('overflow', 'visible', 'important')", b["i"])
+        page.wait_for_timeout(30)
+        c = Image.open(io.BytesIO(page.screenshot(clip=clip, animations="disabled"))).convert("RGB")
+        page.evaluate("(i) => document.querySelector(`[data-clipcheck='${i}']`).style.removeProperty('overflow')", b["i"])
+        if a.size != c.size:
+            continue
+        diff = ImageChops.difference(a, c).convert("L").point(lambda v: 255 if v > 40 else 0)
+        sx, sy = a.width / (x1 - x0), a.height / (y1 - y0)
+        ix0, iy0 = int((b["x"] - x0) * sx) + 1, int((b["y"] - y0) * sy) + 1
+        ix1, iy1 = int((b["x"] + b["w"] - x0) * sx) - 1, int((b["y"] + b["h"] - y0) * sy) - 1
+        px = diff.load()
+        outside = sum(1 for yy in range(diff.height) for xx in range(diff.width)
+                      if px[xx, yy] and not (ix0 <= xx <= ix1 and iy0 <= yy <= iy1))
+        if outside > 6:
+            bad.append(f"'{b['text']}' ({outside} px of glyph cut off)")
+    page.evaluate(FREEZE_JS, False)
+    return bad, found["meant"]
+
 
 SIZES = [(1440, 900), (1024, 768), (768, 1024), (390, 844)]
 HERO_SIZES = [(1440, 900), (1280, 800), (390, 844)]
@@ -460,10 +536,23 @@ def main():
             page = browser.new_page(viewport={"width": w, "height": h})
             page.goto(url, wait_until="networkidle", timeout=30000)
             page.wait_for_timeout(400)
+            page.evaluate(SETTLE_JS)
             tag = f"{w}" if (w, h) != (1280, 800) else "1280x800"
             if (w, h) != (1280, 800):
-                page.screenshot(path=os.path.join(out, f"{tag}-fold.png"))
-                page.screenshot(path=os.path.join(out, f"{tag}-full.png"), full_page=True)
+                page.screenshot(path=os.path.join(out, f"{tag}-fold.png"), animations="disabled")
+                page.screenshot(path=os.path.join(out, f"{tag}-full.png"), full_page=True, animations="disabled")
+            if (w, h) in ((1440, 900), (390, 844)):
+                cut = []
+                total = page.evaluate("document.documentElement.scrollHeight")
+                for y in range(0, max(1, total), h):
+                    page.evaluate(f"scrollTo(0, {y})"); page.wait_for_timeout(200)
+                    c, _ = clipped_text(page)
+                    cut += [x for x in c if x not in cut]
+                    if y > 20 * h: break
+                page.evaluate("scrollTo(0, 0)"); page.wait_for_timeout(200)
+                page.evaluate(SETTLE_JS)
+                for x in cut[:6]:
+                    fails.append(f"clipped-text @{tag}: {x}")
             r = page.evaluate(CHECK_JS, None)
             report["widths"][tag] = r
             if (w, h) in ((1440, 900), (390, 844)):
@@ -534,11 +623,11 @@ def main():
             if states and w in (1440, 390):
                 page.reload(wait_until="networkidle")  # drop the long-value injection
                 page.wait_for_timeout(300)
-                base = page.screenshot(full_page=True)
+                base = page.screenshot(full_page=True, animations="disabled")
                 for s in states:
                     page.evaluate("s => { document.documentElement.dataset.state = s; }", s)
                     page.wait_for_timeout(250)
-                    shot = page.screenshot(path=os.path.join(out, f"state-{s}-{tag}.png"), full_page=True)
+                    shot = page.screenshot(path=os.path.join(out, f"state-{s}-{tag}.png"), full_page=True, animations="disabled")
                     for x in page.evaluate(CONTRAST_JS)["low"][:4]:
                         fails.append(f"contrast @{tag} [state {s}]: {x}")
                     if shot == base:
