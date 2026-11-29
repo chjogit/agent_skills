@@ -52,7 +52,8 @@ def probe(path):
 def loudness(path):
     r = run(["ffmpeg", "-hide_banner", "-nostats", "-i", path, "-af", "loudnorm=print_format=json", "-f", "null", "-"],
             show=False)
-    return json.loads(r.stderr[r.stderr.rindex("{"):])
+    # newer ffmpeg prints more log lines after the JSON block, so decode only the object itself
+    return json.JSONDecoder().raw_decode(r.stderr[r.stderr.rindex("{"):])[0]
 
 
 def opts(args, spec):
