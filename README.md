@@ -1,49 +1,138 @@
-# Agent Skills Collection (2026 Edition)
+# Agent Skills Collection
 
-Skills for coding agents covering UI, UX, DEV, TEST, PM, 3D, 2D, EDIT, MUSIC, AUDIO, Release, Security, Marketing, Data, and Motion.
-21 skills in 15 categories. Every skill ships a `scripts/` checker that turns its rules into code: run it, read the exit code, fix, rerun.
+[![skills on](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fchjogit%2Fagent_skills%2Fbadges%2Fall.json)](https://github.com/chjogit/agent_skills/actions/workflows/skills.yml)
+[![CI](https://github.com/chjogit/agent_skills/actions/workflows/skills.yml/badge.svg?branch=main)](https://github.com/chjogit/agent_skills/actions/workflows/skills.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
-## Categories
+Skills for coding agents, each with a checker that turns its rules into code: run it, read the exit code, fix, rerun.
+22 skills in 15 categories, plus a router and an MCP server so an agent can pick the right skill without reading every SKILL.md.
 
-| Category   | Skill                         | Focus                                      | Code (`scripts/`) |
-|------------|-------------------------------|--------------------------------------------|-------------------|
-| UI         | anti-ui-slop-pro **v2**       | Contract → plan → hero-first → gates → 4-width render → critique (≤3 rounds). Merges Taste Skill, Hallmark, refactoring-ui, Impeccable | `ui_gate.py` count checks (accent, radius scale, chrome emoji, gradients, duplicate labels, inert) + slop lint · `render.py` 1440/1024/768/390, long values, states, inert via listeners, line breaks only at sentence/comma, optical (glyph-ink) centring of buttons and badges measured from pixels. Spacing standard (`references/spacing.md`, `assets/spacing.css`): gutters, content width, section gaps, card padding/gap, button padding ratio, heading-to-body gap and input height, measured per width. Explainable colour (`references/color.md`): primitive → semantic OKLCH tokens with a reason per role, rendered WCAG contrast per state, 60/30/10 area. Bundles 50 Hallmark themes and refactoring-ui tokens |
-| UI         | editorial-3d-motion-web       | Scroll-driven editorial pages: 8px grid, OKLCH role tokens with live WCAG contrast and accent auto-fix, one `--motion-scale` (1x / 0.5x / off), pure Canvas 2D 3D scenes tied to sections. Ships a working starter template | `motion_lint.py` layout-property animation, durations outside the scale, reduced motion, layout reads in the frame, canvas a11y/DPR · `motion_probe.py` frame p95, CLS, scroll response, stuck reveals, reduced-motion behaviour, pause when hidden, per-theme contrast, phone density |
-| UX         | ux-intent-first               | Start from the user's job, shortest path, feedback for every action, accessible by default | `ux_flow.py` (browser) labels vs placeholder-only, submit name and wording, visible keyboard focus, Tab reaches submit, field count, status region, bundled consent, autocomplete, linked hints, 44px |
-| DEV        | clean-code-agent              | Intent-revealing names, one job per function, no silent failures, behaviour-preserving refactors | `code_health.py` bare/catch-all swallowing, long functions, deep nesting, vague names, magic numbers (Python AST) · `code_health.py same` compares stdout and exit code before/after a refactor |
-| DEV        | explainable-architecture      | C4 zoom levels, labelled arrows (what / sync-async / on failure), ADR at every decision point | `arch_lint.py` level declared, box budget, unlabelled arrows, sync/async, failure handling, decision → ADR with problem/choice/rejected options (Mermaid + C4) |
-| DEV        | safe-cleanup-of-working-files | List first, approve, reversible cleanup    | `cleanup.py` scan (SAFE/REVIEW), apply to `_to_delete/`, undo, .bak backup |
-| TEST       | robust-testing                | Behavior-focused testing                   | `brittle_tests.py` no-assert, call-only, private, snapshot-only, sleep · `flaky_runs.py` runs the suite N times, flags tests whose result changes |
-| TEST       | independent-verification      | Evidence before "done", A/B, self-rejection | `verify.py` run checks → verification.md, A/B regression compare |
-| PM         | product-clarity               | One metric, small scope, explicit non-goals, checkable acceptance criteria written before building | `spec_lint.py` one numeric metric, non-goals present, every acceptance item checkable, vague words, scope size, "later" items in scope |
-| PM         | task-contract-and-progress    | Task Contract, progress.md, stop rules     | `progress.py` init, check contract, failure counter (STOP), withdrawn approaches |
-| 3D         | 3d-intentional                | Purposeful 3D assets, non-destructive workflow, function-matching topology | `blend_budget.py` tris, materials, textures, transforms, orphans · `blend_topology.py` n-gons/poles on deforming meshes, non-manifold, loose, applied generators, live modifier/geo-node stack (Blender or `pip install bpy`) |
-| 2D         | 2d-visual-system              | One visual language: grid, stroke, caps/joins, radius, colour roles | `svg_system.py` fill/outline mix, effective stroke weights (with transforms), colour count, gradients/filters/raster, caps/joins, radii, off-grid coordinates |
-| EDIT       | precise-editing               | Clarity-focused content & video editing    | `check_video.py` aspect, fps, length, LUFS, peak, silence · `check_srt.py` timing, cps, line length · `check_safe_zone.py` subtitles under the shorts player UI (.ass / .srt) |
-| MUSIC      | intentional-audio             | Purposeful sound design                    | `loudness.py` LUFS, true peak, LRA, spread across files · `ducking.py` dialogue-over-music gap and ducking depth from stems |
-| AUDIO      | audio-plugin-dsp              | VST3 / ARA / AU / CLAP plugins and DSP: real-time-safe callbacks, smoothing, reported latency, results independent of host sample rate and block size | `rt_lint.py` allocation, locks, I/O, throw, sleep in the audio callback (two call levels), denormals, smoothing, latency reporting · `dsp_check.py` generates test signals and analyses renders: latency vs reported, silence in/out, block-size and sample-rate invariance, bypass null and latency, zipper (automation vs steady), NaN, DC, tails, subnormals |
-| Release    | release-packaging             | One version everywhere, notes, clean build, checksums, signing, smoke install | `release_check.py` versions across manifests / installer / code / git tag / PE ProductVersion, changelog entry, versioned file names, SHA256SUMS, secrets / .git / dev paths / junk / LICENSE inside archives, certificate table, size growth, install-and-ask-version |
-| Security   | security-first                | Secure defaults, vulnerability prevention  | `scan_secrets.py` hardcoded keys, DB URLs, tracked .env · `security_gate.py` secrets + `manage.py check --deploy` + `pip-audit` + `npm audit` |
-| Marketing  | clear-marketing               | Honest, clear, conversion-focused copy     | `lint_copy.py` hype, fake urgency, superlatives, claims, CTA count (KO/EN) |
-| Data       | kic-data-explore-clean        | KOSPI 200 data exploration, missing values, column mapping | `kic_profile.py` read-only null rates, freshness, safe SELECT (Neon) |
-| Data       | explainable-modeling          | Simple baseline first, numbers for every step up in complexity, reasons with every prediction | `model_ladder.py` baseline rule/linear, reason per step, min gain, fold noise, simplest-within-gain pick · `check_explain.py` contributions add up, steps + evidence for LLM decisions |
-| Motion     | kinetic-typo-engine           | Kinetic lyric video engine                 | `check_engine.py` determinism, banned features, MOTIONS append-only, npm verify |
+**Live status.** Each badge below is the result of actually running that skill's example "after" commands in CI (`tools/status.py`), refreshed on every push to `main` and once a day.
+`on` = every command exited 0, `off` = something broke, `n/a` = the runner lacked a tool. Tap a badge for the run.
 
-### Before / after, per skill
-Every skill folder has its own `README.md` that compares the same request **without** and **with** the skill.
-The comparison is a card that is side by side on wide screens and stacked on phones (`<picture>` picks `docs/compare-wide.png` or `docs/compare-narrow.png`), followed by the same content as text.
-Every command output in it is a real run of the files in that skill's `examples/before` and `examples/after`.
-After changing an example, rebuild with `python tools/before-after/build.py [skill-name ...]` (needs Playwright + Pillow; Mermaid CLI, ffmpeg and `bpy` for the architecture, audio and 3D cards).
+## Skills
+
+- [![status](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fchjogit%2Fagent_skills%2Fbadges%2Fanti-ui-slop-pro.json)](https://github.com/chjogit/agent_skills/actions/workflows/skills.yml) **[anti-ui-slop-pro](skills/ui/anti-ui-slop-pro)** <sub>UI</sub><br>Landing and app screens: contract, plan, hero first, gates, 4-width render, critique
+- [![status](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fchjogit%2Fagent_skills%2Fbadges%2Feditorial-3d-motion-web.json)](https://github.com/chjogit/agent_skills/actions/workflows/skills.yml) **[editorial-3d-motion-web](skills/ui/editorial-3d-motion-web)** <sub>UI</sub><br>Scroll-driven editorial pages: 8px grid, OKLCH role tokens, one motion scale, Canvas 2D scenes
+- [![status](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fchjogit%2Fagent_skills%2Fbadges%2Fux-intent-first.json)](https://github.com/chjogit/agent_skills/actions/workflows/skills.yml) **[ux-intent-first](skills/ux/ux-intent-first)** <sub>UX</sub><br>Start from the user's job, shortest path, feedback for every action, accessible by default
+- [![status](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fchjogit%2Fagent_skills%2Fbadges%2Fclean-code-agent.json)](https://github.com/chjogit/agent_skills/actions/workflows/skills.yml) **[clean-code-agent](skills/dev/clean-code-agent)** <sub>DEV</sub><br>Intent-revealing names, one job per function, no silent failures, behaviour-preserving refactors
+- [![status](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fchjogit%2Fagent_skills%2Fbadges%2Fexplainable-architecture.json)](https://github.com/chjogit/agent_skills/actions/workflows/skills.yml) **[explainable-architecture](skills/dev/explainable-architecture)** <sub>DEV</sub><br>C4 zoom levels, labelled arrows (what / sync-async / on failure), ADR at every decision point
+- [![status](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fchjogit%2Fagent_skills%2Fbadges%2Fsafe-cleanup-of-working-files.json)](https://github.com/chjogit/agent_skills/actions/workflows/skills.yml) **[safe-cleanup-of-working-files](skills/dev/safe-cleanup-of-working-files)** <sub>DEV</sub><br>List first, approve, reversible cleanup
+- [![status](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fchjogit%2Fagent_skills%2Fbadges%2Frobust-testing.json)](https://github.com/chjogit/agent_skills/actions/workflows/skills.yml) **[robust-testing](skills/test/robust-testing)** <sub>TEST</sub><br>Behavior-focused testing
+- [![status](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fchjogit%2Fagent_skills%2Fbadges%2Findependent-verification.json)](https://github.com/chjogit/agent_skills/actions/workflows/skills.yml) **[independent-verification](skills/test/independent-verification)** <sub>TEST</sub><br>Evidence before "done", A/B, self-rejection
+- [![status](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fchjogit%2Fagent_skills%2Fbadges%2Fproduct-clarity.json)](https://github.com/chjogit/agent_skills/actions/workflows/skills.yml) **[product-clarity](skills/pm/product-clarity)** <sub>PM</sub><br>One metric, small scope, explicit non-goals, checkable acceptance criteria written before building
+- [![status](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fchjogit%2Fagent_skills%2Fbadges%2Ftask-contract-and-progress.json)](https://github.com/chjogit/agent_skills/actions/workflows/skills.yml) **[task-contract-and-progress](skills/pm/task-contract-and-progress)** <sub>PM</sub><br>Task Contract, progress.md, stop rules
+- [![status](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fchjogit%2Fagent_skills%2Fbadges%2F3d-intentional.json)](https://github.com/chjogit/agent_skills/actions/workflows/skills.yml) **[3d-intentional](skills/3d/3d-intentional)** <sub>3D</sub><br>Purposeful 3D assets, non-destructive workflow, function-matching topology
+- [![status](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fchjogit%2Fagent_skills%2Fbadges%2F2d-visual-system.json)](https://github.com/chjogit/agent_skills/actions/workflows/skills.yml) **[2d-visual-system](skills/2d/2d-visual-system)** <sub>2D</sub><br>One visual language: grid, stroke, caps/joins, radius, colour roles
+- [![status](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fchjogit%2Fagent_skills%2Fbadges%2Flogo-design-studio.json)](https://github.com/chjogit/agent_skills/actions/workflows/skills.yml) **[logo-design-studio](skills/2d/logo-design-studio)** <sub>2D</sub><br>Brand marks as SVG: 2–3 of 20 logo techniques, real `<mask>` cutouts, one file per background
+- [![status](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fchjogit%2Fagent_skills%2Fbadges%2Fprecise-editing.json)](https://github.com/chjogit/agent_skills/actions/workflows/skills.yml) **[precise-editing](skills/edit/precise-editing)** <sub>EDIT</sub><br>Clarity-focused content & video editing
+- [![status](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fchjogit%2Fagent_skills%2Fbadges%2Fintentional-audio.json)](https://github.com/chjogit/agent_skills/actions/workflows/skills.yml) **[intentional-audio](skills/music/intentional-audio)** <sub>MUSIC</sub><br>Purposeful sound design
+- [![status](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fchjogit%2Fagent_skills%2Fbadges%2Faudio-plugin-dsp.json)](https://github.com/chjogit/agent_skills/actions/workflows/skills.yml) **[audio-plugin-dsp](skills/audio/audio-plugin-dsp)** <sub>AUDIO</sub><br>VST3 / ARA / AU / CLAP plugins and DSP: real-time safety, latency, rate and block invariance
+- [![status](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fchjogit%2Fagent_skills%2Fbadges%2Frelease-packaging.json)](https://github.com/chjogit/agent_skills/actions/workflows/skills.yml) **[release-packaging](skills/release/release-packaging)** <sub>Release</sub><br>One version everywhere, notes, clean build, checksums, signing, smoke install
+- [![status](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fchjogit%2Fagent_skills%2Fbadges%2Fsecurity-first.json)](https://github.com/chjogit/agent_skills/actions/workflows/skills.yml) **[security-first](skills/security/security-first)** <sub>Security</sub><br>Secure defaults, vulnerability prevention
+- [![status](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fchjogit%2Fagent_skills%2Fbadges%2Fclear-marketing.json)](https://github.com/chjogit/agent_skills/actions/workflows/skills.yml) **[clear-marketing](skills/marketing/clear-marketing)** <sub>Marketing</sub><br>Honest, clear, conversion-focused copy
+- [![status](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fchjogit%2Fagent_skills%2Fbadges%2Fkic-data-explore-clean.json)](https://github.com/chjogit/agent_skills/actions/workflows/skills.yml) **[kic-data-explore-clean](skills/data/kic-data-explore-clean)** <sub>Data</sub><br>KOSPI 200 data exploration, missing values, column mapping
+- [![status](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fchjogit%2Fagent_skills%2Fbadges%2Fexplainable-modeling.json)](https://github.com/chjogit/agent_skills/actions/workflows/skills.yml) **[explainable-modeling](skills/data/explainable-modeling)** <sub>Data</sub><br>Simple baseline first, numbers for every step up in complexity, reasons with every prediction
+- [![status](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fchjogit%2Fagent_skills%2Fbadges%2Fkinetic-typo-engine.json)](https://github.com/chjogit/agent_skills/actions/workflows/skills.yml) **[kinetic-typo-engine](skills/motion/kinetic-typo-engine)** <sub>Motion</sub><br>Kinetic lyric video engine
+
+<details>
+<summary><b>What each checker looks for</b></summary>
+
+- **anti-ui-slop-pro**: `ui_gate.py` count checks (accent, radius scale, chrome emoji, gradients, duplicate labels, inert) + slop lint · `render.py` 1440/1024/768/390, long values, states, inert via listeners, line breaks only at sentence/comma, optical (glyph-ink) centring of buttons and badges measured from pixels. Spacing standard (`references/spacing.md`, `assets/spacing.css`): gutters, content width, section gaps, card padding/gap, button padding ratio, heading-to-body gap and input height, measured per width. Explainable colour (`references/color.md`): primitive → semantic OKLCH tokens with a reason per role, rendered WCAG contrast per state, 60/30/10 area. Bundles 50 Hallmark themes and refactoring-ui tokens
+- **editorial-3d-motion-web**: `motion_lint.py` layout-property animation, durations outside the scale, reduced motion, layout reads in the frame, canvas a11y/DPR · `motion_probe.py` frame p95, CLS, scroll response, stuck reveals, reduced-motion behaviour, pause when hidden, per-theme contrast, phone density
+- **ux-intent-first**: `ux_flow.py` (browser) labels vs placeholder-only, submit name and wording, visible keyboard focus, Tab reaches submit, field count, status region, bundled consent, autocomplete, linked hints, 44px
+- **clean-code-agent**: `code_health.py` bare/catch-all swallowing, long functions, deep nesting, vague names, magic numbers (Python AST) · `code_health.py same` compares stdout and exit code before/after a refactor
+- **explainable-architecture**: `arch_lint.py` level declared, box budget, unlabelled arrows, sync/async, failure handling, decision → ADR with problem/choice/rejected options (Mermaid + C4)
+- **safe-cleanup-of-working-files**: `cleanup.py` scan (SAFE/REVIEW), apply to `_to_delete/`, undo, .bak backup
+- **robust-testing**: `brittle_tests.py` no-assert, call-only, private, snapshot-only, sleep · `flaky_runs.py` runs the suite N times, flags tests whose result changes
+- **independent-verification**: `verify.py` run checks → verification.md, A/B regression compare
+- **product-clarity**: `spec_lint.py` one numeric metric, non-goals present, every acceptance item checkable, vague words, scope size, "later" items in scope
+- **task-contract-and-progress**: `progress.py` init, check contract, failure counter (STOP), withdrawn approaches
+- **3d-intentional**: `blend_budget.py` tris, materials, textures, transforms, orphans · `blend_topology.py` n-gons/poles on deforming meshes, non-manifold, loose, applied generators, live modifier/geo-node stack (Blender or `pip install bpy`)
+- **2d-visual-system**: `svg_system.py` fill/outline mix, effective stroke weights (with transforms), colour count, gradients/filters/raster, caps/joins, radii, off-grid coordinates
+- **logo-design-studio**: `logo_gen.py` 5 parametric modes (golden ratio, isometric, negative space, monoline monogram, generative), `--font` outlines text, `--on-dark` · `logo_check.py` transparent background, white-fill cutouts, contrast per background, opacity/gradients lost in 1-colour print, strokes under 1px at favicon size
+- **precise-editing**: `check_video.py` aspect, fps, length, LUFS, peak, silence · `check_srt.py` timing, cps, line length · `check_safe_zone.py` subtitles under the shorts player UI (.ass / .srt)
+- **intentional-audio**: `loudness.py` LUFS, true peak, LRA, spread across files · `ducking.py` dialogue-over-music gap and ducking depth from stems
+- **audio-plugin-dsp**: `rt_lint.py` allocation, locks, I/O, throw, sleep in the audio callback (two call levels), denormals, smoothing, latency reporting · `dsp_check.py` generates test signals and analyses renders: latency vs reported, silence in/out, block-size and sample-rate invariance, bypass null and latency, zipper (automation vs steady), NaN, DC, tails, subnormals
+- **release-packaging**: `release_check.py` versions across manifests / installer / code / git tag / PE ProductVersion, changelog entry, versioned file names, SHA256SUMS, secrets / .git / dev paths / junk / LICENSE inside archives, certificate table, size growth, install-and-ask-version
+- **security-first**: `scan_secrets.py` hardcoded keys, DB URLs, tracked .env · `security_gate.py` secrets + `manage.py check --deploy` + `pip-audit` + `npm audit`
+- **clear-marketing**: `lint_copy.py` hype, fake urgency, superlatives, claims, CTA count (KO/EN)
+- **kic-data-explore-clean**: `kic_profile.py` read-only null rates, freshness, safe SELECT (Neon)
+- **explainable-modeling**: `model_ladder.py` baseline rule/linear, reason per step, min gain, fold noise, simplest-within-gain pick · `check_explain.py` contributions add up, steps + evidence for LLM decisions
+- **kinetic-typo-engine**: `check_engine.py` determinism, banned features, MOTIONS append-only, npm verify
+
+</details>
+
+Which skills are popular in each field, and where this set still has gaps: [docs/skill-landscape.md](docs/skill-landscape.md).
+
+## Start here
+
+**1. Install a skill** (Claude Code)
+
+```bash
+npx skills add chjogit/agent_skills --skill logo-design-studio     # one skill
+npx skills add chjogit/agent_skills --skill '*'                    # all of them (-g: every project)
+```
+
+The whole folder is copied (SKILL.md, scripts/, references, examples), so the checkers work right away.
+Without Node: copy the **skill** folder to `~/.claude/skills/<skill-name>/`, keeping `scripts/` next to `SKILL.md`.
+
+**2. Let the router pick** (no model call, standard library)
+
+```console
+$ python tools/route.py "로고 시안 뽑아줘 그리고 판매 페이지 카피 다듬어줘"
+[1] 로고 시안 뽑아줘
+  → logo-design-studio  score 6.77  matched 로고, 시안
+  고정할 것: 기법은 시안당 2~3개(형태 1 + 글자 1 + 선택 렌더링 1), 투명 배경, 컷아웃은 `<mask>`, 순수 벡터(래스터 금지), 배경마다 한 파일(밝은 배경용 + `--on-dark`).
+  $ python skills/2d/logo-design-studio/scripts/logo_gen.py --brand "KIRI" --mode negative_space --font Bold.ttf --out logo.svg
+  $ python skills/2d/logo-design-studio/scripts/logo_gen.py --brand "KIRI" --all --font Bold.ttf [--on-dark] --out-dir drafts/    # 모드 5개 한 번에
+  $ python skills/2d/logo-design-studio/scripts/logo_check.py drafts/ [--bg "#FFFFFF"] [--favicon 24] [--max-colors 3]
+[2] 판매 페이지 카피 다듬어줘
+  → clear-marketing  score 6.54  matched 카피, 판매, 페이지
+    also: anti-ui-slop-pro 6.29, release-packaging 3.81
+  고정할 것: 읽는 사람(실제 사람, 실제 상황), 제품이 실제로 하는 일, 근거 있는 주장만, CTA 하나.
+  $ python skills/marketing/clear-marketing/scripts/lint_copy.py <file.md|.html|.tsx> [...] [--max-cta 1]
+```
+
+It splits a request into steps, picks a skill per step and prints only that skill's fixed rules and commands, so the agent reads a few lines instead of every SKILL.md.
+`--skill <name>` shows one skill, `--list` all of them, `--json` the same as data. When a request lands on the wrong skill, add the word people typed to `tools/route_aliases.json` and a line to `tools/route_cases.json` (CI checks every case).
+
+**3. Or use it through MCP**
+
+```bash
+claude mcp add agent-skills -- python3 /path/to/agent_skills/tools/mcp/server.py
+```
+
+| MCP | Name | What it does |
+|---|---|---|
+| tool | `route_request` | request → steps, each with a skill and commands |
+| tool | `list_skills` / `get_skill` | one line per skill / one skill's rules, steps, commands |
+| tool | `run_check` | runs one of a skill's `scripts/*.py` (no shell, only that skill's files) and returns the exit code and output tail |
+| prompt | `route` | turns a request into a step list to follow |
+| prompt | one per skill | wraps your task with that skill's rules and checks (shown as slash commands in clients that support prompts) |
+
+`python tools/mcp/server.py --selftest` runs a short session against it.
+
+## Before / after, per skill
+
+Every skill folder has a `README.md` comparing the same request **without** and **with** the skill.
+The card is side by side on wide screens and stacked on phones (`<picture>` picks `docs/compare-wide.png` or `docs/compare-narrow.png`), followed by the same content as text.
+Every command output in it is a real run of that skill's `examples/before` and `examples/after`; rebuild with `python tools/before-after/build.py [skill-name ...]`.
 Note: `security-first/examples/before/settings.py` holds fake secrets on purpose, so a repo-wide `scan_secrets.py` run reports them.
 
-### Shared SKILL.md format
+<details>
+<summary><b>Shared SKILL.md format and how the skills chain</b></summary>
+
 Every SKILL.md states what stays fixed and what may vary (`고정할 것 / 변수로 둘 것`), has an intent-drift section that says how the deliverable is opened as the person receives it (`받는 그대로`), and a `검사` table of what each checker fails or warns on.
-`python tools/skill_lint.py` checks this for all skills (exit 0 = every skill follows it).
+`python tools/skill_lint.py` checks this for all skills, plus the Agent Skills spec limits: name format and 64 characters, description 1,024 characters, and a warning above 500 lines or about 5,000 tokens (move detail to `references/`).
 
-### How the general skills chain
-`task-contract-and-progress` (start: contract, what stays fixed vs what may vary, Done when) → domain skill (build) → domain checker → `independent-verification` (run every checker with `--cmd`, A/B, report) → `safe-cleanup-of-working-files` (remove leftovers, log to progress.md).
+`task-contract-and-progress` (contract, Done when) → domain skill (build) → its checker → `independent-verification` (run every checker, A/B, report) → `safe-cleanup-of-working-files` (remove leftovers).
 
-## External skills (install from source, not bundled)
+</details>
+
+<details>
+<summary><b>External skills (install from source, not bundled)</b></summary>
+
 Used alongside this collection. Not copied here because of their licenses or because upstream updates matter.
 
 | Category | Skill | Source / license | Role | Status |
@@ -58,18 +147,26 @@ Reviewed and excluded: onetake and anything2explainer (non-commercial), Remotion
 
 Merged into anti-ui-slop-pro v2 (with attribution in its `NOTICE.md` and `licenses/`): Taste Skill (MIT), Hallmark (MIT), refactoring-ui-skill (MIT), Impeccable's craft floor (Apache-2.0), Anthropic frontend-design (Apache-2.0). Uizze is referenced only, never bundled.
 
-## Requirements
+</details>
+
+<details>
+<summary><b>Requirements</b></summary>
+
 - Python 3.9+ for every script (standard library only, except below)
 - `ffmpeg` / `ffprobe` on PATH: EDIT, MUSIC
-- Python `playwright` (Chromium) and `pillow`: UI `render.py`
-- Blender 3.x+ or the `bpy` pip module: 3D (`blender -b file.blend -P ...` or `python script.py file.blend`)
-- `PyYAML` (optional): YAML ladders in explainable-modeling (JSON needs nothing)
+- Python `playwright` (Chromium) and `pillow`: UI `render.py`, `motion_probe.py`, `ux_flow.py`
+- Blender 3.x+ or the `bpy` pip module: 3D
+- `fonttools` (optional): `logo_gen.py --font` outlines text
+- `PyYAML` (optional): YAML ladders in explainable-modeling
 - `psycopg[binary]` and `DATABASE_URL`: Data
 - git (optional): Security tracked-.env check, Motion MOTIONS diff
 
-All scripts exit 0 on pass and 1 on fail, so they work as hooks or CI steps.
+CI installs the same set from `tools/requirements-ci.txt`. All scripts exit 0 on pass and 1 on fail, so they work as hooks or CI steps.
 
-## Structure
+</details>
+
+<details>
+<summary><b>Repository layout</b></summary>
 
 ```
 agent-skills-repo/
@@ -82,7 +179,11 @@ agent-skills-repo/
     └── scripts/            (when the skill has a checker)
 
 tools/before-after/         build.py (README + cards), render_blend.py (Blender preview)
-tools/skill_lint.py         shared SKILL.md format check
+tools/skill_lint.py         shared SKILL.md format + Agent Skills spec limits
+tools/route.py              request → skills + commands (route_aliases.json, route_cases.json)
+tools/mcp/server.py         MCP server (stdio, standard library only)
+tools/status.py             runs every skill's after commands → badge files
+.github/workflows/skills.yml  CI: lint, router, MCP self-test, status, badges branch
 
 skills/
 ├── ui/        anti-ui-slop-pro/              (ui_gate.py, render.py, references/ color·spacing·themes ×50, assets/, NOTICE.md, licenses/)
@@ -97,6 +198,7 @@ skills/
 │              task-contract-and-progress/    (progress.py)
 ├── 3d/        3d-intentional/                (blend_budget.py, blend_topology.py)
 ├── 2d/        2d-visual-system/              (svg_system.py)
+│              logo-design-studio/            (logo_gen.py, logo_check.py)
 ├── edit/      precise-editing/               (check_video.py, check_srt.py, check_safe_zone.py)
 ├── music/     intentional-audio/             (loudness.py, ducking.py)
 ├── audio/     audio-plugin-dsp/              (rt_lint.py, dsp_check.py, wavio.py)
@@ -108,18 +210,7 @@ skills/
 └── motion/    kinetic-typo-engine/           (check_engine.py)
 ```
 
-## Install (Claude Code)
-One skill (this project):
-
-```bash
-npx skills add chjogit/agent_skills --skill anti-ui-slop-pro
-```
-
-Add `-g` to install for all projects, `--list` to see all 21 skills, or `--skill '*'` to install every skill.
-The whole skill folder is copied (SKILL.md, scripts/, references, examples), so the checkers work right away.
-
-Without Node: copy the **skill** folder (not the category folder) to `~/.claude/skills/<skill-name>/` (all projects) or `.claude/skills/<skill-name>/` (one project).
-Keep `scripts/` next to `SKILL.md`; the run commands in each SKILL.md are relative to the skill folder.
+</details>
 
 ## License
 MIT, Copyright (c) 2026 CHJO (see `LICENSE`). Skills that include third-party material carry their own `NOTICE.md` and `licenses/` (see anti-ui-slop-pro). Keep them when you redistribute.

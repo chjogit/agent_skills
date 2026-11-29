@@ -10,7 +10,11 @@ Per skills/<category>/<skill>/SKILL.md:
   FAIL  that section never says how the deliverable is opened as received ('받는 그대로')
   FAIL  no heading containing '검사' followed by a markdown table
   FAIL  a file in scripts/ is never mentioned in SKILL.md, or SKILL.md names scripts/x that does not exist
+  FAIL  name breaks the Agent Skills spec (lowercase letters, digits, single hyphens, 64 chars max)
+  FAIL  description longer than 1024 characters (spec limit)
   WARN  description carries an English sentence next to the Korean one
+  WARN  SKILL.md over 500 lines or over ~5,000 tokens (spec advice: move detail to references/)
+        tokens are estimated: one Hangul syllable = 1, other characters 3.5 = 1 (not a real tokenizer)
   WARN  examples/compare.json or README.md is missing
 Exit 0 = no FAIL, 1 = at least one FAIL.
 """
@@ -22,6 +26,14 @@ HANGUL = re.compile(r"[가-힣]")
 EN_SENTENCE = re.compile(r"(?:^|[.!?]\s)[A-Z][a-z]+(?:\s+[A-Za-z,'-]+){4,}[.!?]?")
 SCRIPT_REF = re.compile(r"scripts/([\w.-]+\.(?:py|sh|mjs|js))")
 SCRIPT_EXT = (".py", ".sh", ".mjs", ".js")
+NAME_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
+MAX_NAME, MAX_DESC, MAX_LINES, MAX_TOKENS = 64, 1024, 500, 5000
+
+
+def est_tokens(text):
+    """Rough token estimate: Hangul syllables count 1 each, everything else 3.5 characters per token."""
+    hangul = len(HANGUL.findall(text))
+    return round(hangul + (len(text) - hangul) / 3.5)
 HELPER_PREFIX = ("_",)
 
 
@@ -60,6 +72,14 @@ def lint_skill(skill_dir):
     desc = meta.get("description", "")
     if meta.get("name") != name:
         fails.append(f"frontmatter name '{meta.get('name')}' != folder '{name}'")
+    if not NAME_RE.match(meta.get("name", "")) or len(meta.get("name", "")) > MAX_NAME:
+        fails.append(f"name '{meta.get('name')}' breaks the spec (a-z0-9 and single hyphens, <= {MAX_NAME})")
+    if len(desc) > MAX_DESC:
+        fails.append(f"description {len(desc)} chars > {MAX_DESC}")
+    lines, tokens = text.count("\n") + 1, est_tokens(text)
+    if lines > MAX_LINES or tokens > MAX_TOKENS:
+        warns.append(f"SKILL.md {lines} lines, ~{tokens} tokens (spec advice: <= {MAX_LINES} lines, "
+                     f"<= {MAX_TOKENS} tokens; move detail to references/)")
     if not desc:
         fails.append("description missing")
     elif not HANGUL.search(desc):

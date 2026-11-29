@@ -1,0 +1,8 @@
+# What the skills' check commands need in CI (.github/workflows/skills.yml). Python 3.13.
+playwright==1.63.0
+pillow
+numpy
+scipy
+pytest
+fonttools
+bpy==5.3.0

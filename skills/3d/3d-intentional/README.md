@@ -33,6 +33,19 @@ result: FAIL
 
 → exit **1**
 
+```console
+$ python3 scripts/blend_budget.py examples/before.blend -- --max-tris 20000
+triangles: 51,263 (budget 20,000)
+      51,200  Ground
+          60  Arm
+           3  Fin
+materials in use: 0 (budget 10)
+[FAIL] triangles 51,263 > 20,000
+result: FAIL
+```
+
+→ exit **1**
+
 ### 적용 후: 과정이 남은 모델
 
 팔은 사각면만, 굽는 곳에 엣지 루프를 쌓았다. 바닥은 10×10 원본에 Subdivision을 살려 두고, 지느러미 두께는 Solidify 모디파이어로 준다.
@@ -51,11 +64,24 @@ result: PASS
 
 → exit **0**
 
+```console
+$ python3 scripts/blend_budget.py examples/after.blend -- --max-tris 20000
+triangles: 3,452 (budget 20,000)
+       3,200  Ground
+         240  Arm
+          12  Fin
+materials in use: 0 (budget 10)
+result: PASS
+```
+
+→ exit **0**
+
 ### 달라진 점
 
 - 변형 메쉬의 n-각형 2개와 비다양체 엣지 1개가 없어졌다.
 - 바닥의 원본 면 수가 25,600에서 100으로 줄었다. 디테일은 모디파이어 값 하나로 바꾼다.
 - 살아 있는 모디파이어 스택이 1개에서 3개로 늘었다. 고칠 때 처음부터 다시 만들지 않는다.
+- 웹용 예산(삼각형 2만 개) 안에 든다: 51,263개에서 3,452개로 줄었다.
 
 ### 직접 비교하기
 
@@ -64,7 +90,9 @@ result: PASS
 ```bash
 cd skills/3d/3d-intentional
 python3 scripts/blend_topology.py examples/before.blend
+python3 scripts/blend_budget.py examples/before.blend -- --max-tris 20000
 python3 scripts/blend_topology.py examples/after.blend
+python3 scripts/blend_budget.py examples/after.blend -- --max-tris 20000
 ```
 
 ## 설치
