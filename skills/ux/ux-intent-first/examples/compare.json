@@ -11,6 +11,9 @@
      560
     ]
    }
+  ],
+  "run": [
+   "python3 scripts/ux_flow.py examples/before/index.html"
   ]
  },
  "after": {
@@ -24,12 +27,15 @@
      560
     ]
    }
+  ],
+  "run": [
+   "python3 scripts/ux_flow.py examples/after/index.html"
   ]
  },
  "changes": [
-  "입력 칸 11개에서 2개로: 답장에 꼭 필요한 것만 묻는다.",
-  "placeholder 라벨을 보이는 라벨과 도움말로 바꿨다. 글자 대비도 4.5:1 이상이다.",
-  "보낸 뒤 결과(접수 번호)를 같은 자리에 알려 준다.",
-  "이 스킬은 판단 원칙이라 검사 코드가 없다. 화면 검사는 anti-ui-slop-pro의 render.py로 한다."
+  "입력 칸 12개에서 2개로: 답장에 꼭 필요한 것만 묻는다.",
+  "라벨이 없던 칸 11개(placeholder만 있던 9개, 선택 상자와 체크박스)가 사라지고, 남은 칸은 보이는 라벨을 갖고 도움말은 aria-describedby로 연결된다.",
+  "'제출'이 '문의 보내기'로, 묶인 동의 체크박스가 사라지고, 보낸 뒤 결과를 알리는 영역(role=status)이 생겼다.",
+  "폰 폭(390px)에서 칸과 버튼이 모두 44px 이상이다."
  ]
 }

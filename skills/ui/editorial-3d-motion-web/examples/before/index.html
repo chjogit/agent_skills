@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Motion Studio</title>
+<style>
+body { margin: 0; font-family: Inter, sans-serif; background: #0f0f1a; color: #fff; }
+canvas { position: fixed; top: 0; left: 0; z-index: 0; }
+main { position: relative; z-index: 1; }
+.hero { height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; background: linear-gradient(135deg, rgba(124,58,237,.35), rgba(59,130,246,.2)); }
+.hero h1 { font-size: 64px; margin: 0; }
+.hero h1 span { background: linear-gradient(90deg, #c084fc, #22d3ee); -webkit-background-clip: text; color: transparent; }
+.hero p { color: #6b6f85; }
+.btn { padding: 14px 32px; border-radius: 999px; background: #7c3aed; color: #fff; border: 0; transition: all .4s; }
+.btn:hover { padding: 16px 40px; }
+.cards { display: flex; gap: 24px; padding: 80px; }
+.card { flex: 1; padding: 32px; border-radius: 16px; background: rgba(255,255,255,.04); color: #6b6f85; transition: all .5s ease; position: relative; }
+.card:hover { top: -8px; }
+.fade { opacity: 0; transform: translateY(40px); transition: all 1s; }
+.fade.show { opacity: 1; transform: none; }
+.float { position: absolute; width: 120px; height: 120px; border-radius: 50%; background: #22d3ee33; }
+footer { padding: 160px 80px 40px; }
+</style>
+</head>
+<body>
+<canvas id="bg"></canvas>
+<main>
+  <section class="hero">
+    <div class="float" id="orb"></div>
+    <h1>모션의 <span>미래</span>를 경험하세요</h1>
+    <p>차원이 다른 인터랙티브 경험</p>
+    <button class="btn">✨ 시작하기</button>
+  </section>
+  <section class="cards">
+    <div class="card fade"><h3>⚡ 빠른</h3><p>60fps 애니메이션</p></div>
+    <div class="card fade"><h3>🎨 아름다운</h3><p>놀라운 디자인</p></div>
+    <div class="card fade"><h3>🚀 강력한</h3><p>무한한 가능성</p></div>
+  </section>
+  <footer class="fade"><p>지금 바로 시작하세요.</p><p>© Motion Studio</p></footer>
+</main>
+<script>
+const c = document.getElementById("bg"), ctx = c.getContext("2d");
+c.width = innerWidth; c.height = innerHeight;
+const pts = Array.from({ length: 220 }, () => ({ x: Math.random() * innerWidth, y: Math.random() * innerHeight, v: Math.random() + .2 }));
+function loop() {
+  const color = getComputedStyle(document.body).color;          // read every frame
+  ctx.clearRect(0, 0, c.width, c.height);
+  ctx.fillStyle = color;
+  for (const p of pts) { p.y -= p.v; if (p.y < 0) p.y = innerHeight; ctx.fillRect(p.x, p.y, 2, 2); }
+  for (const p of pts) for (const q of pts) if (Math.abs(p.x - q.x) + Math.abs(p.y - q.y) < 60) { ctx.strokeStyle = "rgba(124,58,237,.2)"; ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke(); }
+  requestAnimationFrame(loop);
+}
+loop();
+let a = 0;
+setInterval(() => { a += .05; document.getElementById("orb").style.left = (50 + Math.sin(a) * 40) + "%"; }, 16);
+window.addEventListener("scroll", () => {
+  document.querySelectorAll(".fade").forEach((el) => {
+    if (el.getBoundingClientRect().top < innerHeight * 0.5) el.classList.add("show");
+  });
+});
+setTimeout(() => {
+  const n = document.createElement("div");
+  n.textContent = "새 소식: 버전 2.0 출시!"; n.style.padding = "16px"; n.style.background = "#7c3aed";
+  document.querySelector("main").prepend(n);
+}, 600);
+</script>
+</body>
+</html>

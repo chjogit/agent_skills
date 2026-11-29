@@ -67,7 +67,7 @@ def main():
         if not img.has_data and not img.packed_file:
             try:
                 img.reload()
-            except RuntimeError:
+            except RuntimeError:  # file missing on disk: reported below as a missing texture
                 pass
         w, h = img.size
         if w == 0:

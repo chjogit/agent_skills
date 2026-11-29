@@ -1,14 +1,56 @@
 ---
 name: 2d-visual-system
-description: Consistent 2D illustration, icons, and visual language. Enforce style consistency and purposeful use of visual elements.
+description: 아이콘 세트, 일러스트, 썸네일·배너 같은 2D 그래픽을 만들거나 고칠 때 사용. 격자·선 두께·모서리·색 역할을 먼저 정하고 그 규칙 안에서만 그린 뒤, svg_system.py로 채움/선 혼용, 선 두께, 색 개수, 그라데이션, 격자 이탈을 검사한다.
 license: MIT
 ---
 
 # 2D Visual System
 
-## Principles
-- Shared visual language (stroke weight, corner radius, color roles).
-- Icons communicate, not decorate.
-- Illustrations support the message.
-- Consistent scale and spacing.
-- No mixed styles within the same surface.
+아이콘과 그림은 꾸밈이 아니라 뜻을 전한다. 한 화면의 그래픽은 한 가지 시각 언어로 말한다.
+
+**고정할 것**: 격자(예: 24 단위), 선 두께, 끝·이음 모양, 모서리 반경, 채움/선 방식, 색 역할(본문색 + 강조 1개).
+**변수로 둘 것**: 각 그림의 형태, 강조색 값, 크기(16·20·24·32…).
+
+## 규칙표 (그리기 전에 정한다)
+
+| 항목 | 기본값 | 이유 |
+|---|---|---|
+| 격자 | 24 × 24, 여백 2 | 16~32px에서 선이 픽셀에 맞는다 |
+| 방식 | 선(outline) 또는 채움(fill) 하나 | 섞이면 무게가 들쭉날쭉해 보인다 |
+| 선 두께 | 2 (24 격자 기준) | 작은 크기에서도 읽힌다 |
+| 끝·이음 | round / round | 부드러운 인상으로 통일 (각진 브랜드면 butt / miter로 통일) |
+| 모서리 | 2 | 사각형마다 다르게 쓰지 않는다 |
+| 색 | `currentColor` + 강조 1개 | 테마가 바뀌어도 따라가고, 강조는 상태 표시에만 |
+| 금지 | 그라데이션, 필터(그림자·블러), 래스터 이미지 삽입, 글자 | 작은 크기에서 뭉개지고 테마를 따르지 않는다 |
+
+일러스트(큰 그림)는 선 두께를 크기에 비례해 정하고(예: 240px 그림에 3), 색은 테마의 역할 토큰 3~4개 안에서 쓴다.
+
+## 절차
+
+1. **쓰임새를 적는다**: 어디에(버튼, 내비, 빈 화면), 어떤 크기로, 무슨 뜻을 전하나. 뜻이 글자로 충분하면 그림을 만들지 않는다.
+2. **규칙표를 채운다**: 기존 제품에 아이콘이 있으면 그 규칙을 재서 따른다(`svg_system.py`로 기존 세트를 먼저 돌린다).
+3. **격자에서 그린다**: 좌표는 0.5 단위로. 아이콘마다 `<g id="이름">` 또는 `<symbol id="이름">`로 묶거나 파일 하나에 하나.
+4. **실제 크기에서 본다**: 16, 20, 24px에서 렌더해 뜻이 읽히는지, 선이 흐려지지 않는지 본다.
+5. **검사**: `svg_system.py`가 exit 0.
+
+## 의도 이탈 제거
+
+- 받는 사람은 SVG 코드가 아니라 **실제 크기의 그림**을 본다. 쓰일 크기와 배경(밝은·어두운 테마)에서 렌더해 확인한다.
+- 요청에 없던 장식(그라데이션, 반짝임, 그림자, 이모지)은 이탈이다. 지우거나 이유를 남긴다.
+- 사람이 먼저 찾은 어긋남(예: 한 아이콘만 커 보임)은 규칙표에 항목으로 더하고, 잡을 수 있으면 검사에 넣는다.
+
+## 검사
+
+```bash
+python scripts/svg_system.py <icons.svg | 폴더> [--max-colors 2] [--allow-gradient] [--grid 0.5]
+```
+
+| 항목 | 판정 |
+|---|---|
+| 채움 아이콘과 선 아이콘이 섞임 | FAIL |
+| 실제 선 두께(stroke-width × 변환 배율)가 2가지 이상 | FAIL |
+| 색이 `--max-colors`보다 많음(`none`·`currentColor` 제외) | FAIL |
+| 그라데이션, 필터, 래스터 이미지 | FAIL (`--allow-gradient`로 허용) |
+| 끝·이음 모양이 다름, 모서리 반경 여러 개, 격자 밖 좌표 20% 초과, 파일마다 다른 viewBox, 아이콘 안의 글자 | WARN |
+
+웹에 넣은 뒤의 색 개수와 대비는 `anti-ui-slop-pro`의 `ui_gate.py`, `render.py`가 이어서 본다.

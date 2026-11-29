@@ -83,7 +83,7 @@ def to_hsl(c):
         if c.startswith("oklch"):
             L = nums[0] if "%" in c.split()[0] else nums[0] * 100
             return "oklch", nums[2] if len(nums) > 2 else 0, nums[1], L
-    except (ValueError, IndexError):
+    except (ValueError, IndexError):  # colour we cannot parse: treated as unknown below
         pass
     return None
 
@@ -131,6 +131,8 @@ class Markup(HTMLParser):
         cls = self.classes(attrs)
         line = self.getpos()[0]
         depth = len(self.stack)
+        for k in [k for k in self.last_closed if k > depth]:   # a new parent: siblings of earlier parents are not "right above"
+            del self.last_closed[k]
         ident = " ".join(cls) + " " + attrs.get("id", "")
         if re.search(r"eyebrow|kicker|overline|pretitle|supertitle", ident, re.I):
             self.hits.append(("eyebrow", line, f"class '{ident.strip()}'"))

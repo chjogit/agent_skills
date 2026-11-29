@@ -25,7 +25,7 @@ def load(path):
             for k in ("prediction", "base_value"):
                 try:
                     rec[k] = float(rec[k])
-                except (KeyError, TypeError, ValueError):
+                except (KeyError, TypeError, ValueError):  # missing or non-numeric: main() reports it per record
                     pass
             rows.append(rec)
         return rows

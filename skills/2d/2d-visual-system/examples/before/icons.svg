@@ -1,13 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 100" width="800" height="200">
   <rect width="400" height="100" fill="#ffffff"/>
-  <!-- play: filled, sharp -->
-  <polygon points="30,30 30,70 66,50" fill="#e11d48"/>
-  <!-- folder: thin outline, round -->
-  <rect x="110" y="34" width="50" height="34" rx="9" fill="none" stroke="#2563eb" stroke-width="1"/>
-  <!-- mic: thick outline, larger -->
-  <rect x="216" y="18" width="22" height="44" rx="11" fill="none" stroke="#16a34a" stroke-width="6"/>
-  <path d="M206 54 q21 28 42 0 M227 76 v12" fill="none" stroke="#16a34a" stroke-width="6"/>
-  <!-- settings: emoji-like gradient blob -->
+  <g id="play"><polygon points="30,30 30,70 66,50" fill="#e11d48"/></g>
+  <g id="folder"><rect x="110" y="34" width="50" height="34" rx="9" fill="none" stroke="#2563eb" stroke-width="1"/></g>
+  <g id="mic"><rect x="216" y="18" width="22" height="44" rx="11" fill="none" stroke="#16a34a" stroke-width="6"/>
+  <path d="M206 54 q21 28 42 0 M227 76 v12" fill="none" stroke="#16a34a" stroke-width="6"/></g>
   <defs><linearGradient id="g"><stop offset="0" stop-color="#f59e0b"/><stop offset="1" stop-color="#a855f7"/></linearGradient></defs>
-  <circle cx="335" cy="50" r="16" fill="url(#g)"/><circle cx="335" cy="50" r="6" fill="#fff"/>
+  <g id="settings"><circle cx="335" cy="50" r="16" fill="url(#g)"/><circle cx="335" cy="50" r="6" fill="#fff"/></g>
 </svg>

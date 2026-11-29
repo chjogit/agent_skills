@@ -7,20 +7,26 @@
    {
     "image": "examples/before/icons.svg"
    }
+  ],
+  "run": [
+   "python3 scripts/svg_system.py examples/before/icons.svg"
   ]
  },
  "after": {
   "title": "한 가지 시각 언어",
-  "desc": "24 단위 격자, 선 2px, 둥근 끝과 이음, 색은 본문색 하나. 아이콘은 꾸밈이 아니라 뜻을 전한다.",
+  "desc": "24 단위 격자, 선 두께 2(이 그림은 2배로 그려 실제 두께 4.0), 둥근 끝과 이음, 색은 본문색 하나. 아이콘은 꾸밈이 아니라 뜻을 전한다.",
   "show": [
    {
     "image": "examples/after/icons.svg"
    }
+  ],
+  "run": [
+   "python3 scripts/svg_system.py examples/after/icons.svg"
   ]
  },
  "changes": [
-  "선 두께 3종에서 1종으로, 색 5개(그라데이션 포함)에서 1개로 줄었다.",
-  "모든 아이콘이 같은 크기 상자 안에서 같은 무게로 보인다.",
-  "이 스킬은 판단 원칙이라 검사 코드가 없다. 웹에 쓰면 색과 개수는 anti-ui-slop-pro의 ui_gate.py가 잡는다."
+  "채움 아이콘 2개와 선 아이콘 2개가 섞여 있던 것을 선 하나로 통일했다.",
+  "실제 선 두께가 1과 6에서 하나로, 색이 5개(그라데이션 포함)에서 1개로 줄었다.",
+  "모든 아이콘이 같은 24 단위 격자, 같은 둥근 끝과 이음을 쓴다."
  ]
 }

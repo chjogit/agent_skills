@@ -1,0 +1,782 @@
+<!doctype html>
+<html lang="ko" data-theme="navy">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Editorial 3D Motion Web</title>
+<meta name="description" content="8px 격자, 역할별 색 토큰, 조절 가능한 모션, 순수 Canvas 3D 배경으로 만든 스크롤 웹페이지 시작 템플릿.">
+<script>document.documentElement.classList.add("js")</script>
+<style>
+/* ============================================================
+   1. TOKENS
+   Fixed: roles (semantic names), the 8px scale, motion tokens, contrast floors.
+   Variable: primitive values (OKLCH), theme mapping, fonts.
+   ============================================================ */
+:root {
+  /* primitives: OKLCH. Components never use these directly. */
+  --navy-24: oklch(24% 0.045 266);
+  --navy-29: oklch(28.8% 0.05 266);     /* #1F2A44 */
+  --navy-36: oklch(36% 0.05 266);
+  --navy-48: oklch(48% 0.06 266);
+  --beige-84: oklch(83.9% 0.046 83);    /* #D9C8A9 */
+  --beige-92: oklch(92% 0.028 83);
+  --beige-76: oklch(76% 0.04 83);
+  --amber-80: oklch(80% 0.11 75);
+  --stone-96: oklch(96% 0.01 80);
+  --stone-90: oklch(90% 0.014 80);
+  --stone-82: oklch(82% 0.016 80);
+  --ink-22: oklch(22% 0.03 266);
+  --ink-44: oklch(44% 0.03 266);
+  --blue-46: oklch(46% 0.13 262);
+  --paper-99: oklch(99% 0.003 80);
+  --studio-16: oklch(16% 0.006 260);
+  --studio-22: oklch(22% 0.008 260);
+  --studio-34: oklch(34% 0.01 260);
+  --studio-72: oklch(72% 0.012 260);
+  --studio-94: oklch(94% 0.006 260);
+  --sky-78: oklch(78% 0.09 235);
+
+  /* 8px grid (4px for micro adjustments) */
+  --s-half: 4px; --s1: 8px; --s2: 16px; --s3: 24px; --s4: 32px; --s5: 40px; --s6: 48px; --s8: 64px; --s12: 96px; --s15: 120px;
+  --gutter: clamp(16px, 4vw, 32px);          /* page side padding */
+  --section-gap: clamp(64px, 10vw, 120px);   /* between sections */
+  --card-pad: clamp(20px, 3vw, 32px);        /* inside cards and panels */
+  --title-gap: clamp(8px, 1vw, 16px);        /* title to its body */
+  --page-max: 1240px;
+
+  /* motion: every duration and delay goes through --motion-scale (1 normal, 2 = half speed, 0 = off) */
+  --motion-scale: 1;
+  --dur-1: calc(120ms * var(--motion-scale));   /* state feedback: hover, press */
+  --dur-2: calc(240ms * var(--motion-scale));   /* small moves: magnetic pull, toggles */
+  --dur-3: calc(480ms * var(--motion-scale));   /* panel changes, cross-fades */
+  --dur-4: calc(800ms * var(--motion-scale));   /* entrances: line reveals */
+  --stagger: calc(70ms * var(--motion-scale));
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);   /* things arriving */
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);/* things moving between two places */
+  --ease-in: cubic-bezier(0.5, 0, 0.75, 0);     /* things leaving */
+
+  --font-display: "Noto Serif KR", "Noto Serif CJK KR", "Source Han Serif K", serif;
+  --font-body: "Pretendard", "Noto Sans KR", "Noto Sans CJK KR", sans-serif;
+  --font-mono: "JetBrains Mono", "Noto Sans Mono CJK KR", monospace;
+  --radius-s: 4px;
+  --radius-m: 8px;
+}
+
+/* themes: only the role → primitive mapping changes */
+[data-theme="navy"] {
+  --bg: var(--navy-29);              /* page ground, 60% of the area */
+  --surface: var(--navy-24);         /* panels that sit over the 3D layer */
+  --text-primary: var(--beige-92);   /* body text, 4.5:1+ on --bg and --surface */
+  --text-muted: var(--beige-76);     /* captions and secondary text, 4.5:1+ */
+  --border: var(--navy-48);          /* hairlines between blocks */
+  --theme-accent: var(--amber-80);   /* the one action and the active state, 10% or less */
+  --accent-contrast: var(--navy-24); /* text on the accent, 4.5:1+ */
+  --line: var(--beige-84);           /* 3D wireframe colour, drawn at 8-25% opacity */
+}
+[data-theme="stone"] {   /* same roles as navy, light ground */
+  --bg: var(--stone-96);             /* page ground */
+  --surface: var(--paper-99);        /* panels over the 3D layer */
+  --text-primary: var(--ink-22);     /* body text, 4.5:1+ */
+  --text-muted: var(--ink-44);       /* secondary text, 4.5:1+ */
+  --border: var(--stone-82);         /* hairlines */
+  --theme-accent: var(--blue-46); /* the one action, 10% or less */
+  --accent-contrast: var(--paper-99); /* text on the accent, 4.5:1+ */
+  --line: var(--ink-44); /* 3D wireframe, 8-25% opacity */
+}
+[data-theme="studio"] {  /* same roles, near-black ground */
+  --bg: var(--studio-16);            /* page ground */
+  --surface: var(--studio-22);       /* panels over the 3D layer */
+  --text-primary: var(--studio-94);  /* body text, 4.5:1+ */
+  --text-muted: var(--studio-72);    /* secondary text, 4.5:1+ */
+  --border: var(--studio-34);        /* hairlines */
+  --theme-accent: var(--sky-78); /* the one action, 10% or less */
+  --accent-contrast: var(--studio-16); /* text on the accent, 4.5:1+ */
+  --line: var(--studio-72); /* 3D wireframe, 8-25% opacity */
+}
+:root { --accent: var(--accent-user, var(--theme-accent)); }   /* live picker overrides the theme accent */
+
+[data-motion="slow"] { --motion-scale: 2; }
+[data-motion="off"] { --motion-scale: 0; }
+
+/* ============================================================
+   2. BASE
+   ============================================================ */
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--bg); color: var(--text-primary); overflow-x: clip; }
+body { margin: 0; font: 17px/1.7 var(--font-body); word-break: keep-all; overflow-wrap: break-word; }
+.clause { display: inline-block; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+button { font: inherit; color: inherit; }
+
+#stage { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; transition: opacity var(--dur-3) var(--ease-in-out); }
+html[data-3d="off"] #stage { opacity: 0; }
+.page { position: relative; z-index: 1; }
+.wrap { max-width: var(--page-max); margin-inline: auto; padding-inline: var(--gutter); }
+
+/* scroll progress: transform only */
+.progress { position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 30; background: var(--accent); transform-origin: 0 50%; transform: scaleX(var(--progress, 0)); }
+
+/* header and controls */
+.top { position: sticky; top: 0; z-index: 20; background: color-mix(in oklch, var(--bg) 88%, transparent); border-bottom: 1px solid var(--border); }
+.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: var(--s2); min-height: 64px; flex-wrap: wrap; padding-block: var(--s1); }
+.brand { font: 600 17px/1 var(--font-display); text-decoration: none; }
+.controls { display: flex; align-items: center; gap: var(--s2); flex-wrap: wrap; }
+.seg { display: inline-flex; border: 1px solid var(--border); border-radius: var(--radius-m); padding: 2px; gap: 2px; }
+.seg button, .chip { min-height: 44px; min-width: 44px; padding: 0 var(--s2); border: 0; border-radius: var(--radius-s); background: transparent; cursor: pointer; font-size: 15px; transition: background-color var(--dur-1) var(--ease-out), color var(--dur-1) var(--ease-out); }
+.seg button[aria-pressed="true"] { background: var(--accent); color: var(--accent-contrast); font-weight: 600; }
+.seg button:hover:not([aria-pressed="true"]), .chip:hover { background: var(--surface); }
+.chip { border: 1px solid var(--border); }
+.chip[aria-pressed="true"] { border-color: var(--accent); }
+.label-s { font-size: 14px; color: var(--text-muted); }
+
+/* ============================================================
+   3. EDITORIAL LAYOUT (asymmetric 12 columns, hairlines, gap over margin)
+   ============================================================ */
+.section { padding-block: var(--section-gap); border-top: 1px solid var(--border); }
+.section:first-of-type { border-top: 0; }
+.grid12 { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--s3) var(--s4); }
+.idx { grid-column: 1 / span 2; font: 500 14px/1.6 var(--font-mono); color: var(--text-muted); }
+.body { grid-column: 3 / span 7; display: flex; flex-direction: column; gap: var(--s3); }
+.aside { grid-column: 10 / span 3; align-self: end; }
+.titled { display: flex; flex-direction: column; gap: var(--title-gap); }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 600; margin: 0; letter-spacing: -0.01em; }
+h1 { font-size: clamp(40px, 7vw, 88px); line-height: 1.08; }
+h2 { font-size: clamp(28px, 4vw, 48px); line-height: 1.18; }
+h3 { font-size: 22px; line-height: 1.35; }
+p { margin: 0; }
+.lead { font-size: clamp(18px, 1.6vw, 21px); color: var(--text-primary); max-width: 34em; }
+.muted { color: var(--text-muted); }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-m); padding: var(--card-pad); display: flex; flex-direction: column; gap: var(--s2); }
+.hero { min-height: calc(100svh - 64px); display: grid; align-content: center; padding-block: var(--s12); }
+.hero .body { grid-column: 1 / span 9; }
+.actions { display: flex; gap: var(--s2); align-items: center; flex-wrap: wrap; }
+
+/* line reveal: content is visible without JS; JS adds .js and reveals on intersection */
+.line { display: block; overflow: clip; padding-bottom: 0.06em; }
+.line > span { display: inline-block; }
+.js [data-reveal] .line > span { transform: translateY(105%); opacity: 0; transition: transform var(--dur-4) var(--ease-out), opacity var(--dur-3) var(--ease-out); transition-delay: calc(var(--i, 0) * var(--stagger)); }
+.js [data-reveal].is-in .line > span { transform: none; opacity: 1; }
+
+/* the one primary action, with a magnetic pull (transform only) */
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 var(--s4); border-radius: var(--radius-m); background: var(--accent); color: var(--accent-contrast); font-weight: 600; text-decoration: none; border: 0; cursor: pointer;
+  transform: translate(calc(var(--mx, 0) * 1px), calc(var(--my, 0) * 1px)); transition: transform var(--dur-2) var(--ease-out), background-color var(--dur-1) var(--ease-out); }
+.btn:hover { background: color-mix(in oklch, var(--accent) 88%, var(--text-primary)); }
+.btn:active { transform: translate(calc(var(--mx, 0) * 1px), calc(var(--my, 0) * 1px)) scale(0.98); }
+.link { text-decoration: underline; text-underline-offset: 4px; min-height: 44px; display: inline-flex; align-items: center; }
+
+/* colour section */
+.swatches { display: flex; gap: var(--s1); flex-wrap: wrap; }
+.contrast { width: 100%; border-collapse: collapse; font-size: 15px; }
+.contrast th, .contrast td { text-align: left; padding: var(--s1) 0; border-bottom: 1px solid var(--border); font-weight: 400; }
+.contrast td:last-child { text-align: right; font-family: var(--font-mono); white-space: nowrap; }
+.picker { display: flex; align-items: center; gap: var(--s2); flex-wrap: wrap; }
+.picker input[type="color"] { width: 48px; height: 44px; padding: 0; border: 1px solid var(--border); border-radius: var(--radius-s); background: none; cursor: pointer; }
+
+/* easing demo */
+.tracks { display: flex; flex-direction: column; gap: var(--s2); }
+.track { display: grid; grid-template-columns: 112px 1fr; align-items: center; gap: var(--s2); font: 14px/1.4 var(--font-mono); color: var(--text-muted); }
+.rail { position: relative; height: 24px; border-bottom: 1px solid var(--border); }
+.dot { position: absolute; left: 0; top: 4px; width: 16px; height: 16px; border-radius: 50%; background: var(--accent); }
+
+/* sticky deep-dive: steps on the left, the visual state sticks on the right */
+.steps { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--s4); }
+.steps ol { grid-column: 1 / span 6; list-style: none; margin: 0; padding: 0; }
+.step { min-height: 70vh; display: flex; flex-direction: column; justify-content: center; gap: var(--title-gap); padding-left: var(--s3); border-left: 2px solid var(--border); transition: border-color var(--dur-2) var(--ease-out); }
+.step[aria-current="step"] { border-left-color: var(--accent); }
+.sticky { grid-column: 8 / span 5; position: sticky; top: 30vh; align-self: start; }
+.state { position: relative; min-height: 220px; padding: 0; }
+.state > div { position: absolute; inset: 0; padding: var(--card-pad); display: flex; flex-direction: column; gap: var(--s2); opacity: 0; transform: translateY(8px); transition: opacity var(--dur-3) var(--ease-out), transform var(--dur-3) var(--ease-out); }
+.state > div.on { opacity: 1; transform: none; }
+.meter { height: 4px; background: var(--border); overflow: clip; }
+.meter i { display: block; height: 100%; background: var(--accent); transform-origin: 0 50%; transform: scaleX(var(--v, 0)); transition: transform var(--dur-3) var(--ease-out); }
+
+footer { padding-block: var(--s12) var(--s8); border-top: 1px solid var(--border); }
+
+/* telemetry HUD */
+.hud { position: fixed; left: var(--s2); bottom: var(--s2); z-index: 25; font: 12px/1.6 var(--font-mono); color: var(--text-muted); background: color-mix(in oklch, var(--surface) 90%, transparent); border: 1px solid var(--border); border-radius: var(--radius-s); padding: var(--s1) var(--s2); min-width: 210px; }
+.hud[hidden] { display: none; }
+.hud b { color: var(--text-primary); font-weight: 500; }
+
+@media (max-width: 900px) {
+  .idx, .body, .aside, .hero .body { grid-column: 1 / -1; }
+  .steps ol, .sticky { grid-column: 1 / -1; }
+  .sticky { position: relative; top: 0; order: -1; }
+  .step { min-height: 46vh; }
+}
+@media (max-width: 560px) {
+  body { font-size: 16px; }
+  .hud { display: none; }
+  .track { grid-template-columns: 88px 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html:not([data-motion]) { --motion-scale: 0; }   /* before JS runs */
+}
+</style>
+</head>
+<body>
+<canvas id="stage" aria-hidden="true"></canvas>
+<div class="progress" data-progress aria-hidden="true"></div>
+
+<div class="page">
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="#top">Editorial Motion</a>
+      <div class="controls">
+        <div class="seg" role="group" aria-label="모션 속도">
+          <button type="button" data-motion-option="normal" aria-pressed="true">1x</button>
+          <button type="button" data-motion-option="slow" aria-pressed="false">0.5x</button>
+          <button type="button" data-motion-option="off" aria-pressed="false">끔</button>
+        </div>
+        <button type="button" class="chip" data-3d-toggle aria-pressed="true">3D 켜짐</button>
+        <button type="button" class="chip" data-hud-toggle aria-pressed="false">HUD</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="wrap hero" data-scene="grid" aria-labelledby="h-hero">
+      <div class="grid12">
+        <div class="body">
+          <h1 id="h-hero" data-reveal><span class="line"><span style="--i:0">공간이 읽히는 웹,</span></span><span class="line"><span style="--i:1">설명할 수 있는 모션</span></span></h1>
+          <p class="lead" data-reveal><span class="line"><span style="--i:2"><span class="clause">8px 격자와 역할별 색,</span> <span class="clause">속도를 조절할 수 있는 모션과</span> <span class="clause">외부 라이브러리 없는 3D 배경을</span> <span class="clause">한 장으로 묶은 시작 템플릿입니다.</span></span></span></p>
+          <div class="actions">
+            <a class="btn" href="#system" data-magnetic>구조 살펴보기</a>
+            <span class="label-s"><span class="clause">스크롤하면 배경의 카메라가 움직입니다.</span> <span class="clause">위의 버튼으로 속도를 바꾸거나 끌 수 있습니다.</span></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="system" data-scene="grid" aria-labelledby="h-space">
+      <div class="wrap grid12">
+        <p class="idx">01 여백</p>
+        <div class="body">
+          <div class="titled" data-reveal>
+            <h2 id="h-space"><span class="line"><span><span class="clause">8px 격자 위에서,</span> <span class="clause">간격이 위계를 만듭니다</span></span></span></h2>
+            <p class="muted"><span class="clause">모든 간격은 8의 배수이고,</span> <span class="clause">아주 작은 보정만 4px을 씁니다.</span> <span class="clause">가까운 것은 가깝게,</span> <span class="clause">다른 묶음은 멀게 둡니다.</span></p>
+          </div>
+          <div class="panel">
+            <table class="contrast" aria-label="간격 토큰">
+              <tr><th>페이지 좌우 여백</th><td>16 → 32px</td></tr>
+              <tr><th>섹션 사이</th><td>64 → 120px</td></tr>
+              <tr><th>카드 안쪽</th><td>20 → 32px</td></tr>
+              <tr><th>제목과 본문</th><td>8 → 16px</td></tr>
+            </table>
+          </div>
+        </div>
+        <p class="aside muted label-s"><span class="clause">간격은 margin 대신</span> <span class="clause">부모의 gap으로 줍니다.</span></p>
+      </div>
+    </section>
+
+    <section class="section" id="color" data-scene="wave" aria-labelledby="h-color">
+      <div class="wrap grid12">
+        <p class="idx">02 색</p>
+        <div class="body">
+          <div class="titled" data-reveal>
+            <h2 id="h-color"><span class="line"><span><span class="clause">색은 이름이 아니라</span> <span class="clause">역할로 부릅니다</span></span></span></h2>
+            <p class="muted"><span class="clause">테마를 바꾸면 역할과 원시 색의 연결만 바뀝니다.</span> <span class="clause">강조색을 직접 골라도,</span> <span class="clause">대비가 기준 아래로 내려가면 바로 알려 줍니다.</span></p>
+          </div>
+          <div class="panel">
+            <div class="swatches" role="group" aria-label="테마">
+              <button type="button" class="chip" data-theme-option="navy" aria-pressed="true">Deep Navy</button>
+              <button type="button" class="chip" data-theme-option="stone" aria-pressed="false">Warm Stone</button>
+              <button type="button" class="chip" data-theme-option="studio" aria-pressed="false">Dark Studio</button>
+            </div>
+            <div class="picker">
+              <label for="accent">강조색</label>
+              <input id="accent" type="color" value="#e6b25c">
+              <button type="button" class="chip" data-accent-reset>테마 기본값</button>
+              <button type="button" class="chip" data-accent-fix hidden>대비 맞추기</button>
+            </div>
+            <table class="contrast" aria-label="실시간 대비">
+              <tbody data-contrast></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="motion" data-scene="wave" aria-labelledby="h-motion">
+      <div class="wrap grid12">
+        <p class="idx">03 모션</p>
+        <div class="body">
+          <div class="titled" data-reveal>
+            <h2 id="h-motion"><span class="line"><span><span class="clause">움직임마다 이유가 있고,</span> <span class="clause">멈출 수 있습니다</span></span></span></h2>
+            <p class="muted"><span class="clause">모든 시간은 --motion-scale을 곱해서 정합니다.</span> <span class="clause">0.5x로 늦춰 보면</span> <span class="clause">타이밍을 눈으로 확인할 수 있습니다.</span></p>
+          </div>
+          <div class="panel">
+            <div class="tracks" data-easing-demo>
+              <div class="track"><span>ease-out</span><div class="rail"><i class="dot" data-ease="cubic-bezier(0.2, 0.7, 0.2, 1)"></i></div></div>
+              <div class="track"><span>ease-in-out</span><div class="rail"><i class="dot" data-ease="cubic-bezier(0.65, 0, 0.35, 1)"></i></div></div>
+              <div class="track"><span>linear</span><div class="rail"><i class="dot" data-ease="linear"></i></div></div>
+            </div>
+            <div class="actions"><button type="button" class="chip" data-easing-play>세 곡선 비교 재생</button><span class="label-s" data-easing-note></span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="dive" data-scene="planes" aria-labelledby="h-dive">
+      <div class="wrap">
+        <div class="titled" data-reveal style="margin-bottom: var(--s6)">
+          <h2 id="h-dive"><span class="line"><span>한 단계씩, 같은 화면에서</span></span></h2>
+          <p class="muted"><span class="clause">왼쪽 글이 바뀌면,</span> <span class="clause">오른쪽 상태와 배경의 층이 같이 바뀝니다.</span></p>
+        </div>
+        <div class="steps">
+          <ol>
+            <li class="step" data-step="0"><h3>공간</h3><p class="muted"><span class="clause">격자와 여백으로</span> <span class="clause">읽는 순서를 정합니다.</span></p></li>
+            <li class="step" data-step="1"><h3>색</h3><p class="muted"><span class="clause">역할 토큰과 대비 기준으로</span> <span class="clause">테마가 바뀌어도 위계를 지킵니다.</span></p></li>
+            <li class="step" data-step="2"><h3>모션</h3><p class="muted"><span class="clause">transform과 opacity만 움직이고,</span> <span class="clause">속도는 한 값으로 조절합니다.</span></p></li>
+            <li class="step" data-step="3"><h3>성능</h3><p class="muted"><span class="clause">화면이 좁거나 느리면 선을 줄이고,</span> <span class="clause">탭이 가려지면 멈춥니다.</span></p></li>
+          </ol>
+          <div class="sticky">
+            <div class="panel state" aria-live="polite" data-state>
+              <div data-state-of="0"><h3>공간</h3><p class="muted">격자 밀도</p><div class="meter"><i style="--v:0.25"></i></div></div>
+              <div data-state-of="1"><h3>색</h3><p class="muted">강조색 면적 10% 이하</p><div class="meter"><i style="--v:0.1"></i></div></div>
+              <div data-state-of="2"><h3>모션</h3><p class="muted">합성 속성만 사용</p><div class="meter"><i style="--v:1"></i></div></div>
+              <div data-state-of="3"><h3>성능</h3><p class="muted">프레임 예산 16.7ms</p><div class="meter"><i style="--v:0.6"></i></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="close" data-scene="rings" aria-labelledby="h-close">
+      <div class="wrap grid12">
+        <p class="idx">04 정리</p>
+        <div class="body">
+          <div class="titled" data-reveal>
+            <h2 id="h-close"><span class="line"><span><span class="clause">고정할 것은 고정하고,</span> <span class="clause">바꿀 것은 값으로 둡니다</span></span></span></h2>
+            <p class="muted"><span class="clause">역할, 간격 단계, 모션 토큰, 대비 기준은 고정입니다.</span> <span class="clause">색 값, 서체, 3D 장면의 모양은 변수입니다.</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap"><p class="label-s"><span class="clause">Canvas 2D만으로 그린 배경입니다.</span> <span class="clause">외부 3D 라이브러리를 쓰지 않습니다.</span></p></div>
+  </footer>
+</div>
+
+<aside class="hud" data-hud hidden aria-label="3D 상태"></aside>
+
+<script>
+(() => {
+  "use strict";
+  const root = document.documentElement;
+  const store = {
+    get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* private mode */ } },
+  };
+
+  /* ---------- colour helpers: browser-normalised RGB, WCAG contrast, OKLCH ---------- */
+  const probe = document.createElement("canvas").getContext("2d", { willReadFrequently: true });
+  function toRGB(css) {                       // any CSS colour (oklch, color-mix, hex) -> [r,g,b] 0..255
+    probe.clearRect(0, 0, 1, 1);
+    probe.fillStyle = "#000"; probe.fillStyle = css; probe.fillRect(0, 0, 1, 1);
+    const d = probe.getImageData(0, 0, 1, 1).data;
+    return [d[0], d[1], d[2]];
+  }
+  const lin = (c) => { c /= 255; return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; };
+  const luminance = ([r, g, b]) => 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
+  function contrast(a, b) { const [x, y] = [luminance(a), luminance(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); }
+  const token = (name) => getComputedStyle(root).getPropertyValue(name).trim();
+
+  function hexToOklch(hex) {
+    const [r, g, b] = [1, 3, 5].map((i) => lin(parseInt(hex.slice(i, i + 2), 16)));
+    const l = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b);
+    const m = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b);
+    const s = Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b);
+    const L = 0.2104542553 * l + 0.793617785 * m - 0.0040720468 * s;
+    const A = 1.9779984951 * l - 2.428592205 * m + 0.4505937099 * s;
+    const B = 0.0259040371 * l + 0.7827717662 * m - 0.808675766 * s;
+    return [L, Math.hypot(A, B), (Math.atan2(B, A) * 180 / Math.PI + 360) % 360];
+  }
+  const oklchCss = (L, C, H) => `oklch(${(L * 100).toFixed(1)}% ${C.toFixed(3)} ${H.toFixed(1)})`;
+
+  /* ---------- motion scale: 1 normal, 2 half speed, 0 off ---------- */
+  const reduceQuery = matchMedia("(prefers-reduced-motion: reduce)");
+  const SCALE = { normal: 1, slow: 2, off: 0 };
+  let motionScale = 1;
+  function setMotion(mode, fromUser) {
+    root.dataset.motion = mode;
+    motionScale = SCALE[mode];
+    document.querySelectorAll("[data-motion-option]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.motionOption === mode)));
+    if (fromUser) store.set("motion", mode);
+    if (mode === "off") revealAll();
+    engine.requestDraw();
+  }
+
+  /* ---------- 3D background engine (Canvas 2D, no libraries) ---------- */
+  const engine = (() => {
+    const canvas = document.getElementById("stage");
+    const ctx = canvas.getContext("2d");
+    const cam = { x: 0, y: 1.4, z: -6, pitch: -0.1, yaw: 0, fov: 0.9 };   // fov: focal length as a share of the viewport height
+    const POSES = {
+      grid:   { x: 0,   y: 1.4, z: -6,   pitch: -0.1, yaw: 0 },
+      wave:   { x: 0.4, y: 0.9, z: -4.5, pitch: 0.02, yaw: 0.15 },
+      planes: { x: 3.2, y: 5,   z: -5.5, pitch: 0.3,  yaw: -0.27 },
+      rings:  { x: 0,   y: 0.6, z: -7.5, pitch: 0.06, yaw: 0 },
+    };
+    const SCENES = Object.keys(POSES);
+    const NEAR = 0.1, FAR = 34;
+    const progressEl = document.querySelector("[data-progress]");
+    let w = 0, h = 0, dpr = 1, density = 2, colors = { line: [200, 200, 200], accent: [230, 170, 90] };
+    let sceneRanges = [];        // [{name, start, end}] in scroll progress, measured from the sections
+    const weights = Object.fromEntries(SCENES.map((s) => [s, s === "grid" ? 1 : 0]));
+    let time = 0, activeStep = 0, enabled = true, running = false, rafId = 0, last = 0;
+    let fpsEma = 60, slowFrames = 0, segments = 0, pendingDraw = false;
+    let scrollY = window.scrollY, maxScroll = 1, t = 0;
+    const stats = (window.__motion = { scene: "grid", t: 0, cam, segments: 0, fps: 60, density, motionScale: 1, threeD: true, running: false, drawCount: 0 });
+
+    /* geometry is built once per density level, not per frame */
+    let geo = {};
+    function build() {
+      const step = [2, 1, 0.5][density], depth = [16, 24, 30][density];
+      const grid = [];
+      for (let x = -12; x <= 12; x += step) grid.push([[x, 0, 0], [x, 0, depth]]);
+      for (let z = 0; z <= depth; z += step) grid.push([[-12, 0, z], [12, 0, z]]);
+      const ribbons = [3, 4, 6][density], points = [24, 40, 64][density];
+      const ringSegs = [36, 64, 96][density];
+      geo = { grid, ribbons, points, ringSegs };
+    }
+
+    /* camera space: translate, undo yaw (turn right = +) then pitch (look down = +). z points away from the viewer. */
+    function toCam(p) {
+      const dx = p[0] - cam.x, dy = p[1] - cam.y, dz = p[2] - cam.z;
+      const cy = Math.cos(cam.yaw), sy = Math.sin(cam.yaw), cp = Math.cos(cam.pitch), sp = Math.sin(cam.pitch);
+      const x1 = cy * dx - sy * dz, z1 = sy * dx + cy * dz;
+      return [x1, cp * dy + sp * z1, -sp * dy + cp * z1];          // positive pitch looks down
+    }
+    const f = () => cam.fov * h;
+    const project = (c) => [w / 2 + (c[0] * f()) / c[2], h / 2 - (c[1] * f()) / c[2]];
+
+    /* clip a segment against the near plane so points behind the camera never blow up */
+    function segment(a, b, buckets) {
+      let p = toCam(a), q = toCam(b);
+      if (p[2] < NEAR && q[2] < NEAR) return;
+      if (p[2] < NEAR || q[2] < NEAR) {
+        const k = (NEAR - p[2]) / (q[2] - p[2]);
+        const cut = [p[0] + (q[0] - p[0]) * k, p[1] + (q[1] - p[1]) * k, NEAR];
+        if (p[2] < NEAR) p = cut; else q = cut;
+      }
+      const depth = Math.min(1, ((p[2] + q[2]) / 2) / FAR);            // 0 near .. 1 far
+      const bucket = Math.min(3, Math.floor(depth * 4));                 // 4 alpha levels, 4 strokes per frame
+      const s = project(p), e = project(q);
+      buckets[bucket].push(s[0], s[1], e[0], e[1]);
+      segments++;
+    }
+    function strokeBuckets(buckets, rgb, alpha, width) {
+      ctx.lineWidth = width;
+      for (let i = 0; i < 4; i++) {
+        const pts = buckets[i];
+        if (!pts.length) continue;
+        ctx.strokeStyle = `rgba(${rgb[0]},${rgb[1]},${rgb[2]},${(alpha * (1 - i * 0.22)).toFixed(3)})`;
+        ctx.beginPath();
+        for (let j = 0; j < pts.length; j += 4) { ctx.moveTo(pts[j], pts[j + 1]); ctx.lineTo(pts[j + 2], pts[j + 3]); }
+        ctx.stroke();
+      }
+    }
+    const fresh = () => [[], [], [], []];
+
+    const draw = {
+      grid(wt) {
+        const b = fresh();
+        for (const [a, c] of geo.grid) segment(a, c, b);
+        // two floating octahedra
+        for (let k = 0; k < 2; k++) {
+          const cx = k ? 3.5 : -3.2, cy = 1.6 + k * 0.6, cz = 7 + k * 3, r = 0.8, a = time * 0.25 * (k ? -1 : 1);
+          const v = [[r, 0, 0], [-r, 0, 0], [0, r, 0], [0, -r, 0], [0, 0, r], [0, 0, -r]].map(([x, y, z]) =>
+            [cx + x * Math.cos(a) - z * Math.sin(a), cy + y, cz + x * Math.sin(a) + z * Math.cos(a)]);
+          [[0, 2], [0, 3], [1, 2], [1, 3], [4, 2], [4, 3], [5, 2], [5, 3], [0, 4], [4, 1], [1, 5], [5, 0]].forEach(([i, j]) => segment(v[i], v[j], b));
+        }
+        strokeBuckets(b, colors.line, 0.22 * wt, 1);
+      },
+      wave(wt) {
+        const b = fresh();
+        for (let r = 0; r < geo.ribbons; r++) {
+          let prev = null;
+          for (let i = 0; i <= geo.points; i++) {
+            const x = -8 + (16 * i) / geo.points, z = 3 + r * 1.4;
+            const p = [x, 0.8 + 0.55 * Math.sin(x * 0.7 + time * 0.9 + r * 0.8) + r * 0.18, z + 0.4 * Math.cos(x * 0.5 + time * 0.6)];
+            if (prev) segment(prev, p, b);
+            prev = p;
+          }
+        }
+        strokeBuckets(b, colors.line, 0.24 * wt, 1.2);
+      },
+      planes(wt) {
+        const b = fresh(), hi = fresh(), s = 2.2;
+        for (let k = 0; k < 4; k++) {
+          const lift = k === activeStep ? 0.25 : 0, y = k * 0.9 + lift, cz = 6;
+          const c = [[-s, y, cz - s], [s, y, cz - s], [s, y, cz + s], [-s, y, cz + s]];
+          const target = k === activeStep ? hi : b;
+          for (let i = 0; i < 4; i++) segment(c[i], c[(i + 1) % 4], target);
+          if (k === activeStep) for (let i = -1; i <= 1; i++) segment([-s, y, cz + i * s * 0.5], [s, y, cz + i * s * 0.5], hi);
+        }
+        strokeBuckets(b, colors.line, 0.2 * wt, 1);
+        strokeBuckets(hi, colors.accent, 0.55 * wt, 1.6);
+      },
+      rings(wt) {
+        const b = fresh();
+        [2, 3.2, 4.4].forEach((r, k) => {
+          const a0 = time * 0.12 * (k % 2 ? -1 : 1);
+          let prev = null;
+          for (let i = 0; i <= geo.ringSegs; i++) {
+            const a = a0 + (i / geo.ringSegs) * Math.PI * 2;
+            const p = [Math.cos(a) * r, 0.2 + k * 0.05, 7 + Math.sin(a) * r];
+            if (prev) segment(prev, p, b);
+            prev = p;
+          }
+        });
+        strokeBuckets(b, colors.line, 0.2 * wt, 1);
+      },
+    };
+
+    /* scene weights from the section the reader is in, cross-faded with smoothstep */
+    const smooth = (e0, e1, x) => { const k = Math.min(1, Math.max(0, (x - e0) / (e1 - e0))); return k * k * (3 - 2 * k); };
+    function targetWeights() {
+      const out = Object.fromEntries(SCENES.map((s) => [s, 0]));
+      const fade = 0.06;
+      for (const r of sceneRanges) out[r.name] = Math.max(out[r.name], smooth(r.start - fade, r.start + fade, t) * (1 - smooth(r.end - fade, r.end + fade, t)));
+      const sum = Object.values(out).reduce((a, b) => a + b, 0) || 1;
+      for (const k in out) out[k] /= sum;
+      return out;
+    }
+
+    function measure() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);                  // cap: 3x screens cost 2.25x the pixels for no visible gain
+      w = window.innerWidth; h = window.innerHeight;
+      canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      maxScroll = Math.max(1, document.documentElement.scrollHeight - h);
+      const next = w < 768 ? 0 : w < 1200 ? 1 : 2;
+      if (next !== density || !geo.grid) { density = next; build(); }
+      sceneRanges = [...document.querySelectorAll("[data-scene]")].map((el) => {
+        const top = el.getBoundingClientRect().top + window.scrollY;      // measured on resize only, never per frame
+        return { name: el.dataset.scene, start: Math.max(0, (top - h * 0.5) / maxScroll), end: Math.min(1, (top + el.offsetHeight - h * 0.5) / maxScroll) };
+      });
+      if (sceneRanges.length) { sceneRanges[0].start = -1; sceneRanges[sceneRanges.length - 1].end = 2; }
+    }
+    function readColors() {                                              // only on theme change, never per frame
+      colors = { line: toRGB(token("--line")), accent: toRGB(token("--accent")) };
+      requestDraw();
+    }
+
+    function update(dt) {
+      t = Math.min(1, Math.max(0, scrollY / maxScroll));
+      const tw = targetWeights();
+      const target = { x: 0, y: 0, z: 0, pitch: 0, yaw: 0 };
+      for (const s of SCENES) for (const k in target) target[k] += POSES[s][k] * tw[s];
+      if (motionScale === 0) {                                           // reduced motion: no drift, no easing, no time
+        Object.assign(cam, target);
+        Object.assign(weights, tw);
+      } else {
+        const k = 1 - Math.exp((-dt * 4.5) / motionScale);               // frame-rate independent damping
+        for (const key in target) cam[key] += (target[key] - cam[key]) * k;
+        for (const s of SCENES) weights[s] += (tw[s] - weights[s]) * k;
+        time += dt / motionScale;
+      }
+    }
+
+    function render() {
+      ctx.clearRect(0, 0, w, h);
+      segments = 0;
+      if (!enabled) return;
+      for (const s of SCENES) if (weights[s] > 0.01) draw[s](weights[s]);
+      stats.drawCount++;
+    }
+
+    function publish() {
+      const top = SCENES.reduce((a, b) => (weights[a] >= weights[b] ? a : b));
+      Object.assign(stats, { scene: top, t: +t.toFixed(3), segments, fps: Math.round(fpsEma), density, motionScale, threeD: enabled, running });
+      progressEl.style.setProperty("--progress", t.toFixed(4));
+      hud();
+    }
+
+    function frame(now) {
+      const dt = Math.min(0.05, (now - (last || now)) / 1000);
+      last = now;
+      if (dt > 0) {
+        fpsEma += (1 / dt - fpsEma) * 0.05;
+        slowFrames = dt > 0.022 ? slowFrames + 1 : Math.max(0, slowFrames - 1);
+        if (slowFrames > 90 && density > 0) { density--; build(); slowFrames = 0; }   // adaptive quality
+      }
+      update(dt);
+      render();
+      publish();
+      pendingDraw = false;
+      if (running) rafId = requestAnimationFrame(frame);
+    }
+
+    /* continuous loop only while something moves on its own; otherwise draw on demand */
+    function shouldRun() { return enabled && motionScale > 0 && !document.hidden; }
+    function sync() {
+      const want = shouldRun();
+      if (want && !running) { running = true; last = 0; rafId = requestAnimationFrame(frame); }
+      if (!want && running) { running = false; cancelAnimationFrame(rafId); }
+      stats.running = running;
+      requestDraw();
+    }
+    function requestDraw() {
+      if (running || pendingDraw) return;
+      pendingDraw = true;
+      requestAnimationFrame((now) => { last = now; frame(now); });
+    }
+
+    let hudEl = null, hudAt = 0;
+    function hud() {
+      hudEl = hudEl || document.querySelector("[data-hud]");
+      if (hudEl.hidden || performance.now() - hudAt < 250) return;
+      hudAt = performance.now();
+      hudEl.innerHTML = `scene <b>${stats.scene}</b> · scroll <b>${(t * 100).toFixed(0)}%</b><br>cam z <b>${cam.z.toFixed(2)}</b> · pitch <b>${cam.pitch.toFixed(2)}</b> · yaw <b>${cam.yaw.toFixed(2)}</b><br>lines <b>${segments}</b> · fps <b>${stats.fps}</b> · ${running ? "live" : "on demand"}`;
+    }
+
+    return {
+      init() { measure(); readColors(); sync(); },
+      measure() { measure(); requestDraw(); },
+      readColors, sync, requestDraw,
+      onScroll(y) { scrollY = y; requestDraw(); },
+      setStep(i) { activeStep = i; requestDraw(); },
+      setEnabled(on) { enabled = on; root.dataset["3d"] = on ? "on" : "off"; sync(); },
+      get enabled() { return enabled; },
+    };
+  })();
+
+  /* ---------- reveals ---------- */
+  const reveals = [...document.querySelectorAll("[data-reveal]")];
+  function revealAll() { reveals.forEach((el) => el.classList.add("is-in")); }
+  if (!("IntersectionObserver" in window)) revealAll();
+  else {
+    const io = new IntersectionObserver((entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px" });
+    reveals.forEach((el) => io.observe(el));
+  }
+
+  /* ---------- sticky steps ---------- */
+  const states = [...document.querySelectorAll("[data-state-of]")];
+  const steps = [...document.querySelectorAll("[data-step]")];
+  function setStep(i) {
+    steps.forEach((s) => (Number(s.dataset.step) === i ? s.setAttribute("aria-current", "step") : s.removeAttribute("aria-current")));
+    states.forEach((s) => s.classList.toggle("on", Number(s.dataset.stateOf) === i));
+    engine.setStep(i);
+  }
+  if ("IntersectionObserver" in window) {
+    const stepObserver = new IntersectionObserver((entries) => entries.forEach((e) => e.isIntersecting && setStep(Number(e.target.dataset.step))), { rootMargin: "-45% 0px -45% 0px" });
+    steps.forEach((s) => stepObserver.observe(s));
+  }
+  setStep(0);
+
+  /* ---------- magnetic button (fine pointers, motion on) ---------- */
+  const fine = matchMedia("(pointer: fine)");
+  document.querySelectorAll("[data-magnetic]").forEach((el) => {
+    let rect = null;
+    el.addEventListener("pointerenter", () => { rect = el.getBoundingClientRect(); });   // read once per hover, not per move
+    el.addEventListener("pointermove", (e) => {
+      if (!rect || motionScale === 0 || !fine.matches) return;
+      el.style.setProperty("--mx", (((e.clientX - rect.left) / rect.width - 0.5) * 12).toFixed(1));
+      el.style.setProperty("--my", (((e.clientY - rect.top) / rect.height - 0.5) * 8).toFixed(1));
+    });
+    el.addEventListener("pointerleave", () => { el.style.setProperty("--mx", 0); el.style.setProperty("--my", 0); rect = null; });
+  });
+
+  /* ---------- easing comparison (Web Animations, scaled) ---------- */
+  const note = document.querySelector("[data-easing-note]");
+  document.querySelector("[data-easing-play]").addEventListener("click", () => {
+    const dur = 1100 * motionScale;
+    document.querySelectorAll("[data-ease]").forEach((dot) => {
+      const dist = dot.parentElement.clientWidth - dot.offsetWidth;
+      if (dur === 0) { dot.style.transform = dot.style.transform ? "" : `translateX(${dist}px)`; return; }
+      const at = dot.style.transform ? dist : 0;
+      const to = at ? 0 : dist;
+      dot.animate([{ transform: `translateX(${at}px)` }, { transform: `translateX(${to}px)` }], { duration: dur, easing: dot.dataset.ease, fill: "forwards" })
+        .finished.then(() => { dot.style.transform = to ? `translateX(${to}px)` : ""; });
+    });
+    note.textContent = dur ? `${dur}ms` : "모션 끔: 바로 이동";
+  });
+
+  /* ---------- theme, accent picker, live contrast ---------- */
+  const rows = document.querySelector("[data-contrast]");
+  const fixBtn = document.querySelector("[data-accent-fix]");
+  const picker = document.getElementById("accent");
+  function checks() {
+    const bg = toRGB(token("--bg")), surface = toRGB(token("--surface")), acc = toRGB(token("--accent"));
+    return [
+      ["본문 / 바탕", contrast(toRGB(token("--text-primary")), bg), 4.5],
+      ["보조 글자 / 패널", contrast(toRGB(token("--text-muted")), surface), 4.5],
+      ["버튼 글자 / 강조색", contrast(toRGB(token("--accent-contrast")), acc), 4.5],
+      ["강조색 / 바탕 (UI)", contrast(acc, bg), 3],
+    ];
+  }
+  function renderContrast() {
+    const list = checks();
+    rows.innerHTML = list.map(([name, r, min]) => `<tr><th>${name}</th><td>${r.toFixed(2)}:1 ${r >= min ? "통과" : `기준 ${min} 미달`}</td></tr>`).join("");
+    fixBtn.hidden = list.every(([, r, min]) => r >= min);
+  }
+  function setTheme(name, fromUser) {
+    root.dataset.theme = name;
+    document.querySelectorAll("[data-theme-option]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.themeOption === name)));
+    if (fromUser) store.set("theme", name);
+    engine.readColors();
+    renderContrast();
+  }
+  function setAccent(css) {
+    if (css) root.style.setProperty("--accent-user", css); else root.style.removeProperty("--accent-user");
+    engine.readColors();
+    renderContrast();
+  }
+  picker.addEventListener("input", () => setAccent(picker.value));
+  document.querySelector("[data-accent-reset]").addEventListener("click", () => setAccent(null));
+  fixBtn.addEventListener("click", () => {                       // keep hue and chroma, search lightness until every check passes
+    const [L0, C, H] = hexToOklch(picker.value);
+    let best = null;
+    for (let d = 0; d <= 0.6 && !best; d += 0.01) {
+      for (const L of [L0 + d, L0 - d]) {
+        if (L <= 0.05 || L >= 0.98) continue;
+        root.style.setProperty("--accent-user", oklchCss(L, C, H));
+        if (checks().every(([, r, min]) => r >= min)) { best = L; break; }
+      }
+    }
+    if (best === null) root.style.removeProperty("--accent-user");
+    picker.value = "#" + toRGB(token("--accent")).map((v) => v.toString(16).padStart(2, "0")).join("");   // show the fixed colour
+    engine.readColors();
+    renderContrast();
+  });
+  document.querySelectorAll("[data-theme-option]").forEach((b) => b.addEventListener("click", () => setTheme(b.dataset.themeOption, true)));
+
+  /* ---------- controls ---------- */
+  document.querySelectorAll("[data-motion-option]").forEach((b) => b.addEventListener("click", () => setMotion(b.dataset.motionOption, true)));
+  const toggle3d = document.querySelector("[data-3d-toggle]");
+  toggle3d.addEventListener("click", () => {
+    engine.setEnabled(!engine.enabled);
+    toggle3d.setAttribute("aria-pressed", String(engine.enabled));
+    toggle3d.textContent = engine.enabled ? "3D 켜짐" : "3D 꺼짐";
+    store.set("3d", engine.enabled ? "on" : "off");
+  });
+  const hudBtn = document.querySelector("[data-hud-toggle]");
+  hudBtn.addEventListener("click", () => {
+    const hudEl = document.querySelector("[data-hud]");
+    hudEl.hidden = !hudEl.hidden;
+    hudBtn.setAttribute("aria-pressed", String(!hudEl.hidden));
+    engine.requestDraw();
+  });
+
+  /* ---------- events: cheap handlers, the work happens in rAF ---------- */
+  window.addEventListener("scroll", () => engine.onScroll(window.scrollY), { passive: true });
+  let resizeQueued = false;
+  window.addEventListener("resize", () => { if (resizeQueued) return; resizeQueued = true; requestAnimationFrame(() => { resizeQueued = false; engine.measure(); }); });
+  new ResizeObserver(() => engine.measure()).observe(document.body);
+  document.addEventListener("visibilitychange", () => engine.sync());
+  reduceQuery.addEventListener("change", () => { if (!store.get("motion")) setMotion(reduceQuery.matches ? "off" : "normal"); });
+
+  /* ---------- start ---------- */
+  setTheme(store.get("theme") || root.dataset.theme);
+  engine.init();
+  setMotion(store.get("motion") || (reduceQuery.matches ? "off" : "normal"));
+  if (store.get("3d") === "off") toggle3d.click();
+  engine.onScroll(window.scrollY);
+})();
+</script>
+</body>
+</html>

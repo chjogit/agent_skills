@@ -1,14 +1,43 @@
 ---
 name: ux-intent-first
-description: User-intent-first UX design. Focus on jobs-to-be-done, clear flows, and accessibility without adding unnecessary complexity.
+description: 화면 흐름, 폼, 온보딩, 설정처럼 사용자가 무언가를 해내야 하는 화면을 설계하거나 고칠 때 사용. 기능 목록이 아니라 사용자의 할 일 한 문장에서 시작해 핵심 경로의 단계를 줄이고, 모든 행동에 결과를 알려 주고, ux_flow.py로 라벨·키보드·피드백·칸 수를 실제 브라우저에서 검사한다.
 license: MIT
 ---
 
 # UX Intent First
 
-## Principles
-- Start from the user’s job, not features.
-- Minimize steps to primary success path.
-- Clear feedback for every action.
-- Accessibility as default (keyboard, contrast, labels).
-- Progressive disclosure over information overload.
+사용자는 기능을 쓰러 오지 않는다. 할 일을 끝내러 온다. 화면은 그 일을 가장 짧은 길로 끝내게 하고, 매 단계 무슨 일이 일어났는지 알려 준다.
+
+**고정할 것**: 할 일 한 문장, 핵심 경로의 단계, 각 행동의 결과 표시, 접근성 기준(라벨, 키보드, 대비, 44px).
+**변수로 둘 것**: 배치, 문구의 톤, 시각 스타일, 보조 기능의 위치.
+
+## 절차
+
+1. **할 일을 한 문장으로**: "<누가> <무엇을> 해서 <무엇을 얻는다>". 예: "구매자가 설치 문제를 알리고 답장을 받는다." 이 문장에 없는 칸·버튼·단계는 후보에서 빠진다.
+2. **핵심 경로를 센다**: 들어와서 끝낼 때까지 클릭·입력 수를 적는다. 다음 단계에 꼭 필요한 정보만 묻는다. 나중에 물어도 되는 것은 나중에.
+3. **상태를 다 그린다**: 처음(빈 상태), 입력 중, 보내는 중, 오류, 완료. 완료 뒤에는 "무엇이 일어났고 다음에 무엇이 오는지"(접수 번호, 답장 시간)를 같은 자리에 보여 준다.
+4. **점진적 공개**: 고급 옵션, 드문 경우는 접어 둔다. 기본값이 대부분의 사람에게 맞게.
+5. **접근성은 기본값**: 보이는 라벨(placeholder는 라벨이 아니다), 도움말은 `aria-describedby`로 연결, 키보드만으로 끝까지, 포커스가 보이게, 터치 대상 44px, 동의는 항목마다 따로.
+6. **행동 문구는 결과로**: "제출" 대신 "문의 보내기", "확인" 대신 "주문 취소하기".
+7. **검사**: `ux_flow.py`, 시각 검사는 `anti-ui-slop-pro`의 `render.py`.
+
+## 의도 이탈 제거
+
+- 할 일 문장을 화면 옆에 두고, 화면에 있는 칸·버튼·문구를 하나씩 대조한다. 문장과 관계없는 것은 이탈이다(요청하지 않은 마케팅 동의, 쓰지 않는 칸).
+- **받는 그대로**: 폰 폭(390px)에서 키보드와 터치로 처음부터 끝까지 직접 해 본다. 오류를 일부러 내 보고 메시지가 무엇을 고치라고 하는지 본다.
+- 사람이 먼저 찾은 막힘(예: 탭으로 버튼에 못 감)은 `ux_flow.py`에 검사로 더한다.
+
+## 검사
+
+```bash
+python scripts/ux_flow.py <index.html | URL> [--max-fields 5] [--width 390]
+```
+
+| 항목 | 판정 |
+|---|---|
+| 라벨 없는 칸(placeholder만 있는 칸 포함) | FAIL |
+| 제출 버튼이 없거나 이름이 없음 | FAIL |
+| 키보드 포커스를 받아도 보이는 변화가 없음 | FAIL |
+| Tab으로 제출 버튼에 닿지 못함 | FAIL |
+| 보이는 칸이 `--max-fields`보다 많음 | FAIL |
+| 모호한 버튼 문구, 결과를 알리는 영역(`role=status`, `aria-live`) 없음, 묶인 동의, 이메일·전화·이름 칸의 autocomplete 없음, 연결 안 된 도움말, 44px 미만 | WARN |

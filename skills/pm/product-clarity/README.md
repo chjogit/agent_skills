@@ -1,6 +1,6 @@
 # product-clarity
 
-Clear product requirements and scope control. Force explicit success criteria and cut scope ruthlessly.
+기능·제품·페이지를 기획하거나 요구사항을 정리할 때, 만들기 전에 사용. 성공 지표 하나, 하는 것(작게), 하지 않는 것, 실행해서 확인할 수 있는 완료 조건을 쓰고 spec_lint.py로 검사한다. 범위가 늘어나는 요청은 그 자리에서 되묻는다.
 
 ## 적용 전 / 후
 
@@ -17,18 +17,49 @@ Clear product requirements and scope control. Force explicit success criteria an
 
 예제: [`examples/before/spec.md`](examples/before/spec.md)
 
+```console
+$ python3 scripts/spec_lint.py examples/before/spec.md
+sections: none  scope items: 0  non-goals: 0  acceptance: 0
+[WARN] vague: ['빨리', '완성도 높', '잘', '최대한'] elsewhere in the spec
+[FAIL] metric: no success-metric section (one number that says this worked)
+[FAIL] non-goals: no '하지 않는 것' section; say what this will not do
+[FAIL] acceptance: no acceptance criteria (write them before building)
+[FAIL] no recognised sections (성공 지표 / 하는 것 / 하지 않는 것 / 완료 조건)
+result: FAIL (4 fail, 1 warn)
+```
+
+→ exit **1**
+
 ### 적용 후: 작고 끝낼 수 있는 기획
 
 성공 지표 하나, 하는 것 두 개, 이번에 하지 않는 것 목록, 구현 전에 정한 완료 조건.
 
 예제: [`examples/after/spec.md`](examples/after/spec.md)
 
+```console
+$ python3 scripts/spec_lint.py examples/after/spec.md
+sections: metric, scope, nongoals, accept  scope items: 2  non-goals: 1  acceptance: 3
+result: PASS (0 fail, 0 warn)
+```
+
+→ exit **0**
+
 ### 달라진 점
 
-- 범위를 '대시보드 전체'에서 '라이선스 조회와 PC 해제'로 줄였다.
+- 범위를 '대시보드 전체'에서 '라이선스 조회와 PC 해제' 두 가지로 줄였다.
 - 성공을 숫자 하나(인증 문의 주 12건 → 4건 이하)로 판단한다.
-- 빠진 기능은 '하지 않는 것'에 적어 범위가 다시 늘어나는 것을 막는다.
-- 이 스킬은 판단 원칙이라 검사 코드가 없다. 완료 조건 형식 검사는 task-contract-and-progress가 한다.
+- 빠진 기능 다섯 가지는 '하지 않는 것'에 적어, 범위가 다시 늘어나는 것을 막는다.
+- 완료 조건 3개가 모두 테스트 경로나 화면 문구로 확인된다. '최대한 빨리, 완성도 높게'는 사라졌다.
+
+### 직접 비교하기
+
+저장소 루트에서:
+
+```bash
+cd skills/pm/product-clarity
+python3 scripts/spec_lint.py examples/before/spec.md
+python3 scripts/spec_lint.py examples/after/spec.md
+```
 
 ## 설치
 
@@ -44,6 +75,7 @@ Node가 없으면 이 폴더(`product-clarity/`)를 `~/.claude/skills/` (모든 
 - `SKILL.md`
 - `docs/`
 - `examples/`
+- `scripts/`
 
 ---
 

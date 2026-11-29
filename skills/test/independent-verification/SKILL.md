@@ -16,14 +16,26 @@ license: MIT
 - UI는 AI 티 나는 디자인 패턴 제거, 접근성, 반응형을 함께 확인한다.
 - 보고에는 실행한 것, 출력, 검증하지 못한 것, 열린 위험을 적는다.
 
+## 의도 이탈 제거
+
+검사가 모두 통과해도, 사람이 받는 결과물이 원한 것과 다르면 끝난 것이 아니다. 의도를 파악하고, **의도에서 벗어난 것을 없애는 데까지**가 이 스킬의 일이다.
+
+1. **의도**: 요청 원문을 그대로 적는다(`--intent`). 누가 무엇으로 보는지(브라우저, 폰, 압축 파일, README 그림, 음원 플레이어), 의도한 연출(잠깐 이상해 보여도 되는 것과 그 시간)을 적는다.
+2. **받는 그대로**: 사람이 받을 결과물을 그 사람이 볼 방식과 시점으로 연다. 코드가 아니라 결과물을 본다. 그림·스크린샷은 애니메이션이 끝난 상태인지, 파일은 실제로 열리는지, 압축 파일은 풀어서 본다.
+3. **이탈 목록**: 보이는 것 중 요청·명세·의도한 연출에 없는 것을 적는다. 잘리거나 겹친 글자, 중간 상태로 찍힌 그림, 요청하지 않은 기능·파일·문구, 지어낸 값, 빈칸, 깨진 링크.
+4. **처리**: 항목마다 `→ 없앰` 또는 `→ 명세에 추가: 이유`. 처리하지 않은 이탈이 있으면 완료가 아니다.
+5. **재발 방지**: 사람이 먼저 찾아낸 이탈은 검사가 놓친 것이다. 그 종류를 잡는 검사를 스크립트에 더하고, 같은 결과물에 다시 돌려 잡히는지 확인한다.
+
 ## 실행할 코드
 경로는 이 스킬 폴더 기준이다.
 
 ```bash
-python scripts/verify.py run --cwd <project>                    # 검사 자동 탐지 후 실행, verification.md 작성
+python scripts/verify.py run --cwd <project> --intent "<요청 원문>"   # 검사 자동 탐지 후 실행, verification.md 작성
 python scripts/verify.py run --cmd "pytest -q" --cmd "npm run build"   # 검사를 직접 지정
+python scripts/verify.py check verification.md                     # 빈칸·처리 안 된 이탈이 있으면 FAIL
 python scripts/verify.py ab before.json after.json --lower error_cents --lower latency_ms --tol 0.02
 ```
-- `run`: check.sh, npm(typecheck·lint·test·build), pytest·ruff·mypy를 찾아 실행하고, 명령마다 exit 코드와 출력 끝 15줄을 verification.md에 남긴다. 보고서의 "반박 검토 / 회귀 확인 / 검증하지 못한 것 / 열린 위험"을 채운 뒤에 완료를 보고한다.
+- `run`: check.sh, npm(typecheck·lint·test·build), pytest·ruff·mypy를 찾아 실행하고, 명령마다 exit 코드와 출력 끝 15줄을 verification.md에 남긴다. 보고서의 "의도 / 반박 검토 / 의도 이탈 / 재발 방지 / 회귀 확인 / 검증하지 못한 것 / 열린 위험"을 채운 뒤 `check`가 통과해야 완료를 보고한다.
+- `check`: 필수 칸이 비었거나, 의도 이탈에 '확인한 결과물'이 없거나, 처리(→)가 없는 이탈 항목이 있으면 exit 1.
 - `ab`: 같은 입력으로 잰 전/후 수치 JSON을 비교한다. 작을수록 좋은 지표는 `--lower`로 지정한다. 기준보다 나빠진 지표가 있으면 exit 1이다. 수치는 결과를 만든 알고리즘이 아닌 독립된 측정 도구로 뽑는다.
 - 다른 스킬의 검사 스크립트(ui_gate, loudness, check_video 등)는 `--cmd`로 함께 넣는다.

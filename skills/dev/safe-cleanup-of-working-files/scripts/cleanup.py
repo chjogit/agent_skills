@@ -145,7 +145,7 @@ def undo(args):
     shutil.rmtree(trash, ignore_errors=True)
     try:
         os.rmdir(os.path.dirname(trash))  # remove _to_delete/ only if now empty
-    except OSError:
+    except OSError:  # other batches still inside: keep the folder
         pass
     print(f"restored {n} files to {root}")
 

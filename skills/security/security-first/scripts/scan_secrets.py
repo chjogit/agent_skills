@@ -55,7 +55,7 @@ def main():
                             m = rx.search(line)
                             if m and not PLACEHOLDER.search(m.group(0)):
                                 findings.append((p, i, name, mask(m.group(0))))
-            except OSError:
+            except OSError:  # unreadable file (permissions, broken link): cannot hold a readable secret
                 pass
     for f in tracked_env_files(root):
         findings.append((f, 0, ".env file tracked by git", "move to .gitignore"))

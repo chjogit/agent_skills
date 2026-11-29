@@ -10,6 +10,7 @@
    }
   ],
   "run": [
+   "python3 scripts/code_health.py examples/before/report.py",
    "python3 examples/before/report.py examples/orders.json"
   ]
  },
@@ -23,12 +24,14 @@
    }
   ],
   "run": [
-   "python3 examples/after/report.py examples/orders.json"
+   "python3 scripts/code_health.py examples/after/report.py",
+   "python3 scripts/code_health.py same \"python3 examples/before/report.py examples/orders.json\" \"python3 examples/after/report.py examples/orders.json\""
   ]
  },
  "changes": [
-  "결과는 51000으로 같다. 동작을 바꾸지 않고 구조만 바꿨다.",
-  "잘못된 쿠폰 'BAD'가 이제 경고로 드러난다. 전에는 아무 표시 없이 넘어갔다.",
+  "bare except(FAIL)가 사라지고, 4단계 중첩과 proc·r 같은 모호한 이름이 정리됐다(FAIL 1 → 0, WARN 4 → 0).",
+  "code_health.py same으로 확인: 출력(51000)과 종료 코드가 같다. 동작을 바꾸지 않고 구조만 바꿨다.",
+  "잘못된 쿠폰 'BAD'가 이제 경고로 드러난다. 전에는 except: pass에 묻혔다.",
   "쿠폰 할인율이 코드 중간이 아니라 표 한 곳(COUPON_RATE)에 있다."
  ]
 }

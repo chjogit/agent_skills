@@ -1,0 +1,53 @@
+{
+ "scenario": "스크롤하면 3D 배경이 움직이는 인터랙티브 랜딩 페이지를 만들어 줘.",
+ "before": {
+  "title": "흔한 방식으로 만든 페이지",
+  "desc": "보라 그라데이션과 파티클 배경. 매 프레임 스타일을 읽고, setInterval로 left를 바꾸고, transition: all을 쓴다. 감속 설정이 없고 속도도 끌 수 없다.",
+  "show": [
+   {
+    "shot": "examples/before/index.html",
+    "size": [
+     1280,
+     800
+    ]
+   }
+  ],
+  "run": [
+   "python3 scripts/motion_lint.py examples/before/index.html",
+   "python3 scripts/motion_probe.py examples/before/index.html --out examples/probe-before"
+  ]
+ },
+ "after": {
+  "title": "시작 템플릿에서 만든 페이지",
+  "desc": "8px 격자의 비대칭 편집 구성, 역할별 색과 실시간 대비, 1x·0.5x·끔 모션 제어, 섹션을 따라가는 Canvas 3D 장면. 코드보다 MOTION-SPEC.md를 먼저 썼다.",
+  "show": [
+   {
+    "shot": "examples/after/index.html",
+    "size": [
+     1280,
+     800
+    ]
+   },
+   {
+    "file": "examples/after/MOTION-SPEC.md",
+    "from": 5,
+    "lines": 3
+   }
+  ],
+  "run": [
+   "python3 scripts/motion_lint.py examples/after/index.html",
+   "python3 scripts/motion_probe.py examples/after/index.html --out examples/probe-after"
+  ]
+ },
+ "changes": [
+  "정적 검사 FAIL 10건이 0건이 되었다: 레이아웃 속성 애니메이션, 매 프레임 스타일 읽기, DPR 무시, 감속 설정 없음 등.",
+  "실제 렌더 검사에서 끝까지 안 보이던 푸터, 배너가 끼어들며 생긴 레이아웃 밀림(폰에서 CLS 기준 0.1 초과), 3D 위 흐린 글자(4.5:1 미달)가 사라졌다.",
+  "감속 설정에서 배경이 멈추고 내용이 바로 보인다. 탭이 가려지면 루프가 멈춘다.",
+  "테마 3종 모두 대비 기준을 통과한다. 폰에서는 3D 선을 데스크톱의 약 3분의 1만 그린다."
+ ],
+ "max_lines": 13,
+ "cleanup": [
+  "examples/probe-before",
+  "examples/probe-after"
+ ]
+}
