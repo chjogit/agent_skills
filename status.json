@@ -1,0 +1,153 @@
+{
+ "checked": "2026-11-29 16:33 UTC",
+ "counts": {
+  "on": 22,
+  "off": 0,
+  "n/a": 0
+ },
+ "skills": {
+  "2d-visual-system": {
+   "state": "on",
+   "notes": [
+    "exit 0: python3 scripts/svg_system.py examples/after/icons.svg"
+   ]
+  },
+  "logo-design-studio": {
+   "state": "on",
+   "notes": [
+    "exit 0: python3 scripts/logo_check.py examples/after"
+   ]
+  },
+  "3d-intentional": {
+   "state": "on",
+   "notes": [
+    "exit 0: python3 scripts/blend_topology.py examples/after.blend",
+    "exit 0: python3 scripts/blend_budget.py examples/after.blend -- --max-tris 20000"
+   ]
+  },
+  "audio-plugin-dsp": {
+   "state": "on",
+   "notes": [
+    "exit 0: python3 scripts/rt_lint.py examples/after/PluginProcessor.cpp",
+    "exit 0: python3 examples/render.py after examples/signals examples/renders-after > /dev/null && python3 scripts/dsp_check.py analyze examples/signals examples/renders-after"
+   ]
+  },
+  "explainable-modeling": {
+   "state": "on",
+   "notes": [
+    "exit 0: python3 scripts/model_ladder.py examples/after/ladder.json",
+    "exit 0: python3 scripts/check_explain.py examples/after/predictions.jsonl"
+   ]
+  },
+  "kic-data-explore-clean": {
+   "state": "on",
+   "notes": [
+    "exit 0: python3 examples/after/parse.py examples/sample.json"
+   ]
+  },
+  "clean-code-agent": {
+   "state": "on",
+   "notes": [
+    "exit 0: python3 scripts/code_health.py examples/after/report.py",
+    "exit 0: python3 scripts/code_health.py same \"python3 examples/before/report.py examples/orders.json\" \"python3 examples/after/report.py examples/orders.json\""
+   ]
+  },
+  "explainable-architecture": {
+   "state": "on",
+   "notes": [
+    "exit 0: python3 scripts/arch_lint.py examples/after/design.md"
+   ]
+  },
+  "safe-cleanup-of-working-files": {
+   "state": "on",
+   "notes": [
+    "exit 0: python3 scripts/cleanup.py scan examples/workspace --older-days 0 --out examples/cleanup-plan.json"
+   ]
+  },
+  "precise-editing": {
+   "state": "on",
+   "notes": [
+    "exit 0: python3 scripts/check_srt.py examples/after/shorts.srt --video-duration 60 --max-chars 18",
+    "exit 0: python3 scripts/check_safe_zone.py examples/after/shorts.ass"
+   ]
+  },
+  "clear-marketing": {
+   "state": "on",
+   "notes": [
+    "exit 0: python3 scripts/lint_copy.py examples/after/landing.md"
+   ]
+  },
+  "kinetic-typo-engine": {
+   "state": "on",
+   "notes": [
+    "exit 0: python3 scripts/check_engine.py examples/after"
+   ]
+  },
+  "intentional-audio": {
+   "state": "on",
+   "notes": [
+    "exit 0: python3 scripts/loudness.py examples/after",
+    "exit 0: python3 scripts/ducking.py --dialogue examples/stems/voice.flac --music examples/after/stems/music-bed.flac"
+   ]
+  },
+  "product-clarity": {
+   "state": "on",
+   "notes": [
+    "exit 0: python3 scripts/spec_lint.py examples/after/spec.md"
+   ]
+  },
+  "task-contract-and-progress": {
+   "state": "on",
+   "notes": [
+    "exit 0: python3 scripts/progress.py check --file examples/after/progress.md"
+   ]
+  },
+  "release-packaging": {
+   "state": "on",
+   "notes": [
+    "exit 0: python3 scripts/release_check.py examples/after --version 1.3.0 --install-cmd \"unzip -q {artifact} -d {tmp} && python3 {tmp}/app/main.py --version\""
+   ]
+  },
+  "security-first": {
+   "state": "on",
+   "notes": [
+    "exit 0: python3 scripts/scan_secrets.py examples/after"
+   ]
+  },
+  "independent-verification": {
+   "state": "on",
+   "notes": [
+    "exit 0: python3 scripts/verify.py run --cmd \"python3 -m unittest discover -s examples/after\" --out examples/after/verification.md",
+    "exit 0: python3 scripts/verify.py check examples/after/report.md"
+   ]
+  },
+  "robust-testing": {
+   "state": "on",
+   "notes": [
+    "exit 0: python3 scripts/brittle_tests.py examples/after",
+    "exit 0: cd examples && python3 -m pytest -q after",
+    "exit 0: python3 scripts/flaky_runs.py \"python3 -m pytest -q -rA -p no:cacheprovider after\" --runs 3 --cwd examples"
+   ]
+  },
+  "anti-ui-slop-pro": {
+   "state": "on",
+   "notes": [
+    "exit 0: python3 scripts/ui_gate.py examples/after/index.html",
+    "exit 0: python3 scripts/render.py examples/after/index.html --out examples/after/shots"
+   ]
+  },
+  "editorial-3d-motion-web": {
+   "state": "on",
+   "notes": [
+    "exit 0: python3 scripts/motion_lint.py examples/after/index.html",
+    "exit 0: python3 scripts/motion_probe.py examples/after/index.html --out examples/probe-after"
+   ]
+  },
+  "ux-intent-first": {
+   "state": "on",
+   "notes": [
+    "exit 0: python3 scripts/ux_flow.py examples/after/index.html"
+   ]
+  }
+ }
+}
