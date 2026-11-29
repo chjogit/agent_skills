@@ -1,6 +1,6 @@
 # security-first
 
-Security skill for coding agents. Focuses on threat modeling, secure defaults, input validation, least privilege, and avoiding common vulnerabilities.
+커밋·배포·PR 전, 또는 인증·입력 처리·설정 파일을 만들거나 고칠 때 사용. 안전한 기본값, 최소 권한, 서버 쪽 입력 검증, 비밀값 분리를 지키고, scan_secrets.py로 코드에 박힌 비밀값을, security_gate.py로 비밀값·Django 배포 설정(check --deploy)·pip-audit·npm audit을 한 번에 검사한다.
 
 ## 적용 전 / 후
 

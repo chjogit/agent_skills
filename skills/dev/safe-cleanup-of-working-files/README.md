@@ -1,6 +1,6 @@
 # safe-cleanup-of-working-files
 
-테스트 잔여물, 임시 출력, 옛 빌드를 지울 때 먼저 목록을 보이고 승인받고 되돌릴 수 있게 한다. Use when deleting test leftovers, temp outputs or old builds from a project or shared folder.
+테스트 잔여물, 임시 출력, 옛 빌드를 프로젝트·공유 폴더에서 지울 때 사용. 먼저 크기·정체와 함께 목록을 보이고 승인받은 것만 되돌릴 수 있게 옮기고, cleanup.py로 SAFE/REVIEW 분류, _to_delete/로 이동, 되돌리기, 설치 빌드 백업을 하고, 지운 뒤 프로젝트가 그대로 돌아가는지 확인한다.
 
 ## 적용 전 / 후
 

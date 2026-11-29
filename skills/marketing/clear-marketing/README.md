@@ -1,6 +1,6 @@
 # clear-marketing
 
-Marketing skill for clear, honest, conversion-focused copy. Avoids hype, fake urgency, and generic AI marketing language.
+판매 페이지·소개글·SNS 홍보 문구를 쓰거나 고칠 때 사용. 실제 사람과 상황에서 출발해 영리함보다 명확함, 과장보다 근거로 쓰고, 가짜 긴급성과 지어낸 후기·숫자를 빼고, CTA를 하나로 둔 뒤 lint_copy.py로 과장·가짜 긴급성·근거 없는 최상급·CTA 개수·수치 주장을 검사한다.
 
 ## 적용 전 / 후
 

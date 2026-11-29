@@ -10,6 +10,7 @@ For every skills/<category>/<skill>/examples/compare.json it
   4. writes README.md: a <picture> that picks the narrow card on small screens, then the same comparison as text.
 Screenshots are taken after entrance animations finish, and every page screenshot and card is checked for glyphs
 cut off by overflow boxes (anti-ui-slop-pro's clipped-text check); any hit makes the build exit 1.
+Every "after" command must exit 0 (the card would otherwise show the fix failing); "may_fail": "reason" in after allows it.
 
 compare.json
 {
@@ -154,7 +155,7 @@ CSS = """
 * { box-sizing: border-box; }
 html, body { margin: 0; background: var(--bg-page); }
 body { font: 15px/1.55 "Noto Sans CJK KR", sans-serif; color: var(--text-primary); word-break: keep-all; padding: var(--space-5); }
-.clause { display: inline-block; }
+.clause { display: inline-block; vertical-align: top; }  /* a wrapped clause keeps the list bullet on its first line */
 header { margin-bottom: var(--space-4); }
 h1 { font-size: 24px; line-height: 1.25; margin: 0 0 var(--space-1); }
 .scenario { margin: 0; color: var(--text-secondary); }
@@ -326,6 +327,10 @@ def main():
             for f in spec.get("cleanup", []):
                 fp = os.path.join(d, f)
                 shutil.rmtree(fp) if os.path.isdir(fp) else (os.path.exists(fp) and os.remove(fp))
+            # "after" is the skill applied: every check it runs must pass, or the card shows a failing result as the fix
+            for c, r in zip(spec["after"].get("run", []), results["after"]):
+                if r["code"] != 0 and not spec["after"].get("may_fail"):
+                    PROBLEMS.append(f"{rel}: 적용 후 command exits {r['code']} (set after.may_fail with a reason if intended): {c[:60]}")
             # claims must match what the reader sees: every decimal number in "changes" has to appear in an output or shown file
             seen = "\n".join("\n".join(r["lines"]) for s_ in results.values() for r in s_)
             seen += "\n".join(open(os.path.join(d, it["file"]), encoding="utf-8").read()

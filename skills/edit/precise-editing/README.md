@@ -1,6 +1,6 @@
 # precise-editing
 
-Clarity-focused editing for text, video, and multimedia. Prioritize rhythm, purposeful cuts, and removal of anything that does not serve the message.
+영상·쇼츠·글을 편집하거나 자막을 달고 업로드 전에 점검할 때 사용. 메시지에 보탬이 안 되는 것은 자르고, 리듬과 읽기 속도를 맞추고, check_video.py로 화면비·길이·라우드니스·무음을, check_srt.py로 자막 겹침·속도·줄 길이를, check_safe_zone.py로 쇼츠 플레이어 UI에 가리는 자막을 검사한다.
 
 ## 적용 전 / 후
 
@@ -13,7 +13,7 @@ Clarity-focused editing for text, video, and multimedia. Prioritize rhythm, purp
 
 ### 적용 전: 말을 그대로 옮긴 자막
 
-한 줄에 52자, 0.4초짜리 자막, 겹치는 시간, 영상이 끝난 뒤에 나오는 마지막 자막.
+한 줄에 52자, 0.4초짜리 자막, 겹치는 시간, 영상이 끝난 뒤에 나오는 마지막 자막. 위치도 화면 맨 아래(여백 60px)라 쇼츠 플레이어의 제목·진행 막대에 가린다.
 
 예제: [`examples/before/shorts.srt`](examples/before/shorts.srt)
 
@@ -31,9 +31,22 @@ cues: 4, errors: 5, warnings: 2
 
 → exit **1**
 
+```console
+$ python3 scripts/check_safe_zone.py examples/before/shorts.ass
+frame 1080x1920; covered: top 12%, bottom 22%, right 14% from 35% down
+[FAIL] #1 0:00:00.00  y 1706–1860, x 185–895  under bottom UI: 블랙홀 옆에서는 / 시간이 느리게 흐릅니다
+[FAIL] #2 0:00:02.40  y 1706–1860, x 345–735  under bottom UI: 이유는 하나, / 중력입니다
+[FAIL] #3 0:00:04.80  y 1706–1860, x 249–831  under bottom UI: 무거운 물체 주변은 / 시공간이 휘어지고
+[FAIL] #4 0:00:07.60  y 1706–1860, x 313–767  under bottom UI: 그 안의 시계는 / 느리게 갑니다
+[FAIL] #5 0:00:56.00  y 1706–1860, x 380–700  under bottom UI: 다음 편은 / 웜홀입니다
+cues: 5, covered: 5
+```
+
+→ exit **1**
+
 ### 적용 후: 읽히는 속도로 나눈 자막
 
-세로 화면에 맞게 한 줄 18자 이하, 쉼표와 문장 단위로 끊고, 2.4초 이상 보여 준다.
+세로 화면에 맞게 한 줄 18자 이하, 쉼표와 문장 단위로 끊고, 2.4초 이상 보여 준다. 아래 여백을 560px로 올려 플레이어 UI 위에 둔다.
 
 예제: [`examples/after/shorts.srt`](examples/after/shorts.srt)
 
@@ -44,10 +57,19 @@ cues: 5, errors: 0, warnings: 0
 
 → exit **0**
 
+```console
+$ python3 scripts/check_safe_zone.py examples/after/shorts.ass
+frame 1080x1920; covered: top 12%, bottom 22%, right 14% from 35% down
+cues: 5, covered: 0
+```
+
+→ exit **0**
+
 ### 달라진 점
 
 - 오류 5건(겹침, 너무 짧음, 줄 길이, 영상 밖)에서 0건이 되었다.
 - 자막 하나가 말 한 덩어리만 담는다. 줄바꿈은 쉼표나 문장 끝에서만 일어난다.
+- 플레이어 UI에 가리는 자막이 5개에서 0개가 되었다.
 
 ### 직접 비교하기
 
@@ -56,7 +78,9 @@ cues: 5, errors: 0, warnings: 0
 ```bash
 cd skills/edit/precise-editing
 python3 scripts/check_srt.py examples/before/shorts.srt --video-duration 60 --max-chars 18
+python3 scripts/check_safe_zone.py examples/before/shorts.ass
 python3 scripts/check_srt.py examples/after/shorts.srt --video-duration 60 --max-chars 18
+python3 scripts/check_safe_zone.py examples/after/shorts.ass
 ```
 
 ## 설치

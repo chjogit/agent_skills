@@ -1,6 +1,6 @@
 # independent-verification
 
-완료 보고 전에 결정적 검사, 독립 측정, A/B 비교, 자기 작업 반박 검토를 한다. Use before reporting any work as done.
+어떤 작업이든 완료를 보고하기 직전에 사용. 결정적 검사와 독립 측정, 같은 입력의 A/B 비교, 자기 작업 반박 검토를 하고, 사람이 받는 결과물을 받는 그대로 열어 의도 이탈을 없앤 뒤, verify.py run으로 검사를 실행해 기록하고 verify.py check로 빈칸·처리 안 된 이탈을 막는다.
 
 ## 적용 전 / 후
 
