@@ -5,7 +5,7 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
 Skills for coding agents, each with a checker that turns its rules into code: run it, read the exit code, fix, rerun.
-22 skills in 15 categories, plus a router and an MCP server so an agent can pick the right skill without reading every SKILL.md.
+28 skills in 16 categories, plus a router and an MCP server so an agent can pick the right skill without reading every SKILL.md.
 
 **Live status.** Each badge below is the result of actually running that skill's example "after" commands in CI (`tools/status.py`), refreshed on every push to `main` and once a day.
 `on` = every command exited 0, `off` = something broke, `n/a` = the runner lacked a tool. Tap a badge for the run.
@@ -18,22 +18,28 @@ Skills for coding agents, each with a checker that turns its rules into code: ru
 - [![status](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fchjogit%2Fagent_skills%2Fbadges%2Fclean-code-agent.json)](https://github.com/chjogit/agent_skills/actions/workflows/skills.yml) **[clean-code-agent](skills/dev/clean-code-agent)** <sub>DEV</sub><br>Intent-revealing names, one job per function, no silent failures, behaviour-preserving refactors
 - [![status](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fchjogit%2Fagent_skills%2Fbadges%2Fexplainable-architecture.json)](https://github.com/chjogit/agent_skills/actions/workflows/skills.yml) **[explainable-architecture](skills/dev/explainable-architecture)** <sub>DEV</sub><br>C4 zoom levels, labelled arrows (what / sync-async / on failure), ADR at every decision point
 - [![status](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fchjogit%2Fagent_skills%2Fbadges%2Fsafe-cleanup-of-working-files.json)](https://github.com/chjogit/agent_skills/actions/workflows/skills.yml) **[safe-cleanup-of-working-files](skills/dev/safe-cleanup-of-working-files)** <sub>DEV</sub><br>List first, approve, reversible cleanup
+- [![status](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fchjogit%2Fagent_skills%2Fbadges%2Flean-context.json)](https://github.com/chjogit/agent_skills/actions/workflows/skills.yml) **[lean-context](skills/dev/lean-context)** <sub>DEV</sub><br>Spend tokens on signal: trim long logs to errors, one line per warning type, and the summary
+- [![status](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fchjogit%2Fagent_skills%2Fbadges%2Fdomain-language.json)](https://github.com/chjogit/agent_skills/actions/workflows/skills.yml) **[domain-language](skills/dev/domain-language)** <sub>DEV</sub><br>One glossary, one word per idea: avoided synonyms in code and docs fail the check
+- [![status](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fchjogit%2Fagent_skills%2Fbadges%2Fmcp-server-check.json)](https://github.com/chjogit/agent_skills/actions/workflows/skills.yml) **[mcp-server-check](skills/dev/mcp-server-check)** <sub>DEV</sub><br>MCP servers that clients can use: clean stdout, valid schemas, error answers, small tools/list
 - [![status](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fchjogit%2Fagent_skills%2Fbadges%2Frobust-testing.json)](https://github.com/chjogit/agent_skills/actions/workflows/skills.yml) **[robust-testing](skills/test/robust-testing)** <sub>TEST</sub><br>Behavior-focused testing
 - [![status](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fchjogit%2Fagent_skills%2Fbadges%2Findependent-verification.json)](https://github.com/chjogit/agent_skills/actions/workflows/skills.yml) **[independent-verification](skills/test/independent-verification)** <sub>TEST</sub><br>Evidence before "done", A/B, self-rejection
-- [![status](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fchjogit%2Fagent_skills%2Fbadges%2Fproduct-clarity.json)](https://github.com/chjogit/agent_skills/actions/workflows/skills.yml) **[product-clarity](skills/pm/product-clarity)** <sub>PM</sub><br>One metric, small scope, explicit non-goals, checkable acceptance criteria written before building
+- [![status](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fchjogit%2Fagent_skills%2Fbadges%2Fproduct-clarity.json)](https://github.com/chjogit/agent_skills/actions/workflows/skills.yml) **[product-clarity](skills/pm/product-clarity)** <sub>PM</sub><br>One metric, small scope, explicit non-goals, checkable acceptance criteria written before building, then tickets in dependency order
 - [![status](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fchjogit%2Fagent_skills%2Fbadges%2Ftask-contract-and-progress.json)](https://github.com/chjogit/agent_skills/actions/workflows/skills.yml) **[task-contract-and-progress](skills/pm/task-contract-and-progress)** <sub>PM</sub><br>Task Contract, progress.md, stop rules
+- [![status](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fchjogit%2Fagent_skills%2Fbadges%2Fknowledge-vault.json)](https://github.com/chjogit/agent_skills/actions/workflows/skills.yml) **[knowledge-vault](skills/pm/knowledge-vault)** <sub>PM</sub><br>Obsidian-style vaults: no broken wikilinks or embeds, required properties, no orphan notes
 - [![status](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fchjogit%2Fagent_skills%2Fbadges%2F3d-intentional.json)](https://github.com/chjogit/agent_skills/actions/workflows/skills.yml) **[3d-intentional](skills/3d/3d-intentional)** <sub>3D</sub><br>Purposeful 3D assets, non-destructive workflow, function-matching topology
 - [![status](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fchjogit%2Fagent_skills%2Fbadges%2F2d-visual-system.json)](https://github.com/chjogit/agent_skills/actions/workflows/skills.yml) **[2d-visual-system](skills/2d/2d-visual-system)** <sub>2D</sub><br>One visual language: grid, stroke, caps/joins, radius, colour roles
 - [![status](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fchjogit%2Fagent_skills%2Fbadges%2Flogo-design-studio.json)](https://github.com/chjogit/agent_skills/actions/workflows/skills.yml) **[logo-design-studio](skills/2d/logo-design-studio)** <sub>2D</sub><br>Brand marks as SVG: 2–3 of 20 logo techniques, real `<mask>` cutouts, one file per background
-- [![status](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fchjogit%2Fagent_skills%2Fbadges%2Fprecise-editing.json)](https://github.com/chjogit/agent_skills/actions/workflows/skills.yml) **[precise-editing](skills/edit/precise-editing)** <sub>EDIT</sub><br>Clarity-focused content & video editing
+- [![status](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fchjogit%2Fagent_skills%2Fbadges%2Fprecise-editing.json)](https://github.com/chjogit/agent_skills/actions/workflows/skills.yml) **[precise-editing](skills/edit/precise-editing)** <sub>EDIT</sub><br>Clarity-focused content & video editing, safe ffmpeg wrapper
 - [![status](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fchjogit%2Fagent_skills%2Fbadges%2Fintentional-audio.json)](https://github.com/chjogit/agent_skills/actions/workflows/skills.yml) **[intentional-audio](skills/music/intentional-audio)** <sub>MUSIC</sub><br>Purposeful sound design
 - [![status](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fchjogit%2Fagent_skills%2Fbadges%2Faudio-plugin-dsp.json)](https://github.com/chjogit/agent_skills/actions/workflows/skills.yml) **[audio-plugin-dsp](skills/audio/audio-plugin-dsp)** <sub>AUDIO</sub><br>VST3 / ARA / AU / CLAP plugins and DSP: real-time safety, latency, rate and block invariance
 - [![status](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fchjogit%2Fagent_skills%2Fbadges%2Frelease-packaging.json)](https://github.com/chjogit/agent_skills/actions/workflows/skills.yml) **[release-packaging](skills/release/release-packaging)** <sub>Release</sub><br>One version everywhere, notes, clean build, checksums, signing, smoke install
-- [![status](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fchjogit%2Fagent_skills%2Fbadges%2Fsecurity-first.json)](https://github.com/chjogit/agent_skills/actions/workflows/skills.yml) **[security-first](skills/security/security-first)** <sub>Security</sub><br>Secure defaults, vulnerability prevention
+- [![status](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fchjogit%2Fagent_skills%2Fbadges%2Fsecurity-first.json)](https://github.com/chjogit/agent_skills/actions/workflows/skills.yml) **[security-first](skills/security/security-first)** <sub>Security</sub><br>Secure defaults, vulnerability prevention, evidence-backed review findings
 - [![status](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fchjogit%2Fagent_skills%2Fbadges%2Fclear-marketing.json)](https://github.com/chjogit/agent_skills/actions/workflows/skills.yml) **[clear-marketing](skills/marketing/clear-marketing)** <sub>Marketing</sub><br>Honest, clear, conversion-focused copy
+- [![status](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fchjogit%2Fagent_skills%2Fbadges%2Fseo-check.json)](https://github.com/chjogit/agent_skills/actions/workflows/skills.yml) **[seo-check](skills/marketing/seo-check)** <sub>Marketing</sub><br>Pages search engines and AI answers can read: title, description, one h1, JSON-LD, alt, sitemap
 - [![status](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fchjogit%2Fagent_skills%2Fbadges%2Fkic-data-explore-clean.json)](https://github.com/chjogit/agent_skills/actions/workflows/skills.yml) **[kic-data-explore-clean](skills/data/kic-data-explore-clean)** <sub>Data</sub><br>KOSPI 200 data exploration, missing values, column mapping
 - [![status](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fchjogit%2Fagent_skills%2Fbadges%2Fexplainable-modeling.json)](https://github.com/chjogit/agent_skills/actions/workflows/skills.yml) **[explainable-modeling](skills/data/explainable-modeling)** <sub>Data</sub><br>Simple baseline first, numbers for every step up in complexity, reasons with every prediction
 - [![status](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fchjogit%2Fagent_skills%2Fbadges%2Fkinetic-typo-engine.json)](https://github.com/chjogit/agent_skills/actions/workflows/skills.yml) **[kinetic-typo-engine](skills/motion/kinetic-typo-engine)** <sub>Motion</sub><br>Kinetic lyric video engine
+- [![status](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fchjogit%2Fagent_skills%2Fbadges%2Fsource-research.json)](https://github.com/chjogit/agent_skills/actions/workflows/skills.yml) **[source-research](skills/research/source-research)** <sub>Research</sub><br>Every number has a dated source inside the window; enough independent domains
 
 <details>
 <summary><b>What each checker looks for</b></summary>
@@ -44,22 +50,28 @@ Skills for coding agents, each with a checker that turns its rules into code: ru
 - **clean-code-agent**: `code_health.py` bare/catch-all swallowing, long functions, deep nesting, vague names, magic numbers (Python AST) · `code_health.py same` compares stdout and exit code before/after a refactor
 - **explainable-architecture**: `arch_lint.py` level declared, box budget, unlabelled arrows, sync/async, failure handling, decision → ADR with problem/choice/rejected options (Mermaid + C4)
 - **safe-cleanup-of-working-files**: `cleanup.py` scan (SAFE/REVIEW), apply to `_to_delete/`, undo, .bak backup
+- **lean-context**: `trim_log.py` keeps error/traceback blocks with context, each warning type once with ×N, summary lines; reports tokens before → after
+- **domain-language**: `glossary_check.py` avoided synonyms from GLOSSARY.md in code and docs, code names that match no term, candidate terms not yet defined
+- **mcp-server-check**: `mcp_probe.py` drives a stdio server: non-JSON stdout, tool names and input schemas, error answers for unknown methods/tools, tools/list and call size in tokens, call time
 - **robust-testing**: `brittle_tests.py` no-assert, call-only, private, snapshot-only, sleep · `flaky_runs.py` runs the suite N times, flags tests whose result changes
 - **independent-verification**: `verify.py` run checks → verification.md, A/B regression compare
-- **product-clarity**: `spec_lint.py` one numeric metric, non-goals present, every acceptance item checkable, vague words, scope size, "later" items in scope
+- **product-clarity**: `spec_lint.py` one numeric metric, non-goals present, every acceptance item checkable, vague words, scope size, "later" items in scope · `tickets_check.py` every acceptance item covered by a ticket, unknown blockers, cycles, work order
 - **task-contract-and-progress**: `progress.py` init, check contract, failure counter (STOP), withdrawn approaches
+- **knowledge-vault**: `vault_lint.py` broken wikilinks and embeds, ambiguous note names, unclosed frontmatter, required properties, orphan and empty notes, bad dates
 - **3d-intentional**: `blend_budget.py` tris, materials, textures, transforms, orphans · `blend_topology.py` n-gons/poles on deforming meshes, non-manifold, loose, applied generators, live modifier/geo-node stack (Blender or `pip install bpy`)
 - **2d-visual-system**: `svg_system.py` fill/outline mix, effective stroke weights (with transforms), colour count, gradients/filters/raster, caps/joins, radii, off-grid coordinates
 - **logo-design-studio**: `logo_gen.py` 5 parametric modes (golden ratio, isometric, negative space, monoline monogram, generative), `--font` outlines text, `--on-dark` · `logo_check.py` transparent background, white-fill cutouts, contrast per background, opacity/gradients lost in 1-colour print, strokes under 1px at favicon size
-- **precise-editing**: `check_video.py` aspect, fps, length, LUFS, peak, silence · `check_srt.py` timing, cps, line length · `check_safe_zone.py` subtitles under the shorts player UI (.ass / .srt)
+- **precise-editing**: `check_video.py` aspect, fps, length, LUFS, peak, silence · `check_srt.py` timing, cps, line length · `check_safe_zone.py` subtitles under the shorts player UI (.ass / .srt) · `ff.py` probe, cut, fit, two-pass loudnorm, burn subtitles, silence: prints the ffmpeg command, never overwrites the input, probes the output
 - **intentional-audio**: `loudness.py` LUFS, true peak, LRA, spread across files · `ducking.py` dialogue-over-music gap and ducking depth from stems
 - **audio-plugin-dsp**: `rt_lint.py` allocation, locks, I/O, throw, sleep in the audio callback (two call levels), denormals, smoothing, latency reporting · `dsp_check.py` generates test signals and analyses renders: latency vs reported, silence in/out, block-size and sample-rate invariance, bypass null and latency, zipper (automation vs steady), NaN, DC, tails, subnormals
 - **release-packaging**: `release_check.py` versions across manifests / installer / code / git tag / PE ProductVersion, changelog entry, versioned file names, SHA256SUMS, secrets / .git / dev paths / junk / LICENSE inside archives, certificate table, size growth, install-and-ask-version
-- **security-first**: `scan_secrets.py` hardcoded keys, DB URLs, tracked .env · `security_gate.py` secrets + `manage.py check --deploy` + `pip-audit` + `npm audit`
+- **security-first**: `scan_secrets.py` hardcoded keys, DB URLs, tracked .env · `security_gate.py` secrets + `manage.py check --deploy` + `pip-audit` + `npm audit` · `findings_check.py` scope and authorization stated, evidence quoted near file:line, severity from likelihood × impact, confirmed findings checked by someone else
 - **clear-marketing**: `lint_copy.py` hype, fake urgency, superlatives, claims, CTA count (KO/EN)
+- **seo-check**: `seo_check.py` title width, description length, one h1, lang, noindex, JSON-LD, img alt, canonical, OG, heading jumps, lead length, vague link text; folder mode adds duplicates, robots.txt, sitemap.xml, llms.txt
 - **kic-data-explore-clean**: `kic_profile.py` read-only null rates, freshness, safe SELECT (Neon)
 - **explainable-modeling**: `model_ladder.py` baseline rule/linear, reason per step, min gain, fold noise, simplest-within-gain pick · `check_explain.py` contributions add up, steps + evidence for LLM decisions
 - **kinetic-typo-engine**: `check_engine.py` determinism, banned features, MOTIONS append-only, npm verify
+- **source-research**: `sources_check.py` numbers without a source, undefined `[n]`, sources without URL or date or outside `--window` days, vague attribution, too few or one dominant domain
 
 </details>
 
@@ -192,22 +204,28 @@ skills/
 ├── dev/       clean-code-agent/              (code_health.py)
 │              explainable-architecture/      (arch_lint.py, references/adr-template.md)
 │              safe-cleanup-of-working-files/ (cleanup.py)
+│              lean-context/                  (trim_log.py)
+│              domain-language/               (glossary_check.py)
+│              mcp-server-check/              (mcp_probe.py)
 ├── test/      robust-testing/                (brittle_tests.py, flaky_runs.py)
 │              independent-verification/      (verify.py)
-├── pm/        product-clarity/               (spec_lint.py)
+├── pm/        product-clarity/               (spec_lint.py, tickets_check.py)
 │              task-contract-and-progress/    (progress.py)
+│              knowledge-vault/               (vault_lint.py)
 ├── 3d/        3d-intentional/                (blend_budget.py, blend_topology.py)
 ├── 2d/        2d-visual-system/              (svg_system.py)
 │              logo-design-studio/            (logo_gen.py, logo_check.py)
-├── edit/      precise-editing/               (check_video.py, check_srt.py, check_safe_zone.py)
+├── edit/      precise-editing/               (check_video.py, check_srt.py, check_safe_zone.py, ff.py)
 ├── music/     intentional-audio/             (loudness.py, ducking.py)
 ├── audio/     audio-plugin-dsp/              (rt_lint.py, dsp_check.py, wavio.py)
 ├── release/   release-packaging/             (release_check.py)
-├── security/  security-first/                (scan_secrets.py, security_gate.py)
+├── security/  security-first/                (scan_secrets.py, security_gate.py, findings_check.py)
 ├── marketing/ clear-marketing/               (lint_copy.py)
+│              seo-check/                     (seo_check.py)
 ├── data/      kic-data-explore-clean/        (kic_profile.py)
 │              explainable-modeling/          (model_ladder.py, check_explain.py)
-└── motion/    kinetic-typo-engine/           (check_engine.py)
+├── motion/    kinetic-typo-engine/           (check_engine.py)
+└── research/  source-research/               (sources_check.py)
 ```
 
 </details>

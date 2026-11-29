@@ -40,8 +40,9 @@ TOOLS = [
      "description": "Run one Python script from a skill's scripts/ folder with the given arguments (no shell). "
                     "Returns the exit code and the last lines of output.",
      "inputSchema": {"type": "object", "properties": {
-         "skill": {"type": "string"}, "script": {"type": "string", "description": "file name, e.g. logo_check.py"},
-         "args": {"type": "array", "items": {"type": "string"}},
+         "skill": {"type": "string", "description": "skill name, e.g. logo-design-studio"},
+         "script": {"type": "string", "description": "file name, e.g. logo_check.py"},
+         "args": {"type": "array", "items": {"type": "string"}, "description": "arguments, one per item"},
          "cwd": {"type": "string", "description": "working folder; default the skill folder"}},
          "required": ["skill", "script"]},
      "annotations": {"readOnlyHint": False, "destructiveHint": False}},

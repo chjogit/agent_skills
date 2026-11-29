@@ -27,7 +27,7 @@ license: MIT
 1. **메시지를 한 문장으로 적는다.** 그 문장에 보탬이 안 되는 구간을 표시한다.
 2. **자른다**: 처음 3초 안에 핵심을 보이고, 끝은 마지막 메시지 직후에 끊는다.
 3. **자막**: 말 한 덩어리를 자막 하나에, 쉼표·문장 끝에서 줄바꿈. 위치는 안전 영역 안.
-4. **내보낸다**: 플랫폼 규격(해상도, 프레임레이트, 라우드니스)에 맞춘다.
+4. **내보낸다**: 플랫폼 규격(해상도, 프레임레이트, 라우드니스)에 맞춘다. 자르기·화면비·라우드니스·자막 굽기는 ffmpeg 명령을 손으로 쓰지 않고 `ff.py`로 한다: 원본을 덮어쓰지 않고, 쓴 명령을 보여 주고, 결과를 다시 재서 요청과 맞는지 판정한다. (아이디어 출처: kajisho5/ffmpeg-skill, MIT. 코드는 새로 썼다.)
 5. **검사**: 아래 세 스크립트가 exit 0.
 6. **받는 그대로 본다**: 아래 의도 이탈 제거.
 
@@ -43,6 +43,7 @@ license: MIT
 경로는 이 스킬 폴더 기준이다. 영상을 내보낸 뒤, 업로드 전에 실행한다. ffmpeg가 필요하다.
 
 ```bash
+python scripts/ff.py probe|cut|fit|loudnorm|burn|silence <in> ... --out <out>   # 편집 자체 (아래 표)
 python scripts/check_video.py <video.mp4> [--aspect 9:16] [--max-sec 60] [--target -14]
 python scripts/check_srt.py <subs.srt> --video-duration <초> [--max-cps 17] [--max-chars 18]
 python scripts/check_safe_zone.py <subs.ass> [--top 0.12] [--bottom 0.22] [--right 0.14] [--right-from 0.35]
@@ -51,6 +52,8 @@ python scripts/check_safe_zone.py <subs.srt> --res 1080x1920 --font-size 64 [--m
 
 | 항목 | 도구 | 판정 |
 |---|---|---|
+| 출력이 입력과 같은 파일, 이미 있는 파일(`--overwrite` 없이) | `ff.py` | 거부 |
+| 편집 결과의 길이·크기가 요청과 다름, 라우드니스 목표 ±1 LU 밖 | `ff.py` | FAIL |
 | 화면비, 프레임레이트, 길이 한도 초과, 오디오 없음 | `check_video.py` | FAIL |
 | 라우드니스가 목표 ±1 LU 밖, 트루피크 -1 dBTP 초과 | `check_video.py` | FAIL |
 | 앞뒤 0.5초 넘는 무음 | `check_video.py` | FAIL |

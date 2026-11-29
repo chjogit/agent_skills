@@ -1,0 +1,20 @@
+{
+ "scenario": "Obsidian 보관함의 VocalTuner 노트들 정리해 줘.",
+ "before": {
+  "title": "앱에서는 대충 열리는 보관함",
+  "desc": "'라이선스'라는 노트가 두 폴더에 있어 링크가 어느 쪽으로 갈지 모른다. 없는 노트와 없는 그림을 가리키고, 속성 하나는 닫히지 않았다.",
+  "show": [{"file": "examples/before/vault/projects/VocalTuner.md"}],
+  "run": ["python3 scripts/vault_lint.py examples/before/vault --require tags,created"]
+ },
+ "after": {
+  "title": "링크를 따라가면 답이 나오는 보관함",
+  "desc": "겹친 이름은 '라이선스 정책'과 날짜 붙은 '라이선스 정책 2025'로 나눠 서로 링크했다. 없는 초안은 링크 대신 '아직 없음'으로 적었다.",
+  "show": [{"file": "examples/after/vault/projects/VocalTuner.md"}],
+  "run": ["python3 scripts/vault_lint.py examples/after/vault --require tags,created"]
+ },
+ "changes": [
+  "FAIL 8개가 0개로: 애매한 링크, 없는 노트·그림, 닫히지 않은 속성, 빠진 속성을 고쳤다.",
+  "고아 노트 3개가 0개로: 모든 노트가 링크로 이어진다.",
+  "지난 정책은 지우지 않고 날짜 붙은 노트로 옮겼다."
+ ]
+}

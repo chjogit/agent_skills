@@ -1,0 +1,391 @@
+[1m============================= test session starts ==============================[0m
+platform linux -- Python 3.13.1, pytest-9.1.1, pluggy-1.6.0
+rootdir: /work/shop
+collected 312 items
+
+tests/test_cart.py::test_cart_00 [32mPASSED[0m [  0%]
+tests/test_cart.py::test_cart_01 [32mPASSED[0m [  0%]
+tests/test_cart.py::test_cart_02 [32mPASSED[0m [  0%]
+tests/test_cart.py::test_cart_03 [32mPASSED[0m [  1%]
+tests/test_cart.py::test_cart_04 [32mPASSED[0m [  1%]
+tests/test_cart.py::test_cart_05 [32mPASSED[0m [  1%]
+tests/test_cart.py::test_cart_06 [32mPASSED[0m [  2%]
+tests/test_cart.py::test_cart_07 [32mPASSED[0m [  2%]
+tests/test_cart.py::test_cart_08 [32mPASSED[0m [  2%]
+tests/test_cart.py::test_cart_09 [32mPASSED[0m [  3%]
+tests/test_cart.py::test_cart_10 [32mPASSED[0m [  3%]
+tests/test_cart.py::test_cart_11 [32mPASSED[0m [  3%]
+tests/test_cart.py::test_cart_12 [32mPASSED[0m [  4%]
+tests/test_cart.py::test_cart_13 [32mPASSED[0m [  4%]
+tests/test_cart.py::test_cart_14 [32mPASSED[0m [  4%]
+tests/test_cart.py::test_cart_15 [32mPASSED[0m [  5%]
+tests/test_cart.py::test_cart_16 [32mPASSED[0m [  5%]
+tests/test_cart.py::test_cart_17 [32mPASSED[0m [  5%]
+tests/test_cart.py::test_cart_18 [32mPASSED[0m [  6%]
+tests/test_cart.py::test_cart_19 [32mPASSED[0m [  6%]
+tests/test_cart.py::test_cart_20 [32mPASSED[0m [  6%]
+tests/test_cart.py::test_cart_21 [32mPASSED[0m [  7%]
+tests/test_cart.py::test_cart_22 [32mPASSED[0m [  7%]
+tests/test_cart.py::test_cart_23 [32mPASSED[0m [  7%]
+tests/test_cart.py::test_cart_24 [32mPASSED[0m [  8%]
+tests/test_cart.py::test_cart_25 [32mPASSED[0m [  8%]
+tests/test_cart.py::test_cart_26 [32mPASSED[0m [  8%]
+tests/test_cart.py::test_cart_27 [32mPASSED[0m [  8%]
+tests/test_cart.py::test_cart_28 [32mPASSED[0m [  9%]
+tests/test_cart.py::test_cart_29 [32mPASSED[0m [  9%]
+tests/test_cart.py::test_cart_30 [32mPASSED[0m [  9%]
+tests/test_checkout.py::test_checkout_00 [32mPASSED[0m [ 10%]
+tests/test_checkout.py::test_checkout_01 [32mPASSED[0m [ 10%]
+tests/test_checkout.py::test_checkout_02 [32mPASSED[0m [ 10%]
+tests/test_checkout.py::test_checkout_03 [32mPASSED[0m [ 11%]
+tests/test_checkout.py::test_checkout_04 [32mPASSED[0m [ 11%]
+tests/test_checkout.py::test_checkout_05 [32mPASSED[0m [ 11%]
+tests/test_checkout.py::test_checkout_06 [32mPASSED[0m [ 12%]
+tests/test_checkout.py::test_checkout_07 [32mPASSED[0m [ 12%]
+tests/test_checkout.py::test_checkout_08 [32mPASSED[0m [ 12%]
+tests/test_checkout.py::test_checkout_09 [32mPASSED[0m [ 13%]
+tests/test_checkout.py::test_checkout_10 [32mPASSED[0m [ 13%]
+tests/test_checkout.py::test_checkout_11 [32mPASSED[0m [ 13%]
+tests/test_checkout.py::test_checkout_12 [32mPASSED[0m [ 14%]
+tests/test_checkout.py::test_checkout_13 [32mPASSED[0m [ 14%]
+tests/test_checkout.py::test_checkout_14 [32mPASSED[0m [ 14%]
+tests/test_checkout.py::test_checkout_15 [32mPASSED[0m [ 15%]
+tests/test_checkout.py::test_checkout_16 [32mPASSED[0m [ 15%]
+tests/test_checkout.py::test_checkout_17 [32mPASSED[0m [ 15%]
+tests/test_checkout.py::test_checkout_18 [32mPASSED[0m [ 16%]
+tests/test_checkout.py::test_checkout_19 [32mPASSED[0m [ 16%]
+tests/test_checkout.py::test_checkout_20 [32mPASSED[0m [ 16%]
+tests/test_checkout.py::test_checkout_21 [32mPASSED[0m [ 16%]
+tests/test_checkout.py::test_checkout_22 [32mPASSED[0m [ 17%]
+tests/test_checkout.py::test_checkout_23 [32mPASSED[0m [ 17%]
+tests/test_checkout.py::test_checkout_24 [32mPASSED[0m [ 17%]
+tests/test_checkout.py::test_checkout_25 [32mPASSED[0m [ 18%]
+tests/test_checkout.py::test_checkout_26 [32mPASSED[0m [ 18%]
+tests/test_checkout.py::test_checkout_27 [32mPASSED[0m [ 18%]
+tests/test_checkout.py::test_checkout_28 [32mPASSED[0m [ 19%]
+tests/test_checkout.py::test_checkout_29 [32mPASSED[0m [ 19%]
+tests/test_checkout.py::test_checkout_30 [32mPASSED[0m [ 19%]
+tests/test_coupon.py::test_coupon_00 [32mPASSED[0m [ 20%]
+tests/test_coupon.py::test_coupon_01 [32mPASSED[0m [ 20%]
+tests/test_coupon.py::test_coupon_02 [32mPASSED[0m [ 20%]
+tests/test_coupon.py::test_coupon_03 [32mPASSED[0m [ 21%]
+tests/test_coupon.py::test_coupon_04 [32mPASSED[0m [ 21%]
+tests/test_coupon.py::test_coupon_05 [32mPASSED[0m [ 21%]
+tests/test_coupon.py::test_coupon_06 [32mPASSED[0m [ 22%]
+tests/test_coupon.py::test_coupon_07 FAILED [ 22%]
+tests/test_coupon.py::test_coupon_08 [32mPASSED[0m [ 22%]
+tests/test_coupon.py::test_coupon_09 [32mPASSED[0m [ 23%]
+tests/test_coupon.py::test_coupon_10 [32mPASSED[0m [ 23%]
+tests/test_coupon.py::test_coupon_11 [32mPASSED[0m [ 23%]
+tests/test_coupon.py::test_coupon_12 [32mPASSED[0m [ 24%]
+tests/test_coupon.py::test_coupon_13 [32mPASSED[0m [ 24%]
+tests/test_coupon.py::test_coupon_14 [32mPASSED[0m [ 24%]
+tests/test_coupon.py::test_coupon_15 [32mPASSED[0m [ 25%]
+tests/test_coupon.py::test_coupon_16 [32mPASSED[0m [ 25%]
+tests/test_coupon.py::test_coupon_17 [32mPASSED[0m [ 25%]
+tests/test_coupon.py::test_coupon_18 [32mPASSED[0m [ 25%]
+tests/test_coupon.py::test_coupon_19 [32mPASSED[0m [ 26%]
+tests/test_coupon.py::test_coupon_20 [32mPASSED[0m [ 26%]
+tests/test_coupon.py::test_coupon_21 [32mPASSED[0m [ 26%]
+tests/test_coupon.py::test_coupon_22 [32mPASSED[0m [ 27%]
+tests/test_coupon.py::test_coupon_23 [32mPASSED[0m [ 27%]
+tests/test_coupon.py::test_coupon_24 [32mPASSED[0m [ 27%]
+tests/test_coupon.py::test_coupon_25 [32mPASSED[0m [ 28%]
+tests/test_coupon.py::test_coupon_26 [32mPASSED[0m [ 28%]
+tests/test_coupon.py::test_coupon_27 [32mPASSED[0m [ 28%]
+tests/test_coupon.py::test_coupon_28 [32mPASSED[0m [ 29%]
+tests/test_coupon.py::test_coupon_29 [32mPASSED[0m [ 29%]
+tests/test_coupon.py::test_coupon_30 [32mPASSED[0m [ 29%]
+tests/test_coupon.py::test_coupon_31 [32mPASSED[0m [ 30%]
+tests/test_inventory.py::test_inventory_00 [32mPASSED[0m [ 30%]
+tests/test_inventory.py::test_inventory_01 [32mPASSED[0m [ 30%]
+tests/test_inventory.py::test_inventory_02 [32mPASSED[0m [ 31%]
+tests/test_inventory.py::test_inventory_03 [32mPASSED[0m [ 31%]
+tests/test_inventory.py::test_inventory_04 [32mPASSED[0m [ 31%]
+tests/test_inventory.py::test_inventory_05 [32mPASSED[0m [ 32%]
+tests/test_inventory.py::test_inventory_06 [32mPASSED[0m [ 32%]
+tests/test_inventory.py::test_inventory_07 [32mPASSED[0m [ 32%]
+tests/test_inventory.py::test_inventory_08 [32mPASSED[0m [ 33%]
+tests/test_inventory.py::test_inventory_09 [32mPASSED[0m [ 33%]
+tests/test_inventory.py::test_inventory_10 [32mPASSED[0m [ 33%]
+tests/test_inventory.py::test_inventory_11 [32mPASSED[0m [ 33%]
+tests/test_inventory.py::test_inventory_12 [32mPASSED[0m [ 34%]
+tests/test_inventory.py::test_inventory_13 [32mPASSED[0m [ 34%]
+tests/test_inventory.py::test_inventory_14 [32mPASSED[0m [ 34%]
+tests/test_inventory.py::test_inventory_15 [32mPASSED[0m [ 35%]
+tests/test_inventory.py::test_inventory_16 [32mPASSED[0m [ 35%]
+tests/test_inventory.py::test_inventory_17 [32mPASSED[0m [ 35%]
+tests/test_inventory.py::test_inventory_18 [32mPASSED[0m [ 36%]
+tests/test_inventory.py::test_inventory_19 [32mPASSED[0m [ 36%]
+tests/test_inventory.py::test_inventory_20 [32mPASSED[0m [ 36%]
+tests/test_inventory.py::test_inventory_21 [32mPASSED[0m [ 37%]
+tests/test_inventory.py::test_inventory_22 [32mPASSED[0m [ 37%]
+tests/test_inventory.py::test_inventory_23 [32mPASSED[0m [ 37%]
+tests/test_inventory.py::test_inventory_24 [32mPASSED[0m [ 38%]
+tests/test_inventory.py::test_inventory_25 [32mPASSED[0m [ 38%]
+tests/test_inventory.py::test_inventory_26 [32mPASSED[0m [ 38%]
+tests/test_inventory.py::test_inventory_27 [32mPASSED[0m [ 39%]
+tests/test_inventory.py::test_inventory_28 [32mPASSED[0m [ 39%]
+tests/test_inventory.py::test_inventory_29 [32mPASSED[0m [ 39%]
+tests/test_inventory.py::test_inventory_30 [32mPASSED[0m [ 40%]
+tests/test_license.py::test_license_00 [32mPASSED[0m [ 40%]
+tests/test_license.py::test_license_01 [32mPASSED[0m [ 40%]
+tests/test_license.py::test_license_02 [32mPASSED[0m [ 41%]
+tests/test_license.py::test_license_03 [32mPASSED[0m [ 41%]
+tests/test_license.py::test_license_04 [32mPASSED[0m [ 41%]
+tests/test_license.py::test_license_05 [32mPASSED[0m [ 41%]
+tests/test_license.py::test_license_06 [32mPASSED[0m [ 42%]
+tests/test_license.py::test_license_07 [32mPASSED[0m [ 42%]
+tests/test_license.py::test_license_08 [32mPASSED[0m [ 42%]
+tests/test_license.py::test_license_09 [32mPASSED[0m [ 43%]
+tests/test_license.py::test_license_10 [32mPASSED[0m [ 43%]
+tests/test_license.py::test_license_11 [32mPASSED[0m [ 43%]
+tests/test_license.py::test_license_12 [32mPASSED[0m [ 44%]
+tests/test_license.py::test_license_13 [32mPASSED[0m [ 44%]
+tests/test_license.py::test_license_14 [32mPASSED[0m [ 44%]
+tests/test_license.py::test_license_15 [32mPASSED[0m [ 45%]
+tests/test_license.py::test_license_16 [32mPASSED[0m [ 45%]
+tests/test_license.py::test_license_17 [32mPASSED[0m [ 45%]
+tests/test_license.py::test_license_18 [32mPASSED[0m [ 46%]
+tests/test_license.py::test_license_19 [32mPASSED[0m [ 46%]
+tests/test_license.py::test_license_20 [32mPASSED[0m [ 46%]
+tests/test_license.py::test_license_21 [32mPASSED[0m [ 47%]
+tests/test_license.py::test_license_22 [32mPASSED[0m [ 47%]
+tests/test_license.py::test_license_23 [32mPASSED[0m [ 47%]
+tests/test_license.py::test_license_24 [32mPASSED[0m [ 48%]
+tests/test_license.py::test_license_25 [32mPASSED[0m [ 48%]
+tests/test_license.py::test_license_26 [32mPASSED[0m [ 48%]
+tests/test_license.py::test_license_27 [32mPASSED[0m [ 49%]
+tests/test_license.py::test_license_28 [32mPASSED[0m [ 49%]
+tests/test_license.py::test_license_29 [32mPASSED[0m [ 49%]
+tests/test_license.py::test_license_30 [32mPASSED[0m [ 50%]
+tests/test_mailer.py::test_mailer_00 [32mPASSED[0m [ 50%]
+tests/test_mailer.py::test_mailer_01 [32mPASSED[0m [ 50%]
+tests/test_mailer.py::test_mailer_02 [32mPASSED[0m [ 50%]
+tests/test_mailer.py::test_mailer_03 [32mPASSED[0m [ 51%]
+tests/test_mailer.py::test_mailer_04 [32mPASSED[0m [ 51%]
+tests/test_mailer.py::test_mailer_05 [32mPASSED[0m [ 51%]
+tests/test_mailer.py::test_mailer_06 [32mPASSED[0m [ 52%]
+tests/test_mailer.py::test_mailer_07 [32mPASSED[0m [ 52%]
+tests/test_mailer.py::test_mailer_08 [32mPASSED[0m [ 52%]
+tests/test_mailer.py::test_mailer_09 [32mPASSED[0m [ 53%]
+tests/test_mailer.py::test_mailer_10 [32mPASSED[0m [ 53%]
+tests/test_mailer.py::test_mailer_11 [32mPASSED[0m [ 53%]
+tests/test_mailer.py::test_mailer_12 [32mPASSED[0m [ 54%]
+tests/test_mailer.py::test_mailer_13 [32mPASSED[0m [ 54%]
+tests/test_mailer.py::test_mailer_14 [32mPASSED[0m [ 54%]
+tests/test_mailer.py::test_mailer_15 [32mPASSED[0m [ 55%]
+tests/test_mailer.py::test_mailer_16 [32mPASSED[0m [ 55%]
+tests/test_mailer.py::test_mailer_17 [32mPASSED[0m [ 55%]
+tests/test_mailer.py::test_mailer_18 [32mPASSED[0m [ 56%]
+tests/test_mailer.py::test_mailer_19 [32mPASSED[0m [ 56%]
+tests/test_mailer.py::test_mailer_20 [32mPASSED[0m [ 56%]
+tests/test_mailer.py::test_mailer_21 [32mPASSED[0m [ 57%]
+tests/test_mailer.py::test_mailer_22 [32mPASSED[0m [ 57%]
+tests/test_mailer.py::test_mailer_23 [32mPASSED[0m [ 57%]
+tests/test_mailer.py::test_mailer_24 [32mPASSED[0m [ 58%]
+tests/test_mailer.py::test_mailer_25 [32mPASSED[0m [ 58%]
+tests/test_mailer.py::test_mailer_26 [32mPASSED[0m [ 58%]
+tests/test_mailer.py::test_mailer_27 [32mPASSED[0m [ 58%]
+tests/test_mailer.py::test_mailer_28 [32mPASSED[0m [ 59%]
+tests/test_mailer.py::test_mailer_29 [32mPASSED[0m [ 59%]
+tests/test_mailer.py::test_mailer_30 [32mPASSED[0m [ 59%]
+tests/test_orders.py::test_orders_00 [32mPASSED[0m [ 60%]
+tests/test_orders.py::test_orders_01 [32mPASSED[0m [ 60%]
+tests/test_orders.py::test_orders_02 [32mPASSED[0m [ 60%]
+tests/test_orders.py::test_orders_03 [32mPASSED[0m [ 61%]
+tests/test_orders.py::test_orders_04 [32mPASSED[0m [ 61%]
+tests/test_orders.py::test_orders_05 [32mPASSED[0m [ 61%]
+tests/test_orders.py::test_orders_06 [32mPASSED[0m [ 62%]
+tests/test_orders.py::test_orders_07 [32mPASSED[0m [ 62%]
+tests/test_orders.py::test_orders_08 [32mPASSED[0m [ 62%]
+tests/test_orders.py::test_orders_09 [32mPASSED[0m [ 63%]
+tests/test_orders.py::test_orders_10 [32mPASSED[0m [ 63%]
+tests/test_orders.py::test_orders_11 [32mPASSED[0m [ 63%]
+tests/test_orders.py::test_orders_12 [32mPASSED[0m [ 64%]
+tests/test_orders.py::test_orders_13 [32mPASSED[0m [ 64%]
+tests/test_orders.py::test_orders_14 [32mPASSED[0m [ 64%]
+tests/test_orders.py::test_orders_15 [32mPASSED[0m [ 65%]
+tests/test_orders.py::test_orders_16 [32mPASSED[0m [ 65%]
+tests/test_orders.py::test_orders_17 [32mPASSED[0m [ 65%]
+tests/test_orders.py::test_orders_18 [32mPASSED[0m [ 66%]
+tests/test_orders.py::test_orders_19 [32mPASSED[0m [ 66%]
+tests/test_orders.py::test_orders_20 [32mPASSED[0m [ 66%]
+tests/test_orders.py::test_orders_21 [32mPASSED[0m [ 66%]
+tests/test_orders.py::test_orders_22 [32mPASSED[0m [ 67%]
+tests/test_orders.py::test_orders_23 [32mPASSED[0m [ 67%]
+tests/test_orders.py::test_orders_24 [32mPASSED[0m [ 67%]
+tests/test_orders.py::test_orders_25 [32mPASSED[0m [ 68%]
+tests/test_orders.py::test_orders_26 [32mPASSED[0m [ 68%]
+tests/test_orders.py::test_orders_27 [32mPASSED[0m [ 68%]
+tests/test_orders.py::test_orders_28 [32mPASSED[0m [ 69%]
+tests/test_orders.py::test_orders_29 [32mPASSED[0m [ 69%]
+tests/test_orders.py::test_orders_30 [32mPASSED[0m [ 69%]
+tests/test_pricing.py::test_pricing_00 [32mPASSED[0m [ 70%]
+tests/test_pricing.py::test_pricing_01 [32mPASSED[0m [ 70%]
+tests/test_pricing.py::test_pricing_02 [32mPASSED[0m [ 70%]
+tests/test_pricing.py::test_pricing_03 [32mPASSED[0m [ 71%]
+tests/test_pricing.py::test_pricing_04 [32mPASSED[0m [ 71%]
+tests/test_pricing.py::test_pricing_05 [32mPASSED[0m [ 71%]
+tests/test_pricing.py::test_pricing_06 [32mPASSED[0m [ 72%]
+tests/test_pricing.py::test_pricing_07 [32mPASSED[0m [ 72%]
+tests/test_pricing.py::test_pricing_08 [32mPASSED[0m [ 72%]
+tests/test_pricing.py::test_pricing_09 [32mPASSED[0m [ 73%]
+tests/test_pricing.py::test_pricing_10 [32mPASSED[0m [ 73%]
+tests/test_pricing.py::test_pricing_11 [32mPASSED[0m [ 73%]
+tests/test_pricing.py::test_pricing_12 [32mPASSED[0m [ 74%]
+tests/test_pricing.py::test_pricing_13 [32mPASSED[0m [ 74%]
+tests/test_pricing.py::test_pricing_14 [32mPASSED[0m [ 74%]
+tests/test_pricing.py::test_pricing_15 [32mPASSED[0m [ 75%]
+tests/test_pricing.py::test_pricing_16 [32mPASSED[0m [ 75%]
+tests/test_pricing.py::test_pricing_17 [32mPASSED[0m [ 75%]
+tests/test_pricing.py::test_pricing_18 FAILED [ 75%]
+tests/test_pricing.py::test_pricing_19 [32mPASSED[0m [ 76%]
+tests/test_pricing.py::test_pricing_20 [32mPASSED[0m [ 76%]
+tests/test_pricing.py::test_pricing_21 [32mPASSED[0m [ 76%]
+tests/test_pricing.py::test_pricing_22 [32mPASSED[0m [ 77%]
+tests/test_pricing.py::test_pricing_23 [32mPASSED[0m [ 77%]
+tests/test_pricing.py::test_pricing_24 [32mPASSED[0m [ 77%]
+tests/test_pricing.py::test_pricing_25 [32mPASSED[0m [ 78%]
+tests/test_pricing.py::test_pricing_26 [32mPASSED[0m [ 78%]
+tests/test_pricing.py::test_pricing_27 [32mPASSED[0m [ 78%]
+tests/test_pricing.py::test_pricing_28 [32mPASSED[0m [ 79%]
+tests/test_pricing.py::test_pricing_29 [32mPASSED[0m [ 79%]
+tests/test_pricing.py::test_pricing_30 [32mPASSED[0m [ 79%]
+tests/test_search.py::test_search_00 [32mPASSED[0m [ 80%]
+tests/test_search.py::test_search_01 [32mPASSED[0m [ 80%]
+tests/test_search.py::test_search_02 [32mPASSED[0m [ 80%]
+tests/test_search.py::test_search_03 [32mPASSED[0m [ 81%]
+tests/test_search.py::test_search_04 [32mPASSED[0m [ 81%]
+tests/test_search.py::test_search_05 [32mPASSED[0m [ 81%]
+tests/test_search.py::test_search_06 [32mPASSED[0m [ 82%]
+tests/test_search.py::test_search_07 [32mPASSED[0m [ 82%]
+tests/test_search.py::test_search_08 [32mPASSED[0m [ 82%]
+tests/test_search.py::test_search_09 [32mPASSED[0m [ 83%]
+tests/test_search.py::test_search_10 [32mPASSED[0m [ 83%]
+tests/test_search.py::test_search_11 [32mPASSED[0m [ 83%]
+tests/test_search.py::test_search_12 [32mPASSED[0m [ 83%]
+tests/test_search.py::test_search_13 [32mPASSED[0m [ 84%]
+tests/test_search.py::test_search_14 [32mPASSED[0m [ 84%]
+tests/test_search.py::test_search_15 [32mPASSED[0m [ 84%]
+tests/test_search.py::test_search_16 [32mPASSED[0m [ 85%]
+tests/test_search.py::test_search_17 [32mPASSED[0m [ 85%]
+tests/test_search.py::test_search_18 [32mPASSED[0m [ 85%]
+tests/test_search.py::test_search_19 [32mPASSED[0m [ 86%]
+tests/test_search.py::test_search_20 [32mPASSED[0m [ 86%]
+tests/test_search.py::test_search_21 [32mPASSED[0m [ 86%]
+tests/test_search.py::test_search_22 [32mPASSED[0m [ 87%]
+tests/test_search.py::test_search_23 [32mPASSED[0m [ 87%]
+tests/test_search.py::test_search_24 [32mPASSED[0m [ 87%]
+tests/test_search.py::test_search_25 [32mPASSED[0m [ 88%]
+tests/test_search.py::test_search_26 [32mPASSED[0m [ 88%]
+tests/test_search.py::test_search_27 [32mPASSED[0m [ 88%]
+tests/test_search.py::test_search_28 [32mPASSED[0m [ 89%]
+tests/test_search.py::test_search_29 [32mPASSED[0m [ 89%]
+tests/test_search.py::test_search_30 [32mPASSED[0m [ 89%]
+tests/test_users.py::test_users_00 [32mPASSED[0m [ 90%]
+tests/test_users.py::test_users_01 [32mPASSED[0m [ 90%]
+tests/test_users.py::test_users_02 [32mPASSED[0m [ 90%]
+tests/test_users.py::test_users_03 [32mPASSED[0m [ 91%]
+tests/test_users.py::test_users_04 [32mPASSED[0m [ 91%]
+tests/test_users.py::test_users_05 [32mPASSED[0m [ 91%]
+tests/test_users.py::test_users_06 [32mPASSED[0m [ 91%]
+tests/test_users.py::test_users_07 [32mPASSED[0m [ 92%]
+tests/test_users.py::test_users_08 [32mPASSED[0m [ 92%]
+tests/test_users.py::test_users_09 [32mPASSED[0m [ 92%]
+tests/test_users.py::test_users_10 [32mPASSED[0m [ 93%]
+tests/test_users.py::test_users_11 [32mPASSED[0m [ 93%]
+tests/test_users.py::test_users_12 [32mPASSED[0m [ 93%]
+tests/test_users.py::test_users_13 [32mPASSED[0m [ 94%]
+tests/test_users.py::test_users_14 [32mPASSED[0m [ 94%]
+tests/test_users.py::test_users_15 [32mPASSED[0m [ 94%]
+tests/test_users.py::test_users_16 [32mPASSED[0m [ 95%]
+tests/test_users.py::test_users_17 [32mPASSED[0m [ 95%]
+tests/test_users.py::test_users_18 [32mPASSED[0m [ 95%]
+tests/test_users.py::test_users_19 [32mPASSED[0m [ 96%]
+tests/test_users.py::test_users_20 [32mPASSED[0m [ 96%]
+tests/test_users.py::test_users_21 [32mPASSED[0m [ 96%]
+tests/test_users.py::test_users_22 [32mPASSED[0m [ 97%]
+tests/test_users.py::test_users_23 [32mPASSED[0m [ 97%]
+tests/test_users.py::test_users_24 [32mPASSED[0m [ 97%]
+tests/test_users.py::test_users_25 [32mPASSED[0m [ 98%]
+tests/test_users.py::test_users_26 [32mPASSED[0m [ 98%]
+tests/test_users.py::test_users_27 [32mPASSED[0m [ 98%]
+tests/test_users.py::test_users_28 [32mPASSED[0m [ 99%]
+tests/test_users.py::test_users_29 [32mPASSED[0m [ 99%]
+tests/test_users.py::test_users_30 [32mPASSED[0m [ 99%]
+
+=================================== FAILURES ===================================
+____________________________ test_coupon_07 ____________________________
+
+    def test_coupon_07():
+        cart = Cart(items=[Item("plugin", 49.00)])
+        cart.apply("WELCOME10")
+>       assert cart.total == 44.10
+E       assert 49.0 == 44.1
+E        +  where 49.0 = <Cart items=1>.total
+
+tests/test_coupon.py:88: AssertionError
+____________________________ test_pricing_18 ____________________________
+
+    def test_pricing_18():
+        price = localized_price(49.00, "KRW")
+>       assert price == "₩65,000"
+E       AssertionError: assert '₩64,999' == '₩65,000'
+
+tests/test_pricing.py:142: AssertionError
+=============================== warnings summary ===============================
+src/shop/money.py:12: DeprecationWarning: float money is deprecated; use Decimal
+src/shop/money.py:13: DeprecationWarning: float money is deprecated; use Decimal
+src/shop/money.py:14: DeprecationWarning: float money is deprecated; use Decimal
+src/shop/money.py:12: DeprecationWarning: float money is deprecated; use Decimal
+src/shop/money.py:13: DeprecationWarning: float money is deprecated; use Decimal
+src/shop/money.py:14: DeprecationWarning: float money is deprecated; use Decimal
+src/shop/money.py:12: DeprecationWarning: float money is deprecated; use Decimal
+src/shop/money.py:13: DeprecationWarning: float money is deprecated; use Decimal
+src/shop/money.py:14: DeprecationWarning: float money is deprecated; use Decimal
+src/shop/money.py:12: DeprecationWarning: float money is deprecated; use Decimal
+src/shop/money.py:13: DeprecationWarning: float money is deprecated; use Decimal
+src/shop/money.py:14: DeprecationWarning: float money is deprecated; use Decimal
+src/shop/money.py:12: DeprecationWarning: float money is deprecated; use Decimal
+src/shop/money.py:13: DeprecationWarning: float money is deprecated; use Decimal
+src/shop/money.py:14: DeprecationWarning: float money is deprecated; use Decimal
+src/shop/money.py:12: DeprecationWarning: float money is deprecated; use Decimal
+src/shop/money.py:13: DeprecationWarning: float money is deprecated; use Decimal
+src/shop/money.py:14: DeprecationWarning: float money is deprecated; use Decimal
+src/shop/money.py:12: DeprecationWarning: float money is deprecated; use Decimal
+src/shop/money.py:13: DeprecationWarning: float money is deprecated; use Decimal
+src/shop/money.py:14: DeprecationWarning: float money is deprecated; use Decimal
+src/shop/money.py:12: DeprecationWarning: float money is deprecated; use Decimal
+src/shop/money.py:13: DeprecationWarning: float money is deprecated; use Decimal
+src/shop/money.py:14: DeprecationWarning: float money is deprecated; use Decimal
+src/shop/money.py:12: DeprecationWarning: float money is deprecated; use Decimal
+src/shop/money.py:13: DeprecationWarning: float money is deprecated; use Decimal
+src/shop/money.py:14: DeprecationWarning: float money is deprecated; use Decimal
+src/shop/money.py:12: DeprecationWarning: float money is deprecated; use Decimal
+src/shop/money.py:13: DeprecationWarning: float money is deprecated; use Decimal
+src/shop/money.py:14: DeprecationWarning: float money is deprecated; use Decimal
+src/shop/money.py:12: DeprecationWarning: float money is deprecated; use Decimal
+src/shop/money.py:13: DeprecationWarning: float money is deprecated; use Decimal
+src/shop/money.py:14: DeprecationWarning: float money is deprecated; use Decimal
+src/shop/money.py:12: DeprecationWarning: float money is deprecated; use Decimal
+src/shop/money.py:13: DeprecationWarning: float money is deprecated; use Decimal
+src/shop/money.py:14: DeprecationWarning: float money is deprecated; use Decimal
+src/shop/money.py:12: DeprecationWarning: float money is deprecated; use Decimal
+src/shop/money.py:13: DeprecationWarning: float money is deprecated; use Decimal
+src/shop/money.py:14: DeprecationWarning: float money is deprecated; use Decimal
+src/shop/money.py:12: DeprecationWarning: float money is deprecated; use Decimal
+src/shop/money.py:13: DeprecationWarning: float money is deprecated; use Decimal
+src/shop/money.py:14: DeprecationWarning: float money is deprecated; use Decimal
+src/shop/money.py:12: DeprecationWarning: float money is deprecated; use Decimal
+src/shop/money.py:13: DeprecationWarning: float money is deprecated; use Decimal
+src/shop/money.py:14: DeprecationWarning: float money is deprecated; use Decimal
+src/shop/money.py:12: DeprecationWarning: float money is deprecated; use Decimal
+src/shop/money.py:13: DeprecationWarning: float money is deprecated; use Decimal
+src/shop/money.py:14: DeprecationWarning: float money is deprecated; use Decimal
+  warnings.warn(msg, DeprecationWarning)
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_coupon.py::test_coupon_07 - assert 49.0 == 44.1
+FAILED tests/test_pricing.py::test_pricing_18 - AssertionError: assert '₩64,999' == '₩65,000'
+============ 2 failed, 310 passed, 48 warnings in 6.42s ============
