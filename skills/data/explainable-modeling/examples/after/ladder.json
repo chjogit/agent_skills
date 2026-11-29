@@ -1,0 +1,59 @@
+{
+ "metric": "rmse",
+ "higher_is_better": false,
+ "min_gain": 0.02,
+ "steps": [
+  {
+   "name": "평균 예측",
+   "complexity": "constant",
+   "score": 76.93,
+   "folds": [
+    71.66,
+    73.22,
+    80.03,
+    77.27,
+    82.48
+   ]
+  },
+  {
+   "name": "선형회귀",
+   "complexity": "linear",
+   "score": 54.53,
+   "folds": [
+    58.52,
+    53.77,
+    54.45,
+    53.43,
+    52.47
+   ],
+   "reason": "변수별 효과 반영",
+   "chosen": true
+  },
+  {
+   "name": "결정트리",
+   "complexity": "tree",
+   "score": 64.48,
+   "folds": [
+    69.65,
+    62.3,
+    64.89,
+    59.91,
+    65.66
+   ],
+   "reason": "비선형 구간 확인"
+  },
+  {
+   "name": "GBM",
+   "complexity": "ensemble",
+   "score": 57.86,
+   "folds": [
+    63.81,
+    57.05,
+    52.46,
+    59.55,
+    56.43
+   ],
+   "reason": "상호작용 반영"
+  }
+ ]
+}

@@ -1,0 +1,21 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>문의</title>
+<style>
+body{font:16px/1.5 "Noto Sans CJK KR",sans-serif;margin:0;padding:32px;background:#f6f5f2;color:#22211f;word-break:keep-all}
+h1{font-size:22px;margin:0 0 4px} p.lead{margin:0 0 20px;color:#56544f}
+form{display:flex;flex-direction:column;gap:6px;max-width:420px}
+label{font-weight:600;margin-top:10px} .hint{font-size:14px;color:#56544f;margin:0}
+input,textarea{border:1px solid #6d6a64;border-radius:6px;padding:0 12px;min-height:46px;font:inherit;color:inherit;background:#fff}
+textarea{padding:10px 12px;height:96px}
+button{margin-top:16px;align-self:flex-start;min-height:46px;padding:0 22px;border:0;border-radius:6px;background:#9a4a12;color:#fff;font:inherit;font-weight:600}
+.ok{margin-top:10px;color:#2f6b3a;font-size:14px}
+</style></head><body>
+<h1>설치나 인증이 안 되나요?</h1>
+<p class="lead">메일로 답장드립니다. 보통 하루 안에 답합니다.</p>
+<form>
+<label for="em">답장 받을 메일</label><input id="em" type="email" autocomplete="email">
+<label for="msg">무엇이 안 되나요</label>
+<p class="hint" id="h">오류 문구를 그대로 붙여 주시면 빨리 찾습니다.</p>
+<textarea id="msg" aria-describedby="h"></textarea>
+<button type="submit">문의 보내기</button>
+<p class="ok" role="status">보내면 이 자리에 접수 번호가 나옵니다.</p>
+</form></body></html>

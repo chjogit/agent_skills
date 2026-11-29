@@ -1,0 +1,34 @@
+{
+ "scenario": "결제된 주문의 매출 합계를 계산해 줘.",
+ "before": {
+  "title": "한 함수에 다 넣은 코드",
+  "desc": "이름이 뜻을 말하지 않고, 모르는 쿠폰은 except: pass로 조용히 삼킨다.",
+  "show": [
+   {
+    "file": "examples/before/report.py",
+    "lines": 20
+   }
+  ],
+  "run": [
+   "python3 examples/before/report.py examples/orders.json"
+  ]
+ },
+ "after": {
+  "title": "이름이 의도를 말하는 코드",
+  "desc": "함수 하나에 일 하나. 모르는 쿠폰은 경고를 남기고 정가로 계산한다.",
+  "show": [
+   {
+    "file": "examples/after/report.py",
+    "lines": 24
+   }
+  ],
+  "run": [
+   "python3 examples/after/report.py examples/orders.json"
+  ]
+ },
+ "changes": [
+  "결과는 51000으로 같다. 동작을 바꾸지 않고 구조만 바꿨다.",
+  "잘못된 쿠폰 'BAD'가 이제 경고로 드러난다. 전에는 아무 표시 없이 넘어갔다.",
+  "쿠폰 할인율이 코드 중간이 아니라 표 한 곳(COUPON_RATE)에 있다."
+ ]
+}

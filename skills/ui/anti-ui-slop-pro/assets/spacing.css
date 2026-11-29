@@ -1,0 +1,35 @@
+/* anti-ui-slop-pro: role-based spacing tokens (references/spacing.md).
+   Fluid between the mobile standard (390px) and the desktop standard (1440px).
+   If the project already has spacing tokens, copy these values into its names instead of adding a second system. */
+:root {
+  /* page */
+  --page-max: 1280px;                                   /* desktop content width: 1200-1280px */
+  --page-gutter: clamp(16px, 4vw, 32px);                /* 16-20 mobile, 24-32 desktop */
+  --section-gap: clamp(48px, 8vw, 120px);               /* 48-64 mobile, 80-120 desktop */
+
+  /* groups (hierarchy contrast) */
+  --gap-tight: clamp(4px, 0.6vw, 8px);                  /* inside one group */
+  --gap-group: clamp(24px, 3.4vw, 48px);                /* between groups */
+  --title-gap: clamp(8px, 1.1vw, 16px);                 /* heading <-> its body: 8-12 mobile, 12-16 desktop */
+
+  /* cards */
+  --card-pad: clamp(16px, 2.3vw, 32px);                 /* 16-20 mobile, 24-32 desktop (bento: >= 24) */
+  --grid-gap: clamp(12px, 1.7vw, 24px);                 /* 12-16 mobile, 20-24 desktop; never wider than --card-pad */
+
+  /* controls (line-box values; see the text-box note in spacing.md) */
+  --btn-pad-y: clamp(10px, 0.9vw, 12px);
+  --btn-pad-x: clamp(16px, 1.7vw, 24px);
+  --input-pad-y: clamp(10px, 0.9vw, 12px);
+  --input-pad-x: clamp(12px, 1.1vw, 16px);
+  --control-h: clamp(44px, 3.4vw, 48px);                /* 44+ on touch; 40-48 on desktop */
+  /* buttons with text-box: trim-both cap alphabetic (17px text, line-height 1.2 set AFTER any `font:` shorthand):
+     ~46px tall, padding ratio 1:1.57 (390) -> 1:1.88 (1440), measured with render.py */
+  --btn-trim-pad-y: 17px;
+  --btn-trim-pad-x: clamp(20px, 1.7vw, 24px);
+}
+
+.page { width: min(100% - 2 * var(--page-gutter), var(--page-max)); margin-inline: auto; }
+.stack { display: flex; flex-direction: column; gap: var(--gap-group); }   /* groups */
+.stack-tight { display: flex; flex-direction: column; gap: var(--gap-tight); }
+.titled { display: flex; flex-direction: column; gap: var(--title-gap); } /* heading + body */
+.sections { display: flex; flex-direction: column; gap: var(--section-gap); }

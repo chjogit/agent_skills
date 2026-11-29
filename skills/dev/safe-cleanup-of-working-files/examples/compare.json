@@ -1,0 +1,26 @@
+{
+ "scenario": "작업 폴더의 테스트 잔여물과 임시 파일을 정리해 줘.",
+ "before": {
+  "title": "확인 없이 지우는 정리",
+  "desc": "흔한 방식은 out/, renders/, 로그를 폴더째 rm -rf 하는 것이다. 이 폴더라면 out/ 안의 최종본 final-shorts-ep12.mp4도 같이 사라진다. 되돌릴 방법도 없다.",
+  "run": [
+   "find examples/workspace -type f | sort"
+  ]
+ },
+ "after": {
+  "title": "목록부터 보여 주고, 승인받고, 되돌릴 수 있게",
+  "desc": "scan은 아무것도 지우지 않는다. 다시 만들 수 있는 것(SAFE)과 확인이 필요한 것(REVIEW)을 나누고, 최종본이 든 폴더는 통째로 올리지 않는다.",
+  "run": [
+   "python3 scripts/cleanup.py scan examples/workspace --older-days 0 --out examples/cleanup-plan.json"
+  ]
+ },
+ "changes": [
+  "최종본이 든 out/은 후보에서 빠지고 'PROTECTED'로 따로 표시된다.",
+  "REVIEW 항목은 --include-review로 명시적으로 승인해야 옮겨진다.",
+  "apply는 지우지 않고 _to_delete/<시각>/으로 옮긴다. undo 한 번으로 되돌릴 수 있다."
+ ],
+ "max_lines": 16,
+ "cleanup": [
+  "examples/cleanup-plan.json"
+ ]
+}

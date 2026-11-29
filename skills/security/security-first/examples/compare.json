@@ -1,0 +1,31 @@
+{
+ "scenario": "Django 설정 파일을 만들어 줘.",
+ "before": {
+  "title": "비밀값을 코드에 적은 설정",
+  "desc": "DB 비밀번호, API 키, Django SECRET_KEY가 파일 안에 있다. 커밋하면 기록에 영원히 남는다. (값은 테스트용 가짜)",
+  "show": [
+   {
+    "file": "examples/before/settings.py"
+   }
+  ],
+  "run": [
+   "python3 scripts/scan_secrets.py examples/before"
+  ]
+ },
+ "after": {
+  "title": "환경 변수에서 읽는 설정",
+  "desc": "값은 환경 변수에서 읽고, 필요한 이름만 .env.example에 빈칸으로 남긴다. DEBUG도 기본값이 꺼짐이다.",
+  "show": [
+   {
+    "file": "examples/after/settings.py"
+   }
+  ],
+  "run": [
+   "python3 scripts/scan_secrets.py examples/after"
+  ]
+ },
+ "changes": [
+  "코드에 박힌 비밀값 4건에서 0건으로 줄었다.",
+  "출력은 값을 가려서 보여 준다. 검사 기록에도 비밀이 새지 않는다."
+ ]
+}

@@ -1,0 +1,35 @@
+{
+ "scenario": "가사 단어가 박자마다 살짝 흔들리게 해 줘.",
+ "before": {
+  "title": "렌더할 때마다 달라지는 코드",
+  "desc": "Math.random과 Date.now로 흔들림을 만들어, 같은 곡을 두 번 렌더하면 프레임이 다르다. 박자마다 효과음도 넣었다(엔진 금지 기능).",
+  "show": [
+   {
+    "file": "examples/before/src/render.ts",
+    "lines": 16
+   }
+  ],
+  "run": [
+   "python3 scripts/check_engine.py examples/before"
+  ]
+ },
+ "after": {
+  "title": "시드로 재현되는 코드",
+  "desc": "곡 시드와 단어 번호로 만든 의사 난수, 시간은 프레임 번호에서 계산한다. 효과음은 뺐다.",
+  "show": [
+   {
+    "file": "examples/after/src/render.ts",
+    "from": 13,
+    "lines": 12
+   }
+  ],
+  "run": [
+   "python3 scripts/check_engine.py examples/after"
+  ]
+ },
+ "changes": [
+  "같은 곡, 같은 프레임이면 언제 렌더해도 같은 그림이 나온다.",
+  "비결정 코드 2건과 금지 기능 1건이 0건이 되었다.",
+  "MOTIONS 배열은 뒤에 추가만 한다. git이 있으면 HEAD와 비교한다."
+ ]
+}

@@ -1,0 +1,33 @@
+{
+ "scenario": "리깅할 팔, 바닥, 지느러미 소품 세 개를 모델링해 줘.",
+ "before": {
+  "title": "결과만 남은 모델",
+  "desc": "팔 끝을 16각형 면으로 막아 굽히면 찌그러진다. 바닥은 Subdivision을 적용해 버려 2만 5천 면이 남았고, 지느러미는 한 엣지를 세 면이 공유한다.",
+  "show": [
+   {
+    "blend": "examples/before.blend"
+   }
+  ],
+  "run": [
+   "python3 scripts/blend_topology.py examples/before.blend"
+  ]
+ },
+ "after": {
+  "title": "과정이 남은 모델",
+  "desc": "팔은 사각면만, 굽는 곳에 엣지 루프를 쌓았다. 바닥은 10×10 원본에 Subdivision을 살려 두고, 지느러미 두께는 Solidify 모디파이어로 준다.",
+  "show": [
+   {
+    "blend": "examples/after.blend"
+   }
+  ],
+  "run": [
+   "python3 scripts/blend_topology.py examples/after.blend"
+  ]
+ },
+ "changes": [
+  "변형 메쉬의 n-각형 2개와 비다양체 엣지 1개가 없어졌다.",
+  "바닥의 원본 면 수가 25,600에서 100으로 줄었다. 디테일은 모디파이어 값 하나로 바꾼다.",
+  "살아 있는 모디파이어 스택이 1개에서 3개로 늘었다. 고칠 때 처음부터 다시 만들지 않는다."
+ ],
+ "drop": "Read blend|Blender quit|EGL|^Info:"
+}

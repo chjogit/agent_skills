@@ -1,0 +1,19 @@
+{
+ "metric": "rmse",
+ "higher_is_better": false,
+ "steps": [
+  {
+   "name": "GBM",
+   "complexity": "ensemble",
+   "score": 57.86,
+   "folds": [
+    63.81,
+    57.05,
+    52.46,
+    59.55,
+    56.43
+   ],
+   "chosen": true
+  }
+ ]
+}

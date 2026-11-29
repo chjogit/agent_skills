@@ -1,0 +1,38 @@
+{
+ "scenario": "KIC 분석 시스템의 구조도를 그려 줘.",
+ "before": {
+  "title": "선만 이은 한 장짜리 도면",
+  "desc": "사람부터 DB까지 한 장에 다 넣었다. 화살표에 라벨이 없고, '저장 방식' 분기의 이유가 남아 있지 않다.",
+  "show": [
+   {
+    "mermaid": "examples/before/design.md"
+   }
+  ],
+  "run": [
+   "python3 scripts/arch_lint.py examples/before/design.md"
+  ]
+ },
+ "after": {
+  "title": "계층을 나누고 이유를 붙인 도면",
+  "desc": "맥락 도면과 컨테이너 도면을 나눴다. 화살표마다 무엇이, 동기인지 비동기인지, 실패하면 어떻게 하는지 적었다. 분기점에는 ADR이 붙어 있다.",
+  "show": [
+   {
+    "mermaid": "examples/after/design.md"
+   },
+   {
+    "file": "examples/after/docs/adr/ADR-0001-storage.md",
+    "from": 6,
+    "lines": 10
+   }
+  ],
+  "run": [
+   "python3 scripts/arch_lint.py examples/after/design.md"
+  ]
+ },
+ "changes": [
+  "한 장 11개 상자에서, 맥락 3개와 컨테이너 6개 두 장으로 나눴다.",
+  "라벨 없는 화살표 10개가 모두 '무엇 / 동기·비동기 / 실패 처리'를 말한다.",
+  "'왜 Postgres인가'에 ADR-0001이 답한다. 버린 대안 두 개와 이유까지 남았다."
+ ],
+ "max_lines": 10
+}

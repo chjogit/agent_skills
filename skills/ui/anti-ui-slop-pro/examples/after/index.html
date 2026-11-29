@@ -1,0 +1,79 @@
+<!doctype html><html lang="ko" data-kind="software"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VocalTuner</title>
+<link rel="stylesheet" href="spacing.css">
+<style>
+:root {
+  /* primitives: OKLCH, L/C steps fixed, only the hue changes per brand */
+  --brand-h: 38;
+  --neutral-96: oklch(96% 0.006 var(--brand-h));
+  --neutral-82: oklch(82% 0.01 var(--brand-h));
+  --neutral-40: oklch(40% 0.012 var(--brand-h));
+  --neutral-22: oklch(22% 0.012 var(--brand-h));
+  --brand-52: oklch(52% 0.17 var(--brand-h));
+  --red-46: oklch(46% 0.16 25);
+  --green-42: oklch(42% 0.11 150);
+
+  /* semantic roles */
+  --bg-surface: var(--neutral-96);     /* 면적의 60%, 글이 가장 잘 읽히는 밝은 바탕 */
+  --text-primary: var(--neutral-22);   /* 본문, 바탕 대비 4.5:1 이상 */
+  --text-secondary: var(--neutral-40); /* 입력창 테두리와 보조 글, 바탕 대비 3:1 이상 */
+  --border-subtle: var(--neutral-82);  /* 구분선, 정보 없는 장식선만 */
+  --accent-action: var(--brand-52);    /* 주요 행동 하나. 면적 10% 이하, 흰 글자와 4.5:1 이상 */
+  --text-on-accent: var(--neutral-96); /* 강조 위 글자 */
+  --state-error: var(--red-46);        /* 오류 메시지, 바탕 대비 4.5:1 이상 */
+  --state-success: var(--green-42);    /* 완료 메시지, 바탕 대비 4.5:1 이상 */
+
+  --radius-sm: 4px; --radius-md: 8px;
+  --font-display: "Space Grotesk", "Pretendard", sans-serif; --font-body: "Pretendard", sans-serif;
+}
+html, body { overflow-x: clip; margin: 0; }
+body { word-break: keep-all; } h1, h2 { text-wrap: balance; }
+body { background: var(--bg-surface); color: var(--text-primary); font-family: var(--font-body); font-size: 17px; line-height: 1.5; }
+.wrap { width: min(100% - 2 * var(--page-gutter), 1120px); margin-inline: auto; }
+header .wrap { display: flex; justify-content: space-between; align-items: center; min-height: 64px; }
+nav a { color: var(--text-primary); text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; }
+.hero { min-height: 100vh; display: grid; align-content: center; }
+.hero .wrap, .contact .wrap { display: flex; flex-direction: column; gap: var(--gap-group); align-items: flex-start; }
+.clause { display: inline-block; }
+.hero h1 { font-family: var(--font-display); font-size: clamp(30px, 6vw, 72px); line-height: 1.1; margin: 0; }
+.hero img { align-self: stretch; width: 100%; height: auto; border-radius: var(--radius-md); }
+.btn { display: inline-block; padding: var(--btn-trim-pad-y) var(--btn-trim-pad-x); line-height: 1.2; text-box: trim-both cap alphabetic; background: var(--accent-action); color: var(--text-on-accent); border: 0; border-radius: var(--radius-sm); font: inherit; line-height: 1.2; cursor: pointer; text-decoration: none; transition: transform .15s ease-out; }
+.btn:hover { transform: translateY(-1px); }
+a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--text-primary); outline-offset: 2px; }
+.contact { min-height: 100vh; display: grid; align-content: center; }
+h1, h2, p { margin: 0; }
+form { display: flex; flex-direction: column; gap: var(--gap-tight); align-self: stretch; }
+form .btn { align-self: flex-start; margin-top: var(--gap-tight); }
+.contact .addr { overflow-wrap: anywhere; min-width: 0; }
+label { display: block; }
+input { min-height: 48px; width: 100%; max-width: 420px; box-sizing: border-box; border: 1px solid var(--text-secondary); border-radius: var(--radius-sm); padding: 0 var(--input-pad-x); font: inherit; }
+.state { display: none; }
+[data-state="loading"] .state.loading, [data-state="empty"] .state.empty, [data-state="error"] .state.error, [data-state="success"] .state.success { display: block; }
+.state.error { color: var(--state-error); } .state.success { color: var(--state-success); }
+@media (prefers-reduced-motion: reduce) { .btn { transition: none; } }
+</style></head><body>
+<header><div class="wrap"><strong>VocalTuner</strong><nav><a href="#contact">문의</a></nav></div></header>
+<main>
+<section class="hero"><div class="wrap">
+  <div class="titled"><h1><span class="clause">음색은 그대로 두고,</span> <span class="clause">음정과 박자만 고칩니다</span></h1>
+  <p class="lead"><span class="clause">Studio One용 보컬 보정 플러그인,</span> <span class="clause">블록 단위로 편집합니다.</span></p></div>
+  <a class="btn" data-primary href="https://github.com/chjogit/VOCALTUNER/releases/latest">최신 릴리스 받기</a>
+  <img src="plate.png" alt="VocalTuner 편집 화면: 음절 블록과 피치 곡선" width="2339" height="813">
+</div></section>
+<section class="contact" id="contact"><div class="wrap">
+  <div class="titled"><h2>문의 메일 보내기</h2>
+  <p class="addr">메일: support.vocaltuner.long.address@bistusshop.example</p></div>
+  <form id="f" novalidate>
+    <label for="em">답장 받을 메일</label>
+    <input id="em" type="email" required aria-describedby="err">
+    <p class="state loading" role="status">보내는 중…</p>
+    <p class="state empty">아직 보낸 문의가 없습니다.</p>
+    <p class="state error" id="err" role="alert"><span class="clause">메일 주소 형식이 맞지 않습니다.</span> <span class="clause">@ 앞뒤를 확인해 주세요.</span></p>
+    <p class="state success" role="status">보냈습니다. 받은편지함을 확인해 주세요.</p>
+    <button class="btn" type="submit">문의 보내기</button>
+  </form>
+</div></section>
+</main>
+<footer><div class="wrap"><p>© BISTUSSHOP</p></div></footer>
+<script>document.getElementById('f').addEventListener('submit', e => { e.preventDefault(); document.documentElement.dataset.state = document.getElementById('em').checkValidity() ? 'success' : 'error'; });</script>
+</body></html>

@@ -1,0 +1,33 @@
+{
+ "scenario": "VocalTuner 판매 페이지 소개 문구를 써 줘.",
+ "before": {
+  "title": "과장으로 채운 문구",
+  "desc": "'혁신', '차원이 다른', '업계 최초', 근거 없는 수치, 가짜 마감, 버튼 4개.",
+  "show": [
+   {
+    "file": "examples/before/landing.md"
+   }
+  ],
+  "run": [
+   "python3 scripts/lint_copy.py examples/before/landing.md"
+  ]
+ },
+ "after": {
+  "title": "무엇을 하는지 말하는 문구",
+  "desc": "무엇을 고치고(음정과 박자), 무엇을 지키며(음색), 어디서 도는지(Studio One, VST3·ARA, Windows). 행동은 하나.",
+  "show": [
+   {
+    "file": "examples/after/landing.md"
+   }
+  ],
+  "run": [
+   "python3 scripts/lint_copy.py examples/after/landing.md"
+  ]
+ },
+ "changes": [
+  "과장·가짜 긴급성·근거 없는 최상급 오류 5건에서 0건이 되었다.",
+  "CTA가 3개에서 1개로 줄었다.",
+  "근거를 댈 수 없는 수치(10배, 5,000명)를 지웠다."
+ ],
+ "max_lines": 12
+}

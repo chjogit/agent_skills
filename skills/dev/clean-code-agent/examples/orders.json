@@ -1,0 +1,3 @@
+[{"id": 1, "items": [{"price": 30000, "qty": 1}], "coupon": "WELCOME10", "status": "paid"},
+ {"id": 2, "items": [{"price": 5000, "qty": 3}], "coupon": null, "status": "refunded"},
+ {"id": 3, "items": [{"price": 12000, "qty": 2}], "coupon": "BAD", "status": "paid"}]

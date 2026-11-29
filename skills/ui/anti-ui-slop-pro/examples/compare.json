@@ -1,0 +1,45 @@
+{
+ "scenario": "VocalTuner 판매 페이지 첫 화면을 만들어 줘.",
+ "before": {
+  "title": "스킬 없이 만든 페이지",
+  "desc": "보라 그라데이션, 강조 단어 하나, 이모지 버튼, 지어낸 후기와 별점. 업종 누구나 만드는 기본값이다.",
+  "show": [
+   {
+    "shot": "examples/before/index.html",
+    "size": [
+     1280,
+     800
+    ]
+   }
+  ],
+  "run": [
+   "python3 scripts/ui_gate.py examples/before/index.html"
+  ]
+ },
+ "after": {
+  "title": "Contract부터 크리틱까지 거친 페이지",
+  "desc": "실제 편집 화면을 첫 화면에 두고, 행동은 하나만, 색은 역할 토큰으로, 줄바꿈은 쉼표 단위로.",
+  "show": [
+   {
+    "shot": "examples/after/index.html",
+    "size": [
+     1280,
+     800
+    ]
+   }
+  ],
+  "run": [
+   "python3 scripts/ui_gate.py examples/after/index.html",
+   "python3 scripts/render.py examples/after/index.html --out examples/after/shots"
+  ]
+ },
+ "changes": [
+  "지어낸 후기·별점·'10배' 같은 수치가 사라지고, 실제 편집 화면이 첫 화면에 들어갔다.",
+  "액센트 색 4개에서 1개로, radius 3종에서 토큰 2개로 줄었다.",
+  "4개 폭에서 넘침, 줄바꿈 위치, 버튼 글자 가운데, 대비, 여백을 실제 렌더로 확인했다."
+ ],
+ "max_lines": 12,
+ "cleanup": [
+  "examples/after/shots"
+ ]
+}

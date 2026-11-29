@@ -1,0 +1,33 @@
+{
+ "scenario": "판매 페이지 좀 더 좋게 만들어 줘. (여러 단계짜리 작업)",
+ "before": {
+  "title": "목표가 흐린 진행 기록",
+  "desc": "무엇을 내면 끝인지, 무엇을 바꾸면 안 되는지 없다. '보기 좋아지면'은 확인할 수 없다.",
+  "show": [
+   {
+    "file": "examples/before/progress.md"
+   }
+  ],
+  "run": [
+   "python3 scripts/progress.py check --file examples/before/progress.md"
+  ]
+ },
+ "after": {
+  "title": "계약을 먼저 쓴 진행 기록",
+  "desc": "목표, 제약, 산출물, 고정할 것과 변수로 둘 것, 명령으로 확인할 수 있는 완료 조건, 다음 행동.",
+  "show": [
+   {
+    "file": "examples/after/progress.md",
+    "lines": 16
+   }
+  ],
+  "run": [
+   "python3 scripts/progress.py check --file examples/after/progress.md"
+  ]
+ },
+ "changes": [
+  "완료 조건이 '보기 좋아지면'에서 실행할 명령과 exit 0으로 바뀌었다.",
+  "고정할 것(주요 행동, 색 역할, 대비)과 변수(색 값, 서체)를 나눠 수정 범위가 분명하다.",
+  "중단해도 다음 사람이 '현재 단계'와 '다음 행동'부터 이어 간다."
+ ]
+}

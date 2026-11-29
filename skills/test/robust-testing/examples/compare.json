@@ -1,0 +1,37 @@
+{
+ "scenario": "장바구니(Cart) 테스트를 써 줘.",
+ "before": {
+  "title": "구현을 따라 쓴 테스트",
+  "desc": "append가 불렸는지만 보고, 결과를 확인하지 않고, 내부 변수 _items를 들여다보고, sleep으로 기다린다. 세 개 다 통과하지만 계산이 틀려도 통과한다.",
+  "show": [
+   {
+    "file": "examples/before/test_cart.py",
+    "lines": 24
+   }
+  ],
+  "run": [
+   "python3 scripts/brittle_tests.py examples/before",
+   "cd examples && python3 -m pytest -q before"
+  ]
+ },
+ "after": {
+  "title": "행동을 확인하는 테스트",
+  "desc": "세금 포함 합계, 빈 장바구니, 잘못된 입력 거부. 사용자가 보는 결과만 확인한다.",
+  "show": [
+   {
+    "file": "examples/after/test_cart.py",
+    "lines": 20
+   }
+  ],
+  "run": [
+   "python3 scripts/brittle_tests.py examples/after",
+   "cd examples && python3 -m pytest -q after"
+  ]
+ },
+ "changes": [
+  "깨지기 쉬운 테스트 4건에서 0건으로 줄었다.",
+  "total()이 틀리면 이제 테스트가 실패한다. 전에는 통과했다.",
+  "sleep 0.5초가 사라졌다."
+ ],
+ "max_lines": 8
+}
