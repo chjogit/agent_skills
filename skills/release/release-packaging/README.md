@@ -26,7 +26,7 @@ version: 1.3.0
   installer/WarmSaturator.iss                1.2.0      MISMATCH
   WarmSaturator-Setup.exe (ProductVersion)   1.2.0      MISMATCH
   WarmSaturator-Setup.exe: 1 item(s), 434 bytes
-  WarmSaturator-win64.zip: 5 item(s), 762 bytes
+  WarmSaturator-win64.zip: 5 item(s), 760 bytes
   install WarmSaturator-win64.zip: exit 0, output: WarmSaturator 1.2.0
 [WARN] checksum: no SHA256SUMS; customers cannot check the download
 [WARN] signature: WarmSaturator-Setup.exe has no certificate table (unsigned; SmartScreen will warn)
@@ -62,7 +62,7 @@ version: 1.3.0
   WarmSaturator-1.3.0-Setup.exe (ProductVersion)   1.3.0      ok
   WarmSaturator-1.3.0-Setup.exe: certificate table present (validity: signtool verify /pa)
   WarmSaturator-1.3.0-Setup.exe: 1 item(s), 442 bytes
-  WarmSaturator-1.3.0-win64.zip: 3 item(s), 464 bytes
+  WarmSaturator-1.3.0-win64.zip: 3 item(s), 462 bytes
   install WarmSaturator-1.3.0-win64.zip: exit 0, output: WarmSaturator 1.3.0
 result: PASS (0 fail, 0 warn)
 ```

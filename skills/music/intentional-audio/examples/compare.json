@@ -1,37 +1,53 @@
 {
- "scenario": "데모 음원 두 개를 쇼츠용으로 마스터링해 줘.",
+ "scenario": "데모 음원 두 개를 쇼츠용으로 마스터링하고, 내레이션 아래에 음악을 깔아 줘.",
  "before": {
   "title": "곡마다 따로 맞춘 음량",
-  "desc": "A는 -6.6 LUFS로 눌러 담아 피크가 0 dB에 붙었고, B는 -21.5 LUFS로 작다. 이어 들으면 15 LU 차이가 난다.",
+  "desc": "A는 -6.6 LUFS로 눌러 담아 피크가 0 dB에 붙었고, B는 -21.5 LUFS로 작다. 이어 들으면 15 LU 차이가 난다. 내레이션 아래 음악은 한 음량으로 깔려 말할 때도 내려가지 않는다.",
   "show": [
    {
     "wave": [
      "examples/before/demo-a.flac",
      "examples/before/demo-b.flac"
     ]
+   },
+   {
+    "wave": [
+     "examples/stems/voice.flac",
+     "examples/before/stems/music-bed.flac"
+    ]
    }
   ],
   "run": [
-   "python3 scripts/loudness.py examples/before"
+   "python3 scripts/loudness.py examples/before",
+   "python3 scripts/ducking.py --dialogue examples/stems/voice.flac --music examples/before/stems/music-bed.flac"
   ]
  },
  "after": {
   "title": "목표 하나에 맞춘 음량",
-  "desc": "둘 다 -14 LUFS, 트루피크 -1 dBTP 아래로 맞췄다. 쇼츠·스트리밍 기준이다.",
+  "desc": "둘 다 -14 LUFS, 트루피크 -1 dBTP 아래로 맞췄다. 쇼츠·스트리밍 기준이다. 음악은 6 dB 낮추고 내레이션을 키로 사이드체인 컴프레션을 걸었다.",
   "show": [
    {
     "wave": [
      "examples/after/demo-a.flac",
      "examples/after/demo-b.flac"
     ]
+   },
+   {
+    "wave": [
+     "examples/stems/voice.flac",
+     "examples/after/stems/music-bed.flac"
+    ]
    }
   ],
   "run": [
-   "python3 scripts/loudness.py examples/after"
+   "python3 scripts/loudness.py examples/after",
+   "python3 scripts/ducking.py --dialogue examples/stems/voice.flac --music examples/after/stems/music-bed.flac"
   ]
  },
  "changes": [
   "두 곡의 음량 차이가 14.9 LU에서 0.0 LU로 줄었다.",
-  "A의 트루피크가 -0.1에서 -7.5 dBTP로 내려가 플랫폼 변환 뒤 찌그러지지 않는다."
+  "A의 트루피크가 -0.1에서 -7.5 dBTP로 내려가 플랫폼 변환 뒤 찌그러지지 않는다.",
+  "말하는 동안 음악이 대사보다 4.6 LU 아래에서 25.3 LU 아래로 내려갔다.",
+  "말이 나오면 음악이 0.1 LU가 아니라 14.0 LU 내려간다."
  ]
 }

@@ -25,13 +25,15 @@
   ],
   "run": [
    "python3 scripts/brittle_tests.py examples/after",
-   "cd examples && python3 -m pytest -q after"
+   "cd examples && python3 -m pytest -q after",
+   "python3 scripts/flaky_runs.py \"python3 -m pytest -q -rA -p no:cacheprovider after\" --runs 3 --cwd examples"
   ]
  },
  "changes": [
   "깨지기 쉬운 테스트 4건에서 0건으로 줄었다.",
   "total()이 틀리면 이제 테스트가 실패한다. 전에는 통과했다.",
-  "sleep 0.5초가 사라졌다."
+  "sleep 0.5초가 사라졌다.",
+  "같은 테스트를 세 번 돌려도 결과가 같다(흔들리는 테스트 0건)."
  ],
  "max_lines": 8
 }

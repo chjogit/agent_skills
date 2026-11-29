@@ -1,0 +1,16 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, OutlineColour, BackColour, Bold, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV
+Style: Default,Noto Sans CJK KR,64,&H00FFFFFF,&H00000000,&H00000000,1,1,4,0,2,80,80,60
+
+[Events]
+Format: Layer, Start, End, Style, MarginL, MarginR, MarginV, Text
+Dialogue: 0,0:00:00.00,0:00:02.40,Default,0,0,0,블랙홀 옆에서는\N시간이 느리게 흐릅니다
+Dialogue: 0,0:00:02.40,0:00:04.80,Default,0,0,0,이유는 하나,\N중력입니다
+Dialogue: 0,0:00:04.80,0:00:07.60,Default,0,0,0,무거운 물체 주변은\N시공간이 휘어지고
+Dialogue: 0,0:00:07.60,0:00:10.20,Default,0,0,0,그 안의 시계는\N느리게 갑니다
+Dialogue: 0,0:00:56.00,0:00:58.80,Default,0,0,0,다음 편은\N웜홀입니다

@@ -1,30 +1,58 @@
 ---
 name: clear-marketing
-description: Marketing skill for clear, honest, conversion-focused copy. Avoids hype, fake urgency, and generic AI marketing language.
+description: 판매 페이지·소개글·SNS 홍보 문구를 쓰거나 고칠 때 사용. 실제 사람과 상황에서 출발해 영리함보다 명확함, 과장보다 근거로 쓰고, 가짜 긴급성과 지어낸 후기·숫자를 빼고, CTA를 하나로 둔 뒤 lint_copy.py로 과장·가짜 긴급성·근거 없는 최상급·CTA 개수·수치 주장을 검사한다.
 license: MIT
 ---
 
 # Clear Marketing
 
-## Principles
-1. Audience first (real person, real situation).
-2. Clarity over cleverness.
-3. Evidence over hype.
-4. No fake urgency or invented social proof.
-5. Single clear CTA.
-6. Honesty — do not invent features or results.
+좋은 문구는 읽는 사람이 "이게 나한테 무엇을 해 주는지"를 3초 안에 안다. 과장은 그 3초를 낭비한다.
 
-## Banned Patterns
-- Unlock your potential / revolutionary / game-changing without substance
-- Invented testimonials or numbers
-- Multiple competing CTAs
+**고정할 것**: 읽는 사람(실제 사람, 실제 상황), 제품이 실제로 하는 일, 근거 있는 주장만, CTA 하나.
+**변수로 둘 것**: 말투, 문장 길이, 헤드라인 표현, 예시, 보여 줄 근거의 순서.
 
-## 실행할 코드
+## 원칙
+
+| 원칙 | 구체적으로 |
+|---|---|
+| 읽는 사람이 먼저 | "음악가"가 아니라 "집에서 보컬을 녹음하고 음정을 고치는 사람" |
+| 영리함보다 명확함 | 말장난 헤드라인보다 무엇을 하는지 한 문장 |
+| 과장보다 근거 | 수치는 출처와 함께, 없으면 쓰지 않는다 |
+| 가짜 긴급성·지어낸 후기 금지 | "오늘만", "마감 임박", 실재하지 않는 후기와 사용자 수 |
+| CTA는 하나 | 버튼 여러 개가 서로 경쟁하지 않게 |
+| 정직 | 없는 기능, 확인 안 된 결과를 쓰지 않는다 |
+
+금지 표현: "잠재력을 깨워라", "혁신적인", "게임체인저", "차원이 다른", 근거 없는 "업계 최초·1위", 경쟁하는 여러 CTA. 전체 목록은 `lint_copy.py`의 `BANNED`.
+
+## 절차
+
+1. **한 사람을 적는다**: 누가, 어떤 상황에서, 무엇이 막혀 있나.
+2. **제품이 하는 일 한 문장**: 기능 목록이 아니라 그 사람의 막힌 곳이 어떻게 풀리는지.
+3. **근거를 모은다**: 실제 데모, 측정값, 실제 후기(허락받은 것). 없으면 그 자리를 비운다.
+4. **CTA 하나**를 정하고, 나머지 링크는 보조로 낮춘다.
+5. **검사**: `lint_copy.py`가 exit 0. WARN으로 나온 수치는 출처를 붙이거나 지운다.
+
+## 의도 이탈 제거
+
+- **받는 그대로**: 읽는 사람은 마크다운 파일이 아니라 **게시된 페이지나 피드에 뜬 글**을 본다. 실제로 올라갈 화면(판매 페이지 미리보기, SNS 미리보기 카드, 폰 폭)에서 첫 화면만 보고 무엇을 파는지, 무엇을 누르면 되는지 아는지 확인한다.
+- 요청에 없던 것(지어낸 숫자, 후기, 할인 문구, 두 번째 CTA, 이모지 장식)이 보이면 `→ 없앰` 또는 `→ 명세에 추가: 이유`.
+- 사람이 먼저 찾은 과장 표현은 `BANNED`에 패턴으로 더한다.
+
+## 검사
+
 경로는 이 스킬 폴더 기준이다. 판매 페이지·소개글·SNS 문구를 쓴 뒤 실행한다.
 
 ```bash
 python scripts/lint_copy.py <file.md|.html|.tsx> [...] [--max-cta 1]
 ```
-- ERROR: 과장 표현(혁신적인, 게임체인저, revolutionary…), 가짜 긴급성(오늘만, 마감 임박…), 근거 없는 최상급(업계 최초, 1위…), CTA가 기준보다 많을 때. 고친 뒤 다시 실행해 exit 0을 확인한다.
-- WARN: 수치 주장(300%, 1만 명…). 실제 근거가 있으면 남기고 출처를 붙인다. 근거가 없으면 지운다.
-- 금지 목록은 `BANNED`에 추가해 확장한다.
+
+| 항목 | 판정 |
+|---|---|
+| 과장 표현(혁신적인, 게임체인저, revolutionary…) | ERROR |
+| 가짜 긴급성(오늘만, 마감 임박, 선착순 N명…) | ERROR |
+| 근거 없는 최상급(업계 최초, 1위, 세계 최고…) | ERROR |
+| 의미 없는 문구(무한한 가능성, 한계를 넘어…) | ERROR |
+| CTA가 `--max-cta`보다 많음 | ERROR |
+| 수치 주장(300%, 1만 명…) | WARN: 근거가 있으면 출처를 붙이고, 없으면 지운다 |
+
+판매 페이지의 필수 항목(사업자 정보, 환불, 라이선스, 시스템 요구 사항)은 아직 검사하지 않는다. 직접 확인한다.

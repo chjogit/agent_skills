@@ -43,10 +43,10 @@ result: FAIL (10 fail, 7 warn)
 
 ```console
 $ python3 scripts/motion_probe.py examples/before/index.html --out examples/probe-before
-desktop: frame median 16.6 ms, p95 19.5 ms, CLS 0.089, long tasks 0
+desktop: frame median 16.7 ms, p95 17.1 ms, CLS 0.090, long tasks 0
 contrast theme default: 4 below threshold
-phone: frame median 16.7 ms, p95 17.1 ms, CLS 0.127, long tasks 0
-[WARN] layout-shift: desktop CLS 0.089
+phone: frame median 16.7 ms, p95 17.1 ms, CLS 0.125, long tasks 0
+[WARN] layout-shift: desktop CLS 0.090
 [WARN] progress: no [data-progress] bar
 [WARN] motion-control: no [data-motion-option] buttons
 [WARN] 3d-toggle: no [data-3d-toggle] control
@@ -57,7 +57,7 @@ phone: frame median 16.7 ms, p95 17.1 ms, CLS 0.127, long tasks 0
 [FAIL] contrast: theme default: '60fps 애니메이션' 3.54:1 < 4.5 (over the 3D layer: put a surface behind it)
 [FAIL] contrast: theme default: '놀라운 디자인' 3.54:1 < 4.5 (over the 3D layer: put a surface behind it)
 [FAIL] contrast: theme default: '무한한 가능성' 3.54:1 < 4.5 (over the 3D layer: put a surface behind it)
-[FAIL] layout-shift: phone CLS 0.127
+[FAIL] layout-shift: phone CLS 0.125
 [FAIL] stuck-reveal: phone 1 block(s) still invisible after scrolling past: ['지금 바로 시작하세요.© Motion Studio']
 [FAIL] reduced-motion: content still animating in 120 ms after scrolling: ['⚡ 빠른60fps 애니메이션', '🎨 아름다운놀라운 디자인']
 [FAIL] reduced-motion: the 3D background keeps moving on its own
@@ -81,12 +81,12 @@ result: PASS (0 fail, 0 warn)
 
 ```console
 $ python3 scripts/motion_probe.py examples/after/index.html --out examples/probe-after
-desktop: frame median 16.6 ms, p95 17.3 ms, CLS 0.000, long tasks 0
+desktop: frame median 16.7 ms, p95 17.5 ms, CLS 0.000, long tasks 0
 motion-scale per option: {'normal': '1', 'slow': '2', 'off': '0'}
 contrast theme navy: 0 below threshold
 contrast theme stone: 0 below threshold
 contrast theme studio: 0 below threshold
-phone: frame median 16.7 ms, p95 17.0 ms, CLS 0.000, long tasks 0
+phone: frame median 16.7 ms, p95 17.4 ms, CLS 0.000, long tasks 0
 3D segments at top: desktop 134, phone 46
 screens: examples/probe-after/  result: PASS (0 fail, 0 warn)
 ```

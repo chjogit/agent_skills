@@ -1,24 +1,60 @@
 ---
 name: intentional-audio
-description: Purposeful sound design and music. Every sound must support emotion, information, or pacing. Avoid generic library tracks and unnecessary effects.
+description: 믹스·마스터·플러그인 데모 음원·영상 사운드를 만들 때 사용. 모든 소리가 감정·정보·속도 중 하나에 쓰이게 하고, 대사 > 음악 > 효과음 위계를 지킨 뒤, loudness.py로 라우드니스·트루피크·곡 간 차이를, ducking.py로 대사 아래 음악의 간격과 더킹을 검사한다.
 license: MIT
 ---
 
 # Intentional Audio
 
-## Principles
-- Sound serves the content, not the other way around.
-- Clear hierarchy (dialogue > music > effects).
-- Avoid generic “epic” or “uplifting” tracks without specific intent.
-- Consistent loudness and dynamics.
-- Silence is a valid choice.
+소리는 내용을 돕는다. 내용이 소리를 돕지 않는다.
 
-## 실행할 코드
+**고정할 것**: 소리마다의 역할(감정·정보·속도), 위계(대사 > 음악 > 효과음), 라우드니스 목표(스트리밍·쇼츠 -14, 팟캐스트 -16, 방송 -23 LUFS), 트루피크 한도.
+**변수로 둘 것**: 곡 선택, EQ·컴프 값, 더킹 깊이와 속도, 대사-음악 간격 기준(작품마다 정한다).
+
+## 원칙
+
+| 원칙 | 구체적으로 |
+|---|---|
+| 역할이 없는 소리는 넣지 않는다 | "웅장한", "희망찬" 라이브러리 곡을 이유 없이 깔지 않는다 |
+| 위계 | 말이 나오면 음악은 내려간다. 효과음은 말을 덮지 않는다 |
+| 일관된 음량 | 앨범·플레이리스트·쇼츠 시리즈는 같은 목표 LUFS |
+| 비교는 같은 음량에서 | 플러그인 데모의 전후 파일은 같은 LUFS로 맞춘다. 큰 쪽이 좋게 들린다 |
+| 침묵도 선택이다 | 비워 둔 자리가 다음 소리를 살린다 |
+
+## 절차
+
+1. **역할표**: 트랙마다 왜 있는지 한 줄씩 적는다. 못 적으면 뺀다.
+2. **위계 잡기**: 대사 트랙을 기준으로 음악을 그 아래에, 말이 나올 때 내려가게(사이드체인 또는 오토메이션).
+3. **마스터**: 목표 LUFS와 트루피크 한도에 맞춘다.
+4. **내보내기**: 믹스와 함께 대사·음악 스템을 따로 내보낸다(위계 검사용).
+5. **검사**: 아래 두 스크립트가 exit 0.
+6. **받는 그대로 듣는다**: 아래 의도 이탈 제거.
+
+## 의도 이탈 제거
+
+- **받는 그대로**: 듣는 사람은 DAW 미터가 아니라 **플레이어에서 재생되는 파일**을 듣는다. 내보낸 파일을 일반 플레이어(폰 스피커와 이어폰 둘 다)로 처음부터 끝까지 듣는다. 쇼츠면 영상에 붙인 상태로 폰에서 듣는다.
+- 요청에 없던 소리(효과음, 리버브 꼬리, 페이드, 배경 음악)가 들리면 `→ 없앰` 또는 `→ 명세에 추가: 이유`.
+- 말이 묻히는 구간, 더킹이 펌핑처럼 들리는 구간, 끝의 잘린 꼬리, 클릭·팝은 이탈이다.
+- 사람이 먼저 찾은 어긋남(예: 2번 문장이 음악에 묻힘)은 그 종류를 잡는 검사를 스크립트에 더한다.
+
+## 검사
+
 경로는 이 스킬 폴더 기준이다. 믹스·마스터·스템을 내보낸 뒤 실행한다. ffmpeg가 필요하다.
 
 ```bash
 python scripts/loudness.py <file|folder> [...] [--target -14] [--tol 1] [--max-tp -1] [--max-spread 1]
+python scripts/ducking.py --dialogue voice.wav --music music.wav [--min-gap 10] [--min-duck 4] [--max-duck 15] [--speech-gate -40]
 ```
-- 파일별 통합 라우드니스(LUFS), 트루피크, LRA를 재고 목표값과 비교한다. 여러 파일이면 가장 큰 곡과 작은 곡의 차이(spread)도 본다. 앨범·플레이리스트 일관성 확인용이다.
-- 목표값: 스트리밍·쇼츠 -14, 팟캐스트 -16, 방송 -23. 플러그인 데모 음원은 비교 공정성을 위해 전후 파일을 같은 LUFS로 맞춘다.
+
+| 항목 | 도구 | 판정 |
+|---|---|---|
+| 통합 라우드니스가 목표 ± tol 밖 | `loudness.py` | FAIL |
+| 트루피크가 한도 초과 | `loudness.py` | FAIL |
+| 여러 파일의 가장 큰 곡과 작은 곡 차이가 `--max-spread` 초과 | `loudness.py` | FAIL |
+| 말하는 동안 대사 − 음악 간격의 중앙값이 `--min-gap` 미만 | `ducking.py` | FAIL |
+| 말할 때 음악이 쉬는 구간보다 `--min-duck` 미만으로 내려감 | `ducking.py` | FAIL |
+| 간격이 기준 미만인 말 구간이 10% 초과, 더킹이 `--max-duck` 초과(음악이 사라졌다 돌아옴) | `ducking.py` | WARN |
+
+- `ducking.py`는 EBU R128 순간 라우드니스(400 ms 창, 100 ms 간격)를 스템마다 따로 잰다. 섞인 믹스 한 파일로는 위계를 잴 수 없어서 스템이 필요하다.
+- 기준값(간격 10 LU, 더킹 4~15 LU)은 시작점이다. 작품마다 정하고, 최종 판단은 들어서 한다.
 - Studio One에서 내보낸 WAV를 그대로 넣으면 된다.

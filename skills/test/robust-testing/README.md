@@ -1,6 +1,6 @@
 # robust-testing
 
-Behavior-focused testing. Write tests that protect user-visible behavior and fail clearly. Avoid brittle implementation tests.
+테스트를 쓰거나 고칠 때, 기능 구현 뒤 게이트로 사용. 구현이 아니라 사용자에게 보이는 행동을 검사하고 실패하면 무엇이 왜 깨졌는지 말하게 쓴 뒤, brittle_tests.py로 assertion 없는 테스트·호출만 확인하는 테스트·비공개 멤버 검사·sleep을, flaky_runs.py로 여러 번 돌려 결과가 흔들리는 테스트를 잡는다.
 
 ## 적용 전 / 후
 
@@ -31,7 +31,7 @@ findings: 4
 ```console
 $ cd examples && python3 -m pytest -q before
 ...                                                                      [100%]
-3 passed in 0.52s
+3 passed in 0.51s
 ```
 
 → exit **0**
@@ -57,11 +57,22 @@ $ cd examples && python3 -m pytest -q after
 
 → exit **0**
 
+```console
+$ python3 scripts/flaky_runs.py "python3 -m pytest -q -rA -p no:cacheprovider after" --runs 3 --cwd examples
+run 1: exit 0, tests seen 4
+run 2: exit 0, tests seen 4
+run 3: exit 0, tests seen 4
+tests: 4, flaky: 0, runs: 3
+```
+
+→ exit **0**
+
 ### 달라진 점
 
 - 깨지기 쉬운 테스트 4건에서 0건으로 줄었다.
 - total()이 틀리면 이제 테스트가 실패한다. 전에는 통과했다.
 - sleep 0.5초가 사라졌다.
+- 같은 테스트를 세 번 돌려도 결과가 같다(흔들리는 테스트 0건).
 
 ### 직접 비교하기
 
@@ -73,6 +84,7 @@ python3 scripts/brittle_tests.py examples/before
 cd examples && python3 -m pytest -q before
 python3 scripts/brittle_tests.py examples/after
 cd examples && python3 -m pytest -q after
+python3 scripts/flaky_runs.py "python3 -m pytest -q -rA -p no:cacheprovider after" --runs 3 --cwd examples
 ```
 
 ## 설치

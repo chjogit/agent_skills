@@ -1,25 +1,63 @@
 ---
 name: precise-editing
-description: Clarity-focused editing for text, video, and multimedia. Prioritize rhythm, purposeful cuts, and removal of anything that does not serve the message.
+description: 영상·쇼츠·글을 편집하거나 자막을 달고 업로드 전에 점검할 때 사용. 메시지에 보탬이 안 되는 것은 자르고, 리듬과 읽기 속도를 맞추고, check_video.py로 화면비·길이·라우드니스·무음을, check_srt.py로 자막 겹침·속도·줄 길이를, check_safe_zone.py로 쇼츠 플레이어 UI에 가리는 자막을 검사한다.
 license: MIT
 ---
 
 # Precise Editing
 
-## Principles
-- Cut anything that does not advance the message.
-- Respect rhythm and pacing.
-- Technical quality (audio levels, color consistency) is non-negotiable.
-- Subtitles and graphics must be readable and timed correctly.
-- Prefer hard cuts over decorative transitions unless the transition has meaning.
+편집은 더하는 일이 아니라 메시지에 보탬이 안 되는 것을 빼는 일이다.
 
-## 실행할 코드
+**고정할 것**: 전할 메시지 한 문장, 플랫폼(쇼츠·롱폼)과 화면비, 길이 한도, 라우드니스 목표, 자막이 놓일 안전 영역.
+**변수로 둘 것**: 컷 위치, 전환 방식, 자막 문구 나누기, 글꼴 크기, 플랫폼 UI 영역 값(앱이 바뀌면 다시 잰다).
+
+## 원칙
+
+| 원칙 | 구체적으로 |
+|---|---|
+| 메시지에 보탬이 안 되면 자른다 | 말 사이 공백, 반복 설명, 화면만 채우는 B롤 |
+| 리듬을 지킨다 | 문장 끝에서 자르고, 같은 길이 컷을 연달아 두지 않는다 |
+| 기술 품질은 협상하지 않는다 | 라우드니스(쇼츠 -14 LUFS), 트루피크 -1 dBTP 이하, 색이 컷마다 튀지 않게 |
+| 자막은 읽혀야 한다 | 초당 17자 이하, 세로 쇼츠는 한 줄 16~20자, 쉼표·문장 단위로 끊는다 |
+| 자막은 가리지 않아야 한다 | 쇼츠 플레이어의 제목·버튼·진행 막대 영역 밖에 둔다 |
+| 장식 전환은 뜻이 있을 때만 | 기본은 하드 컷 |
+
+## 절차
+
+1. **메시지를 한 문장으로 적는다.** 그 문장에 보탬이 안 되는 구간을 표시한다.
+2. **자른다**: 처음 3초 안에 핵심을 보이고, 끝은 마지막 메시지 직후에 끊는다.
+3. **자막**: 말 한 덩어리를 자막 하나에, 쉼표·문장 끝에서 줄바꿈. 위치는 안전 영역 안.
+4. **내보낸다**: 플랫폼 규격(해상도, 프레임레이트, 라우드니스)에 맞춘다.
+5. **검사**: 아래 세 스크립트가 exit 0.
+6. **받는 그대로 본다**: 아래 의도 이탈 제거.
+
+## 의도 이탈 제거
+
+- **받는 그대로**: 보는 사람은 편집 타임라인이 아니라 **폰에서 재생되는 영상**을 본다. 내보낸 파일을 폰(또는 9:16 창)에서 소리를 켜고 처음부터 끝까지 재생한다. 플랫폼에 올릴 거면 비공개 업로드로 실제 플레이어 UI가 덮인 화면을 본다.
+- 요청에 없던 것(장식 전환, 이모지 자막, 배경 음악, 워터마크, 효과음)이 보이면 `→ 없앰` 또는 `→ 명세에 추가: 이유`.
+- 잘린 자막, 플레이어 버튼에 가린 자막, 끝난 뒤 남는 검은 화면, 갑자기 커지는 소리는 이탈이다.
+- 사람이 먼저 찾은 어긋남(예: 자막이 좋아요 버튼에 가림)은 그 종류를 잡는 검사를 스크립트에 더한다. `check_safe_zone.py`가 이렇게 생겼다.
+
+## 검사
+
 경로는 이 스킬 폴더 기준이다. 영상을 내보낸 뒤, 업로드 전에 실행한다. ffmpeg가 필요하다.
 
 ```bash
 python scripts/check_video.py <video.mp4> [--aspect 9:16] [--max-sec 60] [--target -14]
 python scripts/check_srt.py <subs.srt> --video-duration <초> [--max-cps 17] [--max-chars 18]
+python scripts/check_safe_zone.py <subs.ass> [--top 0.12] [--bottom 0.22] [--right 0.14] [--right-from 0.35]
+python scripts/check_safe_zone.py <subs.srt> --res 1080x1920 --font-size 64 [--margin-v 120]
 ```
-- `check_video`: 화면비, 프레임레이트, 길이 제한, 오디오 유무, 라우드니스(쇼츠 기본 -14 LUFS ±1), 트루피크(-1 dBTP 이하), 앞뒤 0.5초 넘는 무음.
-- `check_srt`: 자막 겹침, 너무 짧거나 긴 자막, 읽기 속도(초당 글자 수), 줄 길이·줄 수, 영상 끝을 넘는 자막. 세로 쇼츠는 `--max-chars 16~20`을 쓴다.
-- 둘 다 exit 0이어야 완료다. 리듬·컷 판단은 코드로 대신할 수 없으니 직접 본다.
+
+| 항목 | 도구 | 판정 |
+|---|---|---|
+| 화면비, 프레임레이트, 길이 한도 초과, 오디오 없음 | `check_video.py` | FAIL |
+| 라우드니스가 목표 ±1 LU 밖, 트루피크 -1 dBTP 초과 | `check_video.py` | FAIL |
+| 앞뒤 0.5초 넘는 무음 | `check_video.py` | FAIL |
+| 자막 겹침, 끝 ≤ 시작, 초당 글자 수 초과, 줄 길이 초과, 영상 끝을 넘는 자막 | `check_srt.py` | ERROR |
+| 0.7초 미만·7초 초과 자막, 3줄 이상, 빈 자막 | `check_srt.py` | WARN |
+| 자막 상자가 위쪽 UI·아래쪽 UI·오른쪽 버튼 열과 겹침, 화면 밖으로 나감 | `check_safe_zone.py` | FAIL |
+
+- `check_safe_zone.py`의 영역 값은 YouTube Shorts·TikTok·Reels를 함께 피하는 **보수적 근사치**이고 변수다. 앱 UI가 바뀌면 실제 화면을 재서 값을 바꾼다.
+- `.ass`는 PlayRes, 스타일, `\an`·`\pos`를 읽는다. `.srt`에는 위치가 없으니 입힐 때 쓸 글꼴 크기와 여백을 넘긴다. 글자 폭은 추정이라 실제보다 조금 넓게 잡는다. 아슬아슬하면 프레임을 뽑아 직접 본다.
+- 리듬·컷 판단은 코드로 대신할 수 없으니 직접 본다.

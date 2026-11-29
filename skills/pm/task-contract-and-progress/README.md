@@ -1,6 +1,6 @@
 # task-contract-and-progress
 
-비자명한 작업을 시작·재개·인계할 때 작업 계약을 쓰고 progress.md를 갱신한다. Use at the start of any non-trivial task, and when resuming or handing off multi-step work in any project.
+여러 단계짜리 작업을 시작·재개·인계할 때 사용. 작업 계약(목표, 제약, 결과물, 고정할 것 / 변수로 둘 것, 확인 가능한 완료 조건)을 먼저 쓰고 progress.md를 갱신하며, progress.py로 계약 빈칸·검증할 수 없는 완료 조건·같은 실패의 반복을 검사한다.
 
 ## 적용 전 / 후
 
