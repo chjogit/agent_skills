@@ -6,6 +6,7 @@ This skill is MIT-licensed. It contains content derived from the works below, ea
 - Original work: https://github.com/Leonxlnx/taste-skill (skills/taste-skill, commit 952435f)
 - License: MIT, Copyright (c) 2026 Leonxlnx — `licenses/taste-skill-MIT.txt`
 - Used: page-kind table, house rules (one section per screen, equal edges, no captions, hero entrance and dealt moments, effects only on tech pages, multi-width checks), the Never list. Rewritten in Korean and condensed; the kit's scripts and assets are not included.
+- 2026-11-30, compared with tasteskill 2.5.1: its browser checks for effects by page kind (WebGL cap, reduced-motion fallback), placeholder text and invented addresses, page and image weight, section edges and heights, and long-headline stress were rebuilt in Python in `scripts/render.py` (no code copied).
 
 ## Hallmark
 - Original work: https://github.com/Nutlope/hallmark (skills/hallmark, commit 04977e1)

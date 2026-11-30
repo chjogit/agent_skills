@@ -97,7 +97,7 @@
 | coreyhaines31/marketingskills | ~58k | MIT | 카피, CRO, SEO, ai-seo, 광고, 분석 등 약 50개 | clear-marketing(카피) | **seo-check**(seo_check.py) |
 | K-Dense-AI/scientific-agent-skills | ~56k | MIT | 과학 패키지·DB 177개, 근거 추적 글쓰기 | 없음 | source-research에 근거 추적 원칙만. 분야 패키지는 범위 밖 |
 | nextlevelbuilder/ui-ux-pro-max-skill | ~155k | MIT | 스타일·팔레트·폰트·UX 규칙 검색 | anti-ui-slop-pro, ux-intent-first | 없음(겹침) |
-| Nutlope/hallmark, Leonxlnx/taste-skill | ~58k, ~123k | MIT | AI 슬롭 방지 디자인 | anti-ui-slop-pro에 이미 합침 | 없음 |
+| Nutlope/hallmark, Leonxlnx/taste-skill | ~58k, ~123k | MIT | AI 슬롭 방지 디자인 | anti-ui-slop-pro에 규칙을 합침(taste-skill은 예전 커밋 952435f) | 2026-11-30 taste-skill 2.5.1과 다시 비교: 글로만 있던 규칙 5가지를 `render.py` 검사로 더함(kind별 WebGL, 자리표시·지어낸 주소, 페이지 무게, 섹션 가장자리·높이, 긴 헤드라인). Node 에셋 묶음(팔레트·글꼴 배정, 레이아웃 11종, 사진·아이콘 라이브러리, 셰이더)은 가져오지 않음 |
 | heydamir/unslop | ~23k | CC (README 기준) | 슬롭 감사, 방향, 단계별 수정 | anti-ui-slop-pro | 없음(겹침, 라이선스상 가져오지 않음) |
 | cloudflare/security-audit-skill | ~75k | MIT | 단계별 감사, findings.json 스키마·검증기, 교차 검증 | 없음 | security-first에 `findings_check.py`(근거 줄, 심각도 표, 다른 리뷰어 확정) |
 | JuliusBrussee/caveman | ~123k | Apache-2.0 | 말 줄이기, 도구 출력 줄이기, 테스트 요약 | 없음 | **lean-context** |
