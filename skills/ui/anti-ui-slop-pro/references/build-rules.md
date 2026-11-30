@@ -62,7 +62,9 @@ SKILL.md 5절이 가리키는 원문이다. `ui_gate.py`와 `render.py`가 이 �
 - `transition: all` 금지. width·height·top·left 애니메이션 금지(transform·opacity).
 - 스크롤마다 페이드인, 텍스트 패럴랙스, 스크롤 하이재킹 금지.
 - 모든 애니메이션에 `prefers-reduced-motion` 대체, 스크립트가 꺼져도 내용이 보인다.
-- 셰이더·WebGL·복잡한 이펙트는 kind가 software/gaming/tech일 때만.
+- 셰이더·WebGL·복잡한 이펙트는 kind가 software/gaming/tech일 때만. WebGL 컨텍스트는 최대 4개, `prefers-reduced-motion`에서는 정지 그림으로 바꾼다. 폰에서도 정지 그림을 권한다. `render.py`가 센다.
+- 페이지 무게는 3MB 안(6MB 넘으면 FAIL), 이미지 한 장 500KB 안. 이미지마다 `width`·`height`나 `aspect-ratio`로 자리를 잡고, 첫 화면 아래 이미지는 `loading="lazy"`, 첫 화면 이미지는 lazy가 아니다.
+- 주소·전화번호·번지는 Contract의 실제 자료에 있는 것만 쓴다. `render.py --facts DESIGN-CONTRACT.md`가 없는 값을 잡는다. lorem, TODO, "your company here", 555 번호 같은 자리표시는 남기지 않는다.
 
 **상태·긴 값**
 - 데이터나 폼이 있는 화면은 **loading, empty, error, success** 네 상태를 모두 만든다. 오류는 문제와 해결 방법을 말하고, 해당 필드 아래에 붙는다. 성공 표시는 실제로 보낸 뒤에만.
