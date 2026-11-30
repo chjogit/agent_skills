@@ -84,7 +84,7 @@ license: MIT
 
 ```bash
 python <skill>/scripts/ui_gate.py <파일|폴더> [--accents 1] [--allow-font 서체] [--job subscribe] [--ds seed]
-python <skill>/scripts/render.py <index.html|URL> [--out shots] [--stage hero] [--states loading,empty,error,success]
+python <skill>/scripts/render.py <index.html|URL> [--out shots] [--stage hero] [--states loading,empty,error,success] [--facts DESIGN-CONTRACT.md]
 python <skill>/scripts/widgets.py <index.html|URL> [--width 1440] [--axe-path axe.min.js] [--no-axe]
 ```
 
@@ -94,7 +94,7 @@ python <skill>/scripts/widgets.py <index.html|URL> [--width 1440] [--axe-path ax
 |---|---|---|
 | **Floor** | 어떤 브리프로도 넘을 수 없는 바닥: 토큰 밖 색, 컴포넌트의 원시 토큰 직접 사용, 보라, 아이브로우, 대문자 라벨, 한 단어 강조, 캡션, 카드 속 카드, 가짜 근거, 상태 누락, 포커스·모션 접근성, 카운트표 6항목 | `ui_gate.py` FAIL |
 | **Reflex** | 주제와 상관없이 나오는 AI 기본값: 크림+테라코타, 블랙+애시드, 틴트 블랙, 카드 키트, 섹션 페이드업, 작은 모노 라벨, 링크 끝 화살표, 가운데 점 메타, 'WORD — 조각' 라벨, 01/02/03 | `ui_gate.py`의 `reflex-*` FAIL. 브리프가 요구하면 근거를 남기고 허용 |
-| **Finish** | 실제로 그려진 결과: 4폭, 실측 대비(상태별 포함)와 면적 비율, 줄바꿈, 글꼴 기준 가운데, 잘린 글자, 여백 표, 상태, 터치, inert, 부품의 키보드·포커스·화면 안 배치, axe 접근성, 그리고 별도 관점 크리틱 | `render.py` + `widgets.py` + 3단계 크리틱 |
+| **Finish** | 실제로 그려진 결과: 4폭, 실측 대비(상태별 포함)와 면적 비율, 줄바꿈, 글꼴 기준 가운데, 잘린 글자, 여백 표, 상태, 터치, inert, kind별 WebGL(software·tech·gaming만, 최대 4개, 모션 줄이기면 0), 자리표시 문구, Contract에 없는 주소·전화번호(`--facts`), 페이지 무게·이미지 크기·lazy·자리 확보, 섹션 좌우 가장자리와 화면당 한 섹션, 두 배 긴 헤드라인, 부품의 키보드·포커스·화면 안 배치, axe 접근성, 그리고 별도 관점 크리틱 | `render.py` + `widgets.py` + 3단계 크리틱 |
 | **Intent** | 사람이 실제로 받는 결과물(페이지, 스크린샷, README 그림)이 요청과 Contract에서 벗어난 곳: 요청하지 않은 기능·문구, 중간 상태로 찍힌 그림, 잘리거나 겹친 글자 | 아래 '의도 이탈 제거' |
 
 1. **ui_gate(정적, 브라우저 없음):** Floor와 Reflex를 판정한다. 마지막 줄의 카운트표(액센트, radius 스케일, 크롬 이모지, 무이유 그라디언트, 중복 라벨, inert 컨트롤)가 모두 기준 안이어야 한다.

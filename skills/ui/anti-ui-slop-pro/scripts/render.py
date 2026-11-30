@@ -2,6 +2,7 @@
 """anti-ui-slop-pro render check: real Chromium at 1440 / 1024 / 768 / 390.
 
 Usage: python render.py <index.html|URL> [--out shots] [--stage hero] [--states loading,empty,error,success]
+                        [--facts DESIGN-CONTRACT.md]
 Writes <out>/<width>-fold.png and <width>-full.png (state shots as state-<name>-<width>.png) and
 <out>/render-report.json, then prints FAIL/WARN lines. Checks:
   overflow     page scrolls sideways, or an element sticks out of the viewport
@@ -27,6 +28,19 @@ Every screenshot is taken after finite animations have finished, so no half-draw
   optical-center  text in buttons, badges, tags and box-styled links must be centred by its glyph ink
                (the font's real rendered letter shapes, measured from a 3x screenshot), not by the line box:
                |offset| <= max(1px, 6% of font size). Checked at 1440 and 390. Needs Pillow.
+Checks taken from Taste Skill 2.5 (Leonxlnx, MIT) and rebuilt here:
+  effects      WebGL contexts by page kind (<html data-kind>): only software / tech / gaming may use them, 4 at most,
+               and none with prefers-reduced-motion (static fallback); a phone without one is a WARN
+  placeholder  lorem ipsum, TODO/TBD, "your company here", example names, 555 phone numbers, 123 Main St
+  facts        street addresses and phone numbers on the page must appear in --facts FILE (the Contract's
+               real material); without --facts they are listed as WARN for a manual check
+  weight       page bytes (WARN over 3 MB, FAIL over 6 MB), one image over 500 KB, images drawn far smaller
+               than their file, below-the-fold images without loading="lazy", first-screen images that are lazy,
+               and images without width/height or aspect-ratio (they leave gaps and shift on slow networks)
+  sections     at 1440: content edges of every section centred (left and right gaps within 4px) and the same as
+               the other sections; a section taller than 1.6 screens or shorter than 0.4 (one section per screen)
+  long-headline  h1 replaced by a headline about twice as long (1440, 390): the page must not overflow and the h1
+               must not cover the primary action
 --stage hero checks only 1440, 1280x800 and 390 (hero-first review).
 Requires: pip install playwright pillow (Chromium). Exit 0 = pass, 1 = fail.
 """
@@ -111,6 +125,93 @@ def clipped_text(page, max_boxes=60):
 SIZES = [(1440, 900), (1024, 768), (768, 1024), (390, 844)]
 HERO_SIZES = [(1440, 900), (1280, 800), (390, 844)]
 LONG_EMAIL = "firstname.middlename.lastname@subdomain.example-company-name.com"
+EFFECT_KINDS = ("software", "tech", "gaming")
+
+WEBGL_INIT = r"""
+(() => {
+  window.__webgl = 0;
+  const orig = HTMLCanvasElement.prototype.getContext;
+  HTMLCanvasElement.prototype.getContext = function (type, ...rest) {
+    const ctx = orig.call(this, type, ...rest);
+    if (ctx && /^(webgl|webgl2|experimental-webgl)$/.test(type) && !this.__counted) { this.__counted = 1; window.__webgl++; }
+    return ctx;
+  };
+})();
+"""
+
+TEXT_JS = r"""() => ({kind: document.documentElement.dataset.kind || "", webgl: window.__webgl || 0,
+  text: document.body.innerText})"""
+
+PLACEHOLDER = [
+    (r"lorem ipsum|dolor sit amet|consectetur adipiscing", "lorem ipsum"),
+    (r"\b(TODO|TBD|FIXME)\b|\[(placeholder|insert|your)[^\]]*\]", "TODO / [placeholder]"),
+    (r"your (company|brand|name|product|logo) here|company name here|headline goes here", "\"your … here\""),
+    (r"\b(john|jane) doe\b|홍길동|김철수|이영희", "example person name"),
+    (r"\b\d{3}[-. ]555[-. ]\d{4}\b|\(555\)|010-0000-0000|000-0000", "fake phone number"),
+    (r"\b123 (main|fake|example) (st|street|ave|avenue|road)\b", "123 Main St"),
+    (r"\b[\w.]+@(example|email|domain|test)\.(com|org)\b", "example e-mail"),
+]
+ADDRESS = r"\b\d{1,5}\s+(?:[A-Z][a-z]+\s){1,3}(?:St|Street|Ave|Avenue|Rd|Road|Blvd|Lane|Ln|Way|Drive|Dr)\b\.?|[가-힣]+(?:로|길)\s?\d+(?:-\d+)?(?:번길\s?\d+)?"
+PHONE = r"(?<!\d)(?:\+?\d{1,3}[ -])?(?:\(?\d{2,4}\)?[ -])\d{3,4}[ -]\d{4}(?!\d)"
+
+WEIGHT_JS = r"""() => {
+  const res = performance.getEntriesByType('resource'), nav = performance.getEntriesByType('navigation')[0];
+  const size = e => e.encodedBodySize || e.transferSize || 0;
+  let total = nav ? size(nav) : 0; const big = [];
+  for (const e of res) { total += size(e); if (e.initiatorType === 'img' && size(e) > 500 * 1024) big.push(`${e.name.split('/').pop()} ${(size(e) / 1024) | 0} KB`); }
+  const vh = innerHeight, dpr = devicePixelRatio || 1, oversized = [], lazyMissing = [], lazyTop = [], noBox = [];
+  for (const img of document.images) {
+    const r = img.getBoundingClientRect(), name = (img.currentSrc || img.src).split('/').pop().slice(0, 40);
+    if (r.width < 2) continue;
+    const top = r.top + scrollY;
+    if (img.naturalWidth > r.width * dpr * 2.5 && img.naturalWidth > 1200) oversized.push(`${name} ${img.naturalWidth}px file drawn ${Math.round(r.width)}px`);
+    if (top > vh * 1.2 && img.loading !== 'lazy') lazyMissing.push(name);
+    if (top < vh && img.loading === 'lazy') lazyTop.push(name);
+    const cs = getComputedStyle(img);
+    if (!(img.getAttribute('width') && img.getAttribute('height')) && cs.aspectRatio === 'auto') noBox.push(name);
+  }
+  return {total, big, oversized, lazyMissing, lazyTop, noBox};
+}"""
+
+SECTIONS_JS = r"""() => {
+  const vw = document.documentElement.clientWidth, vh = innerHeight;
+  let secs = [...document.querySelectorAll('main > section, main > header, body > section, main > div > section')];
+  secs = secs.filter(s => s.getBoundingClientRect().height > 40);
+  const out = [];
+  secs.forEach((s, i) => {
+    const r = s.getBoundingClientRect();
+    let L = Infinity, R = -Infinity;
+    for (const el of s.querySelectorAll('*')) {
+      const cs = getComputedStyle(el);
+      if (cs.position === 'absolute' || cs.position === 'fixed' || el.closest('[aria-hidden="true"]')) continue;
+      if (cs.display === 'none' || cs.visibility === 'hidden') continue;
+      const b = el.getBoundingClientRect();
+      if (b.width < 2 || b.height < 2 || b.width >= vw - 2) continue;
+      L = Math.min(L, b.left); R = Math.max(R, b.right);
+    }
+    const name = (s.id ? '#' + s.id : s.tagName.toLowerCase() + ':nth(' + (i + 1) + ')');
+    out.push({name, h: Math.round(r.height), left: isFinite(L) ? Math.round(L) : null,
+              right: isFinite(R) ? Math.round(vw - R) : null, first: i === 0, last: i === secs.length - 1});
+  });
+  return {vh, sections: out};
+}"""
+
+LONG_H1_JS = r"""() => {
+  const h1 = document.querySelector('h1'); if (!h1) return null;
+  const vw0 = document.documentElement.clientWidth, base = document.documentElement.scrollWidth - vw0;
+  const baseRight = h1.getBoundingClientRect().right - vw0;
+  const t = h1.innerText.trim(); let long = t;
+  while (long.length < Math.min(Math.max(t.length * 2, 40), 140)) long += ' ' + t;
+  h1.textContent = long.slice(0, Math.min(Math.max(t.length * 2, 40), 140));
+  const vw = document.documentElement.clientWidth, a = h1.getBoundingClientRect();
+  const hero = h1.closest('section, header, main') || document.body;
+  const covered = [...hero.querySelectorAll('a, button')].filter(el => {
+    const b = el.getBoundingClientRect();
+    return b.width > 0 && b.left < a.right && b.right > a.left && b.top < a.bottom - 1 && b.bottom > a.top + 1;
+  }).map(el => (el.innerText || '').trim().slice(0, 30));
+  return {docOverflow: document.documentElement.scrollWidth - vw - Math.max(base, 0),
+          h1Right: Math.round(a.right - vw - Math.max(baseRight, 0)), covered};  // growth over the page as it was
+}"""
 
 CHECK_JS = r"""
 (longValue) => {
@@ -510,6 +611,78 @@ def has_listener(cdp, selector):
     return False
 
 
+def taste_checks(browser, page, url, w, tag, facts, fails, warns, report):
+    """effects, placeholder, facts, weight, sections, long-headline (see the docstring)."""
+    import re
+    t = page.evaluate(TEXT_JS)
+    kind, gl = t["kind"], t["webgl"]
+    if w == 1440:
+        if not kind:
+            warns.append("effects: no <html data-kind> (software/gaming/tech/product/service/place), WebGL rule not applied")
+        elif gl and kind not in EFFECT_KINDS:
+            fails.append(f"effects: {gl} WebGL context(s) on a '{kind}' page (shaders only on {', '.join(EFFECT_KINDS)})")
+        if gl > 4:
+            fails.append(f"effects: {gl} WebGL contexts (4 at most)")
+        if gl:
+            ctx = browser.new_context(viewport={"width": 1440, "height": 900}, reduced_motion="reduce")
+            pg = ctx.new_page(); pg.add_init_script(WEBGL_INIT)
+            pg.goto(url, wait_until="networkidle", timeout=30000); pg.wait_for_timeout(400)
+            if pg.evaluate("window.__webgl || 0"):
+                fails.append("effects: WebGL still runs with prefers-reduced-motion (needs a static fallback)")
+            ctx.close()
+        text = t["text"]
+        hits = sorted({label for rx, label in PLACEHOLDER if re.search(rx, text, re.I)})
+        for label in hits:
+            fails.append(f"placeholder: {label} in the page text")
+        found = sorted({m.group(0).strip() for rx in (ADDRESS, PHONE) for m in re.finditer(rx, text)})
+        if found and facts is None:
+            warns.append(f"facts: address/phone on the page, check they are real or pass --facts: {found[:4]}")
+        for f in found if facts is not None else []:
+            if f not in facts:
+                fails.append(f"facts: '{f}' is not in --facts (invented address or number?)")
+        wt = page.evaluate(WEIGHT_JS)
+        report["weight"] = wt
+        mb = wt["total"] / 1024 / 1024
+        if mb > 6:
+            fails.append(f"weight: page loads {mb:.1f} MB (max 6 MB, aim under 3 MB)")
+        elif mb > 3:
+            warns.append(f"weight: page loads {mb:.1f} MB (aim under 3 MB)")
+        for x in wt["big"][:4]:
+            fails.append(f"weight: image {x} (max 500 KB)")
+        for x in wt["oversized"][:4]:
+            warns.append(f"weight: {x} (serve a smaller file or srcset)")
+        for x in wt["lazyMissing"][:4]:
+            warns.append(f"weight: below-the-fold image {x} without loading=\"lazy\"")
+        for x in wt["lazyTop"][:4]:
+            warns.append(f"weight: first-screen image {x} is lazy (it arrives late)")
+        for x in wt["noBox"][:4]:
+            fails.append(f"weight: image {x} has no width/height or aspect-ratio (gap and layout shift on slow networks)")
+        sec = page.evaluate(SECTIONS_JS)
+        report["sections"] = sec
+        rows = [x for x in sec["sections"] if x["left"] is not None]
+        lefts = sorted(x["left"] for x in rows)
+        common = lefts[len(lefts) // 2] if lefts else None
+        for x in rows:
+            if abs(x["left"] - x["right"]) > 4:
+                fails.append(f"sections @1440: {x['name']} content edges not centred (left {x['left']}px, right {x['right']}px)")
+            elif common is not None and abs(x["left"] - common) > 4:
+                warns.append(f"sections @1440: {x['name']} content edge {x['left']}px, other sections {common}px")
+            if not x["first"] and not x["last"]:
+                ratio = x["h"] / sec["vh"]
+                if ratio > 1.6 or ratio < 0.4:
+                    warns.append(f"sections @1440: {x['name']} is {ratio:.1f} screens tall (one section per screen)")
+    lh = page.evaluate(LONG_H1_JS)
+    report.setdefault("longHeadline", {})[tag] = lh
+    if lh:
+        if lh["docOverflow"] > 1 or lh["h1Right"] > 1:
+            fails.append(f"long-headline @{tag}: a headline twice as long makes the page {max(lh['docOverflow'], lh['h1Right'])}px wider than before")
+        if lh["covered"]:
+            fails.append(f"long-headline @{tag}: a headline twice as long covers {lh['covered'][:2]}")
+    page.reload(wait_until="networkidle")
+    page.wait_for_timeout(300)
+    page.evaluate(SETTLE_JS)
+
+
 def main():
     args = sys.argv[1:]
     def opt(name, default):
@@ -519,6 +692,8 @@ def main():
     out = opt("--out", "shots")
     stage = opt("--stage", "")
     states = [s for s in opt("--states", "").split(",") if s]
+    facts_path = opt("--facts", "")
+    facts = open(facts_path, encoding="utf-8").read() if facts_path else None
     if not args:
         print(__doc__); sys.exit(2)
     target = args[0]
@@ -534,6 +709,7 @@ def main():
         browser = p.chromium.launch()
         for w, h in sizes:
             page = browser.new_page(viewport={"width": w, "height": h})
+            page.add_init_script(WEBGL_INIT)
             page.goto(url, wait_until="networkidle", timeout=30000)
             page.wait_for_timeout(400)
             page.evaluate(SETTLE_JS)
@@ -620,6 +796,8 @@ def main():
                 report["inert"] = inert
                 for name in inert:
                     fails.append(f"inert: {name} has no target and no listener")
+            if (w, h) in ((1440, 900), (390, 844)) and stage != "hero":
+                taste_checks(browser, page, url, w, tag, facts, fails, warns, report)
             if states and w in (1440, 390):
                 page.reload(wait_until="networkidle")  # drop the long-value injection
                 page.wait_for_timeout(300)
