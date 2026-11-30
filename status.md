@@ -1,9 +1,9 @@
-# Skill status (2026-11-30 01:25 UTC)
+# Skill status (2026-11-30 01:59 UTC)
 
 | skill | state | detail |
 |---|---|---|
 | 2d-visual-system | on | exit 0: python3 scripts/svg_system.py examples/after/icons.svg |
-| logo-design-studio | on | exit 0: python3 scripts/logo_check.py examples/after |
+| logo-design-studio | on | exit 0: python3 scripts/board_check.py examples/after/board.md examples/after |
 | 3d-intentional | on | exit 0: python3 scripts/blend_budget.py examples/after.blend -- --max-tris 20000 |
 | audio-plugin-dsp | on | exit 0: python3 examples/render.py after examples/signals examples/renders-after > /dev/null && python3 scripts/dsp_check.py analyze examples/signals examples/renders-after |
 | explainable-modeling | on | exit 0: python3 scripts/check_explain.py examples/after/predictions.jsonl |
@@ -27,6 +27,6 @@
 | security-first | on | exit 0: python3 scripts/findings_check.py examples/review/findings.json |
 | independent-verification | on | exit 0: python3 scripts/verify.py check examples/after/report.md |
 | robust-testing | on | exit 0: python3 scripts/flaky_runs.py "python3 -m pytest -q -rA -p no:cacheprovider after" --runs 3 --cwd examples |
-| anti-ui-slop-pro | on | exit 0: python3 scripts/render.py examples/after/index.html --out examples/after/shots |
+| anti-ui-slop-pro | off |     - disabled all CSS animations \|   - waiting for fonts to load... \|   - fonts loaded |
 | editorial-3d-motion-web | on | exit 0: python3 scripts/motion_probe.py examples/after/index.html --out examples/probe-after |
 | ux-intent-first | on | exit 0: python3 scripts/ux_flow.py examples/after/index.html |
