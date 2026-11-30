@@ -1,7 +1,7 @@
 {
- "checked": "2026-11-30 07:13 UTC",
+ "checked": "2026-11-30 10:43 UTC",
  "counts": {
-  "on": 28,
+  "on": 29,
   "off": 0,
   "n/a": 0
  },
@@ -155,6 +155,14 @@
     "exit 0: python3 scripts/scan_secrets.py examples/after",
     "exit 0: python3 scripts/findings_check.py examples/review/findings.json",
     "exit 0: python3 scripts/review_rules.py examples/rules/after"
+   ]
+  },
+  "deck-craft": {
+   "state": "on",
+   "notes": [
+    "exit 0: python3 scripts/deck_plan.py examples/after/deck.md",
+    "exit 0: python3 scripts/deck_check.py examples/after/deck.html --plan examples/after/deck.md",
+    "exit 0: python3 scripts/deck_check.py examples/after/deck.pptx --plan examples/after/deck.md"
    ]
   },
   "independent-verification": {

@@ -1,4 +1,4 @@
-# Skill status (2026-11-30 07:13 UTC)
+# Skill status (2026-11-30 10:43 UTC)
 
 | skill | state | detail |
 |---|---|---|
@@ -25,6 +25,7 @@
 | release-packaging | on | exit 0: python3 scripts/release_check.py examples/after --version 1.3.0 --install-cmd "unzip -q {artifact} -d {tmp} && python3 {tmp}/app/main.py --version" |
 | source-research | on | exit 0: python3 scripts/sources_check.py examples/after/note.md --window 60 --today 2026-11-29 |
 | security-first | on | exit 0: python3 scripts/review_rules.py examples/rules/after |
+| deck-craft | on | exit 0: python3 scripts/deck_check.py examples/after/deck.pptx --plan examples/after/deck.md |
 | independent-verification | on | exit 0: python3 scripts/verify.py check examples/after/report.md |
 | robust-testing | on | exit 0: python3 scripts/flaky_runs.py "python3 -m pytest -q -rA -p no:cacheprovider after" --runs 3 --cwd examples |
 | anti-ui-slop-pro | on | exit 0: python3 scripts/widgets.py examples/widgets/after.html |
