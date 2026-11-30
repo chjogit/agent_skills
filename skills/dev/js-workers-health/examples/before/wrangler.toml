@@ -1,0 +1,7 @@
+name = "orders"
+main = "worker.js"
+node_compat = true
+
+[vars]
+LOG_URL = "https://log.example.com"
+STOCK_API_TOKEN = "fake-token-for-example"

@@ -1,0 +1,29 @@
+{
+ "scenario": "주문을 받는 Cloudflare Worker를 만들어 줘.",
+ "before": {
+  "title": "로컬 Node 습관대로 쓴 Worker",
+  "desc": "요청 수와 마지막 사용자를 모듈 변수에 담고, 로그 전송을 await 없이 던지고, process.env와 fs를 쓰고, 오류는 빈 catch로 삼킨다. wrangler에는 compatibility_date가 없고 토큰이 [vars]에 그대로 있다.",
+  "show": [
+   {"file": "examples/before/worker.js", "from": 4, "lines": 16}
+  ],
+  "run": [
+   "node scripts/js_health.mjs examples/before --today 2026-11-30"
+  ]
+ },
+ "after": {
+  "title": "Workers 런타임에 맞춘 Worker",
+  "desc": "상태는 요청 안에만, 로그는 ctx.waitUntil로, 값은 env에서, 잘못된 JSON은 400, 맨 위 try/catch는 짧은 503. 경로마다 함수 하나. 토큰은 wrangler secret으로.",
+  "show": [
+   {"file": "examples/after/worker.js", "from": 27, "lines": 14}
+  ],
+  "run": [
+   "node scripts/js_health.mjs examples/after --today 2026-11-30"
+  ]
+ },
+ "changes": [
+  "FAIL 13건이 0건이 되었다: 요청 사이에 새는 모듈 변수 2개, 응답 뒤 취소될 수 있는 호출 2개, 빈 catch 2개, process.env, fs, 모듈 수준 타이머, 깊은 중첩.",
+  "wrangler: compatibility_date를 고정하고, [vars]에 있던 토큰은 wrangler secret으로 옮겼다.",
+  "6단으로 겹친 if·for를 handleOrder → readOrder·reserve 함수로 나눴다."
+ ],
+ "max_lines": 14
+}
