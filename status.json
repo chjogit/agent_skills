@@ -1,5 +1,5 @@
 {
- "checked": "2026-11-30 07:07 UTC",
+ "checked": "2026-11-30 07:13 UTC",
  "counts": {
   "on": 28,
   "off": 0,
@@ -62,7 +62,8 @@
   "explainable-architecture": {
    "state": "on",
    "notes": [
-    "exit 0: python3 scripts/arch_lint.py examples/after/design.md"
+    "exit 0: python3 scripts/arch_lint.py examples/after/design.md",
+    "exit 0: python3 scripts/svg_check.py examples/html/after.html"
    ]
   },
   "lean-context": {
@@ -88,6 +89,7 @@
    "notes": [
     "exit 0: python3 scripts/check_srt.py examples/after/shorts.srt --video-duration 60 --max-chars 18",
     "exit 0: python3 scripts/check_safe_zone.py examples/after/shorts.ass",
+    "exit 0: python3 scripts/clip_plan.py examples/clips/after.json --srt examples/clips/source.srt",
     "exit 0: python3 scripts/ff.py selftest"
    ]
   },
@@ -151,7 +153,8 @@
    "state": "on",
    "notes": [
     "exit 0: python3 scripts/scan_secrets.py examples/after",
-    "exit 0: python3 scripts/findings_check.py examples/review/findings.json"
+    "exit 0: python3 scripts/findings_check.py examples/review/findings.json",
+    "exit 0: python3 scripts/review_rules.py examples/rules/after"
    ]
   },
   "independent-verification": {
@@ -173,7 +176,8 @@
    "state": "on",
    "notes": [
     "exit 0: python3 scripts/ui_gate.py examples/after/index.html",
-    "exit 0: python3 scripts/render.py examples/after/index.html --out examples/after/shots"
+    "exit 0: python3 scripts/render.py examples/after/index.html --out examples/after/shots",
+    "exit 0: python3 scripts/widgets.py examples/widgets/after.html"
    ]
   },
   "editorial-3d-motion-web": {
