@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Check SVG logo files before delivery. Standard library only.
 
-Usage: python logo_check.py <logo.svg | folder> [--bg #FFFFFF ...] [--favicon 24] [--max-colors 3]
+Usage: python logo_check.py <logo.svg | folder> [--bg #FFFFFF ...] [--favicon 24] [--max-colors 3] [--color blue]
 Per file:
   FAIL  not valid XML, no viewBox, or an embedded raster <image>
   FAIL  a full-size background rect (logo is not transparent)
@@ -13,12 +13,19 @@ Per file:
   WARN  opacity / gradient / filter (lost in 1-color print and stamping)
   WARN  more than --max-colors colors
   WARN  a stroke or circle thinner than 1px at --favicon size (disappears as a favicon)
+  FAIL  --color NAME given and the brand color (most-used non-neutral color) files under another family
+        (families as reference galleries filter them: red orange yellow green blue purple pink brown gray,
+        plus black and white for a mark with no hue)
+Also prints 'hue' (that family) and the logo_gen reference tags (data-logo-tags) when present.
 Prints one line per file plus the numbers it judged by. Exit 0 = no FAIL, 1 = FAIL, 2 = usage.
 """
 import os
 import re
 import sys
 import xml.etree.ElementTree as ET
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from logo_gen import hue_name  # noqa: E402  (one colour-family rule for both scripts)
 
 WHITE = {"#fff", "#ffffff", "white"}
 COLOR = re.compile(r"^#(?:[0-9a-fA-F]{3}){1,2}$")
@@ -69,7 +76,7 @@ def visible(root):
     return out
 
 
-def check(path, bgs, favicon, max_colors):
+def check(path, bgs, favicon, max_colors, want_color=None):
     fails, warns = [], []
     try:
         root = ET.parse(path).getroot()
@@ -127,14 +134,24 @@ def check(path, bgs, favicon, max_colors):
         warns.append(f"at {favicon}px: {', '.join(sorted(set(small)))} under 1px")
     seen = []
     warns = [w for w in warns if not (w in seen or seen.append(w))]
-    stats = {"reads_on": "+".join(reads_on) or "none", "colors": len(colors), "elements": len(els),
+    hued = sorted((c for c in uses if hue_name(c) not in ("black", "white", "gray")), key=lambda c: (-uses[c], c))
+    hue = hue_name(hued[0]) if hued else (hue_name(main) if main else "none")
+    if want_color and hue != want_color:
+        fails.append(f"brand color files under '{hue}', brief asks for '{want_color}'")
+    stats = {"reads_on": "+".join(reads_on) or "none", "colors": len(colors), "hue": hue, "elements": len(els),
              "bytes": os.path.getsize(path)}
+    if root.get("data-logo-tags"):
+        stats["tags"] = root.get("data-logo-tags")
     return fails, warns, stats
 
 
 def main():
     args = sys.argv[1:]
-    bgs, favicon, max_colors = [], 24, 3
+    bgs, favicon, max_colors, want = [], 24, 3, None
+    if "--color" in args:
+        i = args.index("--color")
+        want = args[i + 1].lower()
+        del args[i:i + 2]
     while "--bg" in args:
         i = args.index("--bg")
         bgs.append(args[i + 1])
@@ -145,7 +162,9 @@ def main():
             val = int(args[i + 1])
             del args[i:i + 2]
             favicon, max_colors = (val, max_colors) if name == "--favicon" else (favicon, val)
-    if len(args) != 1 or not os.path.exists(args[0]) or not all(COLOR.match(b) for b in bgs):
+    families = ("red", "orange", "yellow", "green", "blue", "purple", "pink", "brown", "gray", "black", "white")
+    if len(args) != 1 or not os.path.exists(args[0]) or not all(COLOR.match(b) for b in bgs) \
+            or (want and want not in families):
         print(__doc__)
         sys.exit(2)
     target = args[0]
@@ -153,7 +172,7 @@ def main():
         if os.path.isdir(target) else [target]
     bad = 0
     for f in files:
-        fails, warns, stats = check(f, bgs, favicon, max_colors)
+        fails, warns, stats = check(f, bgs, favicon, max_colors, want)
         state = "FAIL" if fails else ("WARN" if warns else "PASS")
         bad += bool(fails)
         nums = "  ".join(f"{k} {v}" for k, v in stats.items())
