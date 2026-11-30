@@ -1,4 +1,4 @@
-# Skill status (2026-11-30 01:59 UTC)
+# Skill status (2026-11-30 07:07 UTC)
 
 | skill | state | detail |
 |---|---|---|
@@ -27,6 +27,6 @@
 | security-first | on | exit 0: python3 scripts/findings_check.py examples/review/findings.json |
 | independent-verification | on | exit 0: python3 scripts/verify.py check examples/after/report.md |
 | robust-testing | on | exit 0: python3 scripts/flaky_runs.py "python3 -m pytest -q -rA -p no:cacheprovider after" --runs 3 --cwd examples |
-| anti-ui-slop-pro | off |     - disabled all CSS animations \|   - waiting for fonts to load... \|   - fonts loaded |
+| anti-ui-slop-pro | on | exit 0: python3 scripts/render.py examples/after/index.html --out examples/after/shots |
 | editorial-3d-motion-web | on | exit 0: python3 scripts/motion_probe.py examples/after/index.html --out examples/probe-after |
 | ux-intent-first | on | exit 0: python3 scripts/ux_flow.py examples/after/index.html |
