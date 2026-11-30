@@ -44,6 +44,9 @@ jobs:
       - name: axe-core for widgets.py (accessibility rules run inside the page)
         run: npm install -g axe-core@4.10.2
 
+      - name: TypeScript compiler for js_health.mjs (parses JS and TS)
+        run: npm install -g typescript@6.0.2
+
       - name: SKILL.md format and spec limits
         run: python tools/skill_lint.py
 

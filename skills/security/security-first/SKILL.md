@@ -30,7 +30,7 @@ license: MIT
 3. **비밀값**: `.env.example`에 이름만 빈칸으로 남기고 값은 환경 변수로.
 4. **게이트**: 커밋·PR 전에 `scan_secrets.py`, 배포 전에 `security_gate.py`가 exit 0.
 5. **사람이 볼 것**: 입력 검증, 권한 확인, 오류 메시지는 코드로 판정할 수 없으니 직접 리뷰한다.
-6. **보안 리뷰 결과는 `findings.json`으로**: 자기 코드이거나 서면 허가가 있는 범위만 본다(`scope`, `authorization`). 발견마다 파일·줄·그 줄의 실제 코드(evidence), 가능성 × 영향으로 정한 심각도, 상태를 적는다. 확정(confirmed)은 찾은 사람이 아닌 다른 리뷰어(또는 다른 에이전트)가 재현해야 한다. 근거가 모자라면 `needs_validation`과 빠진 사실 하나를 적는다. 다른 겹이 이미 막는 빈틈은 취약점이 아니라 `hardening`(low 이하)이다. 아이디어 출처: cloudflare/security-audit-skill(MIT)의 검증 원칙, elementalsouls/Claude-BugHunter(MIT)의 허가 범위·증거 위생. 공격 기법은 이 스킬에 넣지 않는다.
+6. **보안 리뷰 결과는 `findings.json`으로**: 자기 코드이거나 서면 허가가 있는 범위만 본다(`scope`, `authorization`). 발견마다 파일·줄·그 줄의 실제 코드(evidence), 가능성 × 영향으로 정한 심각도, 상태를 적는다. 확정(confirmed)은 찾은 사람이 아닌 다른 리뷰어(또는 다른 에이전트)가 재현해야 한다. 근거가 모자라면 `needs_validation`과 빠진 사실 하나를 적는다. 다른 겹이 이미 막는 빈틈은 취약점이 아니라 `hardening`(low 이하)이다. 고친 발견은 지우지 않고 `fixed`로 바꾸고 `fix`(무엇을 바꿨나), `fixed_in`(커밋·PR), `retest`(어떻게 다시 확인했나)를 적는다. 원래 evidence 줄은 그 자리에서 사라져야 하고, 새 줄은 `fixed_evidence`로 적을 수 있다. 심각도는 찾았을 때 값을 그대로 둔다. 아이디어 출처: cloudflare/security-audit-skill(MIT)의 검증 원칙, elementalsouls/Claude-BugHunter(MIT)의 허가 범위·증거 위생. 공격 기법은 이 스킬에 넣지 않는다.
 
 7. **줄 단위로 먼저 읽을 곳**: 사람 리뷰 전에 `review_rules.py`로 위험한 줄(값으로 만든 SQL·셸 명령, eval, yaml.load, pickle, 꺼진 TLS 검사, 비밀번호에 md5, 예측 가능한 토큰, innerHTML, 서명 확인 없는 JWT)을 뽑는다. PR에서는 `--diff origin/main`으로 이번에 바뀐 줄만 본다. 걸린 줄은 증거가 아니라 **읽을 자리**다: 값이 공격자 손에 닿는지 사람이 판단한다. `--json`으로 `findings.json` 초안을 만들면 위 6번 형식으로 이어진다. 괜찮다고 판단한 줄에는 `# review: ok <이유>`를 달고, 이유 없는 ok는 계속 보고된다. 아이디어 출처: alibaba/open-code-review(Apache-2.0)의 줄 단위 규칙 리뷰. 규칙과 코드는 새로 썼다.
 
@@ -64,6 +64,7 @@ python scripts/findings_check.py <findings.json> [--root 코드 폴더]   # 보�
 | 타임아웃 없는 요청, mktemp, 모든 출처 허용 CORS | `review_rules.py` | low |
 | 범위·허가 없음, 없는 파일·줄, 그 줄 근처에 없는 evidence | `findings_check.py` | FAIL |
 | 가능성 × 영향과 맞지 않는 심각도, low보다 높은 hardening, 찾은 사람이 스스로 확정 | `findings_check.py` | FAIL |
+| `fixed`인데 fix·fixed_in·retest가 없음, 원래 evidence가 아직 그 줄에 있음, fixed_evidence가 그 줄에 없음 | `findings_check.py` | FAIL |
 | 빠진 사실 없는 needs_validation, 고칠 방법 없는 confirmed, 같은 자리 중복 | `findings_check.py` | WARN |
 
 - 출력은 비밀값을 가려서 보여 준다.

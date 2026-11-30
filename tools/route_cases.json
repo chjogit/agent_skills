@@ -162,5 +162,33 @@
  [
   "경영진 보고용 덱 스토리라인 잡아줘",
   "deck-craft"
+ ],
+ [
+  "편집 화면 UI가 AI가 만든 것 같아, 다시 디자인해줘",
+  "anti-ui-slop-pro"
+ ],
+ [
+  "편집 화면 UI 버튼 배치 고쳐줘",
+  "anti-ui-slop-pro"
+ ],
+ [
+  "편집 화면 흐름이 헷갈려, 사용성 개선해줘",
+  "ux-intent-first"
+ ],
+ [
+  "영상 편집하고 자막 달아줘",
+  "precise-editing"
+ ],
+ [
+  "Cloudflare Workers 코드 상태 검사해줘",
+  "js-workers-health"
+ ],
+ [
+  "워커 JS 코드 리뷰해줘",
+  "js-workers-health"
+ ],
+ [
+  "타입스크립트 코드 리팩터링해줘",
+  "js-workers-health"
  ]
 ]

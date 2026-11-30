@@ -1,0 +1,9 @@
+name = "orders"
+main = "worker.js"
+compatibility_date = "2026-11-01"
+compatibility_flags = ["nodejs_compat"]
+
+[vars]
+LOG_URL = "https://log.example.com"
+STOCK_URL = "https://stock.example.com"
+# STOCK_API_TOKEN is set with: wrangler secret put STOCK_API_TOKEN

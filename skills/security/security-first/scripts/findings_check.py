@@ -7,14 +7,20 @@ For a review of code you own or are authorized to test. findings.json:
    "findings": [{"id": "F1", "title": "...", "file": "app/views.py", "line": 42,
                  "evidence": "exact text found at that line", "likelihood": "low|medium|high",
                  "impact": "low|medium|high", "severity": "info|low|medium|high|critical",
-                 "status": "confirmed|needs_validation|hardening", "found_by": "...", "validated_by": "...",
-                 "unresolved": "the fact still missing (needs_validation)", "fix": "..."}]}
+                 "status": "confirmed|needs_validation|hardening|fixed", "found_by": "...", "validated_by": "...",
+                 "unresolved": "the fact still missing (needs_validation)", "fix": "...",
+                 "fixed_in": "commit / PR (fixed)", "retest": "how it was re-checked (fixed)",
+                 "fixed_evidence": "the new text at that line (fixed, optional)"}]}
   FAIL  no scope or no authorization statement
   FAIL  a finding whose file does not exist under --root, whose line is out of range, or whose evidence
         is not within 3 lines of that line (the finding points at code that is not there)
   FAIL  severity that does not follow likelihood x impact (table below), or a 'hardening' note above 'low'
   FAIL  'confirmed' without validated_by, or validated by the same reviewer who found it
-  WARN  'needs_validation' without 'unresolved', 'confirmed' without 'fix', duplicate file:line
+  FAIL  'fixed' without fix, fixed_in and retest, or whose evidence is still near the line (the vulnerable code
+        is still there), or whose fixed_evidence is not near the line. A fixed finding keeps its original
+        severity, so the report still shows what was found.
+  WARN  'needs_validation' without 'unresolved', 'confirmed' without 'fix', duplicate file:line,
+        'fixed' whose file no longer exists (removed: say so in 'fix')
 severity table: high x high = critical; high x medium = high; medium x medium, high x low = medium; rest = low.
 Exit 0 = no FAIL, 1 = FAIL, 2 = usage.
 """
@@ -54,7 +60,23 @@ def main():
         status = f.get("status", "")
         counts[status] = counts.get(status, 0) + 1
         path = os.path.join(root, f.get("file", ""))
-        if not f.get("file") or not os.path.isfile(path):
+        if status == "fixed":
+            for k in ("fix", "fixed_in", "retest"):
+                if not str(f.get(k, "")).strip():
+                    fails.append(f"{fid}: fixed without '{k}'")
+        if status == "fixed" and f.get("file") and not os.path.isfile(path):
+            warns.append(f"{fid}: fixed, and {f['file']} no longer exists")
+        elif status == "fixed" and f.get("file"):
+            lines = open(path, encoding="utf-8", errors="replace").read().splitlines()
+            ln = int(f.get("line") or 0)
+            near = "\n".join(lines[max(0, ln - 4):ln + 3])
+            ev = str(f.get("evidence", "")).strip()
+            if ev and ev in near:
+                fails.append(f"{fid}: marked fixed but the evidence is still at {f['file']}:{ln}")
+            new = str(f.get("fixed_evidence", "")).strip()
+            if new and new not in near:
+                fails.append(f"{fid}: fixed_evidence not found near {f['file']}:{ln}")
+        elif not f.get("file") or not os.path.isfile(path):
             fails.append(f"{fid}: file '{f.get('file')}' does not exist under {root}")
         else:
             lines = open(path, encoding="utf-8", errors="replace").read().splitlines()
@@ -88,8 +110,8 @@ def main():
         elif status == "needs_validation":
             if not f.get("unresolved"):
                 warns.append(f"{fid}: needs_validation without 'unresolved' (which fact is missing?)")
-        elif status != "hardening":
-            fails.append(f"{fid}: status '{status}' is not confirmed|needs_validation|hardening")
+        elif status not in ("hardening", "fixed"):
+            fails.append(f"{fid}: status '{status}' is not confirmed|needs_validation|hardening|fixed")
     print(f"findings {len(data.get('findings', []))}  " + "  ".join(f"{k} {v}" for k, v in sorted(counts.items())))
     for m in fails:
         print(f"[FAIL] {m}")

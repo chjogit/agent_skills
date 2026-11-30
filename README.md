@@ -5,7 +5,7 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
 Skills for coding agents, each with a checker that turns its rules into code: run it, read the exit code, fix, rerun.
-29 skills in 17 categories, plus a router and an MCP server so an agent can pick the right skill without reading every SKILL.md.
+30 skills in 17 categories, plus a router and an MCP server so an agent can pick the right skill without reading every SKILL.md.
 
 **Live status.** Each badge below is the result of actually running that skill's example "after" commands in CI (`tools/status.py`), refreshed on every push to `main` and once a day.
 `on` = every command exited 0, `off` = something broke, `n/a` = the runner lacked a tool. Tap a badge for the run.
@@ -16,6 +16,7 @@ Skills for coding agents, each with a checker that turns its rules into code: ru
 - [![status](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fchjogit%2Fagent_skills%2Fbadges%2Feditorial-3d-motion-web.json)](https://github.com/chjogit/agent_skills/actions/workflows/skills.yml) **[editorial-3d-motion-web](skills/ui/editorial-3d-motion-web)** <sub>UI</sub><br>Scroll-driven editorial pages: 8px grid, OKLCH role tokens, one motion scale, Canvas 2D scenes
 - [![status](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fchjogit%2Fagent_skills%2Fbadges%2Fux-intent-first.json)](https://github.com/chjogit/agent_skills/actions/workflows/skills.yml) **[ux-intent-first](skills/ux/ux-intent-first)** <sub>UX</sub><br>Start from the user's job, shortest path, feedback for every action, accessible by default
 - [![status](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fchjogit%2Fagent_skills%2Fbadges%2Fclean-code-agent.json)](https://github.com/chjogit/agent_skills/actions/workflows/skills.yml) **[clean-code-agent](skills/dev/clean-code-agent)** <sub>DEV</sub><br>Intent-revealing names, one job per function, no silent failures, behaviour-preserving refactors
+- [![status](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fchjogit%2Fagent_skills%2Fbadges%2Fjs-workers-health.json)](https://github.com/chjogit/agent_skills/actions/workflows/skills.yml) **[js-workers-health](skills/dev/js-workers-health)** <sub>DEV</sub><br>JS/TS code health plus Cloudflare Workers runtime rules: waitUntil, no request state in module scope, env not process.env, wrangler config
 - [![status](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fchjogit%2Fagent_skills%2Fbadges%2Fexplainable-architecture.json)](https://github.com/chjogit/agent_skills/actions/workflows/skills.yml) **[explainable-architecture](skills/dev/explainable-architecture)** <sub>DEV</sub><br>C4 zoom levels, labelled arrows (what / sync-async / on failure), ADR at every decision point
 - [![status](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fchjogit%2Fagent_skills%2Fbadges%2Fsafe-cleanup-of-working-files.json)](https://github.com/chjogit/agent_skills/actions/workflows/skills.yml) **[safe-cleanup-of-working-files](skills/dev/safe-cleanup-of-working-files)** <sub>DEV</sub><br>List first, approve, reversible cleanup
 - [![status](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fchjogit%2Fagent_skills%2Fbadges%2Flean-context.json)](https://github.com/chjogit/agent_skills/actions/workflows/skills.yml) **[lean-context](skills/dev/lean-context)** <sub>DEV</sub><br>Spend tokens on signal: trim long logs to errors, one line per warning type, and the summary
@@ -49,6 +50,7 @@ Skills for coding agents, each with a checker that turns its rules into code: ru
 - **editorial-3d-motion-web**: `motion_lint.py` layout-property animation, durations outside the scale, reduced motion, layout reads in the frame, canvas a11y/DPR · `motion_probe.py` frame p95, CLS, scroll response, stuck reveals, reduced-motion behaviour, pause when hidden, per-theme contrast, phone density
 - **ux-intent-first**: `ux_flow.py` (browser) labels vs placeholder-only, submit name and wording, visible keyboard focus, Tab reaches submit, field count, status region, bundled consent, autocomplete, linked hints, 44px
 - **clean-code-agent**: `code_health.py` bare/catch-all swallowing, long functions, deep nesting, vague names, magic numbers (Python AST) · `code_health.py same` compares stdout and exit code before/after a refactor
+- **js-workers-health**: `js_health.mjs` (TypeScript compiler AST, JS and TS) empty catch and dropped `.catch()`, long functions, deep nesting, many params, `==`, `var`; in Workers: fetch / async calls not awaited or passed to `ctx.waitUntil`, module-level `let` changed inside a handler, Node-only imports, `process.env`, module-level timers, `request.json()` outside try, handler without try/catch, JSON without content-type; wrangler: missing or stale `compatibility_date`, secrets in `[vars]`, legacy `node_compat`
 - **explainable-architecture**: `arch_lint.py` level declared, box budget, unlabelled arrows, sync/async, failure handling, decision → ADR with problem/choice/rejected options (Mermaid + C4), delta views marked added/removed/changed · `svg_check.py` single-file HTML/SVG diagrams: no external files, named and described, 4.5:1 labels in light and dark, no overlapping or spilling labels, one accent, 4px grid. Diagram-type choice, delta and containment bands in `references/diagram-types.md`
 - **safe-cleanup-of-working-files**: `cleanup.py` scan (SAFE/REVIEW), apply to `_to_delete/`, undo, .bak backup
 - **lean-context**: `trim_log.py` keeps error/traceback blocks with context, each warning type once with ×N, summary lines; reports tokens before → after
@@ -175,6 +177,7 @@ Ideas rewritten in our own words, with credit in each SKILL.md: diagram-design (
 - Blender 3.x+ or the `bpy` pip module: 3D
 - `fonttools` (optional): `logo_gen.py --font` outlines text
 - `python-pptx`: Slides `deck_check.py` on .pptx
+- Node 18+ and `typescript` (`npm install -g typescript`): DEV `js_health.mjs`
 - `PyYAML` (optional): YAML ladders in explainable-modeling
 - `psycopg[binary]` and `DATABASE_URL`: Data
 - git (optional): Security tracked-.env check, Motion MOTIONS diff
@@ -208,6 +211,7 @@ skills/
 │              editorial-3d-motion-web/       (motion_lint.py, motion_probe.py, assets/starter/, references/)
 ├── ux/        ux-intent-first/               (ux_flow.py)
 ├── dev/       clean-code-agent/              (code_health.py)
+│              js-workers-health/             (js_health.mjs)
 │              explainable-architecture/      (arch_lint.py, svg_check.py, references/adr-template.md·diagram-types.md)
 │              safe-cleanup-of-working-files/ (cleanup.py)
 │              lean-context/                  (trim_log.py)

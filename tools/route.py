@@ -13,7 +13,8 @@ How it decides (deterministic, no model call):
      shared prefix of 2+ syllables, so 로고를 matches 로고) count by how rare they are across skills
   3. the best skill per part is kept if it scores at least --min (default 3.0, about one word only that skill
      has); others are listed as alternatives
-     (each typed word that is in the skill's alias list adds 0.25, which settles ties)
+     (each typed word that is in the skill's alias list adds 0.25, which settles ties; an alias phrase with a space,
+     such as '편집 화면', adds 3 per word when the request contains it, so the phrase beats its single words)
   4. the chosen skill's commands come from its SKILL.md '검사' code block, with paths made repo-relative
 Exit 0 = at least one part routed, 1 = nothing matched, 2 = usage.
 """
@@ -121,6 +122,9 @@ def score(part, skills):
                 hits.append(q)
         if s["name"].replace("-", " ") in part.lower() or s["name"] in part:
             total += 5
+        for ph in s["aliases"]:
+            if " " in ph and ph in part.lower():  # a typed phrase ('편집 화면') outweighs its single words
+                total += 3 * len(ph.split()); hits.append(ph)
         ranked.append((round(total, 2), s, sorted(hits)))
     ranked.sort(key=lambda r: -r[0])
     return ranked
