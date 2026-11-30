@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ko" data-kind="software">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>부품 예시: 마우스로만 되는 구현</title>
+<style>
+:root{--bg:#fafaf9;--surface:#fff;--text:#1c1917;--line:#d6d3d1;--radius:8px}
+body{margin:0;font:16px/1.5 system-ui,sans-serif;background:var(--bg);color:var(--text)}
+main{max-width:960px;margin:0 auto;padding:32px 24px;display:grid;gap:32px}
+section{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+button{font:inherit;min-height:44px;padding:8px 16px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface)}
+.row{display:flex;gap:8px;align-items:center;justify-content:flex-end}
+.wrap{position:relative;display:inline-block}
+.menu{position:absolute;left:0;top:100%;width:260px;background:var(--surface);border:1px solid var(--line);padding:4px;list-style:none;margin:0}
+[role=tooltip]{position:absolute;left:0;top:100%;background:var(--text);color:#fff;padding:4px 8px;border-radius:6px;white-space:nowrap}
+.modal{position:fixed;inset:20% 30%;background:var(--surface);border:1px solid var(--line);padding:24px}
+.track{display:flex;transition:transform .3s}.slide{flex:0 0 100%;padding:24px}.car{overflow:hidden}
+</style>
+</head>
+<body>
+<main>
+<h1>부품 예시</h1>
+<section><h2>대화상자와 메뉴</h2>
+<div class="row">
+ <button id="open" aria-haspopup="dialog" aria-controls="dlg">요금제 바꾸기</button>
+ <button id="help" aria-describedby="tip"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/></svg></button>
+ <span id="tip" role="tooltip" hidden>요금은 다음 결제일부터 바뀝니다</span>
+ <div class="wrap" id="mwrap">
+  <button id="mbtn" aria-haspopup="menu" aria-controls="menu">내보내기</button>
+  <ul id="menu" class="menu" role="menu" hidden><li role="menuitem">CSV로 받기</li><li role="menuitem">PDF로 받기</li></ul>
+ </div>
+ <button><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/></svg></button>
+</div>
+<div id="dlg" class="modal" role="dialog" hidden><p>팀 요금제로 바꾸면 다음 결제일부터 월 29,000원입니다.</p><button id="x">닫기</button></div>
+</section>
+<section><h2>알림</h2><button id="save">초안 저장</button><div class="toaster"></div></section>
+<section><h2>캐러셀</h2>
+<div class="car" aria-roledescription="carousel" aria-label="고객 사례">
+ <div class="track" data-track>
+  <div class="slide" aria-roledescription="slide">배포 시간 40분 → 6분</div>
+  <div class="slide" aria-roledescription="slide">장애 알림 오탐 절반으로</div>
+  <div class="slide" aria-roledescription="slide">신규 입사자 첫 배포 1일차</div>
+ </div>
+</div>
+</section>
+<section><h2>순서 바꾸기</h2>
+<ul><li draggable="true">1. 저장소 연결</li><li draggable="true">2. 환경 변수</li><li draggable="true">3. 첫 배포</li></ul>
+</section>
+<section><h2>명령 찾기</h2>
+<input id="cmd" role="combobox" aria-controls="cmd-list" placeholder="명령 이름">
+<ul id="cmd-list" role="listbox"><li role="option">새 프로젝트</li><li role="option">팀원 초대</li><li role="option">결제 내역</li></ul>
+</section>
+<section><h2>차트</h2>
+<svg role="img" viewBox="0 0 320 120" width="100%" height="140">
+ <rect x="20" y="84" width="48" height="24" fill="#0f766e"/><rect x="96" y="66" width="48" height="42" fill="#0f766e"/>
+ <rect x="172" y="48" width="48" height="60" fill="#0f766e"/><rect x="248" y="22" width="48" height="86" fill="#0f766e"/>
+</svg>
+</section>
+</main>
+<script>
+const $ = s => document.querySelector(s);
+$('#open').onclick = () => { $('#dlg').hidden = false; };
+$('#x').onclick = () => { $('#dlg').hidden = true; };
+$('#mwrap').onmouseenter = () => { $('#menu').hidden = false; };
+$('#mwrap').onmouseleave = () => { $('#menu').hidden = true; };
+$('#help').onmouseenter = () => { $('#tip').hidden = false; };
+$('#help').onmouseleave = () => { $('#tip').hidden = true; };
+$('#save').onclick = () => { $('.toaster').textContent = '초안을 저장했습니다'; };
+let at = 0; setInterval(() => { at = (at + 1) % 3; $('[data-track]').style.transform = `translateX(${-100 * at}%)`; }, 2000);
+</script>
+</body>
+</html>

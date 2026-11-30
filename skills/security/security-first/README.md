@@ -49,11 +49,19 @@ result: PASS (0 fail, 0 warn)
 
 → exit **0**
 
+```console
+$ python3 scripts/review_rules.py examples/rules/after
+files: 2, hits: 0 (high 0, medium 0, low 0)  result: PASS (fail on medium+)
+```
+
+→ exit **0**
+
 ### 달라진 점
 
 - 코드에 박힌 비밀값 4건에서 0건으로 줄었다.
 - 출력은 값을 가려서 보여 준다. 검사 기록에도 비밀이 새지 않는다.
 - 보안 리뷰 결과 3건이 모두 실제 코드 줄을 가리키고, 심각도가 가능성 × 영향 표와 맞으며, 확정 1건은 다른 리뷰어가 재현했다.
+- review_rules.py가 사람이 먼저 읽을 위험한 줄을 뽑는다. examples/rules/before/는 11줄(high 6), 같은 함수를 안전하게 쓴 after/는 0줄이다.
 
 ### 직접 비교하기
 
@@ -64,6 +72,7 @@ cd skills/security/security-first
 python3 scripts/scan_secrets.py examples/before
 python3 scripts/scan_secrets.py examples/after
 python3 scripts/findings_check.py examples/review/findings.json
+python3 scripts/review_rules.py examples/rules/after
 ```
 
 ## 설치

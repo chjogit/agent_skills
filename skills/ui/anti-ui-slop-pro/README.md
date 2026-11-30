@@ -112,11 +112,20 @@ shots: examples/after/shots/  result: PASS (0 fail)
 
 → exit **0**
 
+```console
+$ python3 scripts/widgets.py examples/widgets/after.html
+found: dialogs 1  menus 1  tips 1  carousels 1  sortables 3  commands 1  charts 1  toasts 1  icons 2  axe ran
+result: PASS (0 fail, 0 warn)
+```
+
+→ exit **0**
+
 ### 달라진 점
 
 - 지어낸 후기·별점·'10배' 같은 수치가 사라지고, 실제 편집 화면이 첫 화면에 들어갔다.
 - 액센트 색 4개에서 1개로, radius 3종에서 토큰 2개로 줄었다.
 - 4개 폭에서 넘침, 줄바꿈 위치, 버튼 글자 가운데, 대비, 여백을 실제 렌더로 확인했다.
+- 움직이는 부품(대화상자, 메뉴, 툴팁, 토스트, 캐러셀, 정렬 목록, 명령 팔레트, 차트, 아이콘 버튼)을 widgets.py가 키보드로 조작하고 axe-core로 확인한다. 같은 부품을 망가뜨린 examples/widgets/before.html은 22건 FAIL이다.
 
 ### 직접 비교하기
 
@@ -127,6 +136,7 @@ cd skills/ui/anti-ui-slop-pro
 python3 scripts/ui_gate.py examples/before/index.html
 python3 scripts/ui_gate.py examples/after/index.html
 python3 scripts/render.py examples/after/index.html --out examples/after/shots
+python3 scripts/widgets.py examples/widgets/after.html
 ```
 
 ## 설치

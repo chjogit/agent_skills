@@ -1,0 +1,22 @@
+{
+ "source": {"title": "블랙홀과 시간 (강연 원본)", "duration": 135.3, "own": false,
+            "credit": "원본: 별빛 과학관 강연 (사용 허락 받음)"},
+ "clips": [
+  {"id": "c1", "start": 8.5, "end": 39.9, "title": "블랙홀 옆에 서면 생기는 일",
+   "hook": "블랙홀 옆에 서 있으면 어떻게 될까요?", "thumbnail": 14.0,
+   "posts": [
+    {"platform": "youtube_shorts", "text": "GPS도 이 효과를 매일 보정합니다.\n원본: 별빛 과학관 강연 (사용 허락 받음)", "hashtags": ["#블랙홀", "#상대성이론", "#shorts"]},
+    {"platform": "instagram_reels", "text": "시간은 어디서나 같게 흐를까?\n원본: 별빛 과학관 강연 (사용 허락 받음)", "hashtags": ["#블랙홀", "#과학"]}
+   ]},
+  {"id": "c2", "start": 40.3, "end": 87.2, "title": "중력이 시간을 늦추는 이유",
+   "hook": "그럼 왜 시간이 달라질까요?", "thumbnail": 44.5,
+   "posts": [
+    {"platform": "tiktok", "text": "떨어지는 사람은 아무것도 못 느낀다.\n원본: 별빛 과학관 강연 (사용 허락 받음)", "hashtags": ["#블랙홀", "#물리"]}
+   ]},
+  {"id": "c3", "start": 91.5, "end": 113.9, "title": "인터스텔라의 1시간 = 7년, 가능할까",
+   "hook": "영화 인터스텔라 기억하시나요?", "thumbnail": 96.0,
+   "posts": [
+    {"platform": "youtube_shorts", "text": "빠르게 도는 블랙홀이라면 가능합니다.\n원본: 별빛 과학관 강연 (사용 허락 받음)", "hashtags": ["#인터스텔라", "#블랙홀"]}
+   ]}
+ ]
+}

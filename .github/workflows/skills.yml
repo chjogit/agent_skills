@@ -41,6 +41,9 @@ jobs:
           pip install -q -r tools/requirements-ci.txt
           python -m playwright install --with-deps chromium
 
+      - name: axe-core for widgets.py (accessibility rules run inside the page)
+        run: npm install -g axe-core@4.10.2
+
       - name: SKILL.md format and spec limits
         run: python tools/skill_lint.py
 

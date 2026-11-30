@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KIC 컨테이너 도면</title>
+<style>
+  :root { --paper: #fbfaf7; --ink: #1d1d1b; --muted: #55534e; --line: #c9c6bf; --accent: #0b6e4f; --accent-soft: #e3f1eb; }
+  @media (prefers-color-scheme: dark) {
+    :root { --paper: #161615; --ink: #ecebe6; --muted: #b3b0a8; --line: #4a4844; --accent: #5cc9a0; --accent-soft: #173229; }
+  }
+  body { margin: 0; padding: 24px; background: var(--paper); color: var(--ink); font-family: system-ui, sans-serif; }
+  svg { width: 100%; max-width: 880px; height: auto; display: block; }
+  .box { fill: var(--paper); stroke: var(--line); stroke-width: 1; }
+  .focus { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1; }
+  .name { fill: var(--ink); font-size: 16px; text-anchor: middle; dominant-baseline: middle; }
+  .sub { fill: var(--muted); font-size: 12px; font-family: ui-monospace, monospace; text-anchor: middle; dominant-baseline: middle; }
+  .edge { stroke: var(--muted); stroke-width: 1; fill: none; marker-end: url(#arrow); }
+  .label { fill: var(--muted); font-size: 12px; text-anchor: middle; }
+  .band { fill: none; stroke: var(--line); stroke-dasharray: 4 4; }
+  .bandname { fill: var(--muted); font-size: 12px; }
+</style>
+</head>
+<body>
+<svg role="img" aria-labelledby="t d" viewBox="0 0 880 320">
+  <title id="t">KIC 분석 시스템: 컨테이너</title>
+  <desc id="d">웹 앱이 API에 분석을 요청하고, API는 수집 작업을 큐에 넣는다. 수집 워커가 시세를 정규화해 DB에 저장한다. 큐가 이 변경의 초점이다.</desc>
+  <defs><marker id="arrow" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L8 4 L0 8" fill="var(--muted)"/></marker></defs>
+  <rect class="band" x="208" y="40" width="652" height="248"/>
+  <text class="bandname" x="220" y="64">VPC: 사설망, 관리자 VPN으로만 접근</text>
+  <rect class="box" x="20" y="132" width="148" height="64"/>
+  <text class="name" x="94" y="156">웹 앱</text><text class="sub" x="94" y="180">next.js</text>
+  <rect class="box" x="248" y="132" width="148" height="64"/>
+  <text class="name" x="322" y="156">API</text><text class="sub" x="322" y="180">:8080</text>
+  <rect class="focus" x="476" y="132" width="148" height="64"/>
+  <text class="name" x="550" y="156">작업 큐</text><text class="sub" x="550" y="180">DLQ 3회</text>
+  <rect class="box" x="696" y="88" width="148" height="64"/>
+  <text class="name" x="770" y="112">수집 워커</text><text class="sub" x="770" y="136">cron 5m</text>
+  <rect class="box" x="696" y="200" width="148" height="64"/>
+  <text class="name" x="770" y="224">Neon DB</text><text class="sub" x="770" y="248">postgres</text>
+  <path class="edge" d="M168 164 L248 164"/><text class="label" x="208" y="152">요청</text>
+  <path class="edge" d="M396 164 L476 164"/><text class="label" x="436" y="152">작업</text>
+  <path class="edge" d="M624 152 L696 120"/><text class="label" x="660" y="120">소비</text>
+  <path class="edge" d="M770 152 L770 200"/><text class="label" x="800" y="180">저장</text>
+</svg>
+</body>
+</html>

@@ -8,6 +8,7 @@ Usage:
   python ff.py loudnorm <in> [--target -14] [--tp -1] --out mastered.mp4   two-pass EBU R128
   python ff.py burn <in> --subs subs.srt [--font-size 56] [--margin-v 160] --out captioned.mp4
   python ff.py silence <in> [--db -35] [--min 0.6]                  list silent spans (for jump cuts)
+  python ff.py thumb <in> --at 14.2 [--width 1080] --out thumb.jpg   one frame as a still (thumbnail)
   python ff.py selftest                                            make a 3 s test clip and run every edit on it
 Every edit prints the ffmpeg command it ran, then probes the output and compares it with what was asked
 (duration, frame size, loudness). Nothing goes through a shell. --overwrite is needed to replace an existing file,
@@ -122,7 +123,7 @@ def main(argv):
         return True
     o = opts(args, {"--out": None, "--overwrite": False, "--from": "0", "--to": None, "--accurate": False,
                     "--aspect": "9:16", "--mode": "pad", "--width": "1080", "--target": "-14", "--tp": "-1",
-                    "--subs": None, "--font-size": "56", "--margin-v": "160"})
+                    "--subs": None, "--font-size": "56", "--margin-v": "160", "--at": None})
     if args:
         die(f"unknown option(s): {' '.join(args)}")
     out = target(o, inp)
@@ -177,6 +178,17 @@ def main(argv):
         run(["ffmpeg", "-hide_banner", *y, "-i", inp, "-vf", f"subtitles='{subs}':force_style='{style}'",
              "-c:v", "libx264", "-crf", "18", "-c:a", "copy", out])
         return verify(out, {"duration": src["duration"], "size": (src["width"], src["height"])})
+    if op == "thumb":
+        if o["--at"] is None:
+            die("--at <seconds> is required")
+        at = float(o["--at"])
+        if not 0 <= at < src["duration"]:
+            die(f"[FAIL] --at {at} outside 0-{src['duration']} s", 1)
+        w = even(o["--width"]) if "--width" in argv else even(src["width"])
+        h = even(src["height"] * w / src["width"])
+        run(["ffmpeg", "-hide_banner", *y, "-ss", str(at), "-i", inp, "-frames:v", "1",
+             "-vf", f"scale={w}:{h}", "-q:v", "2", out])
+        return verify(out, {"size": (w, h)})
     die(__doc__)
 
 
@@ -193,7 +205,8 @@ def selftest():
     steps = [["cut", clip, "--from", "0.5", "--to", "2.5", "--accurate", "--out", "cut.mp4"],
              ["fit", clip, "--aspect", "9:16", "--mode", "blur", "--width", "360", "--out", "v.mp4"],
              ["loudnorm", clip, "--target", "-14", "--out", "loud.mp4"],
-             ["burn", clip, "--subs", srt, "--out", "cap.mp4"]]
+             ["burn", clip, "--subs", srt, "--out", "cap.mp4"],
+             ["thumb", clip, "--at", "1.5", "--width", "320", "--out", "thumb.jpg"]]
     ok = True
     for s in steps:
         print(f"-- {s[0]}")

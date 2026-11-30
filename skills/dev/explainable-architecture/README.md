@@ -50,11 +50,19 @@ diagrams: 2, levels: ['container', 'context']  result: PASS (0 fail, 0 warn)
 
 → exit **0**
 
+```console
+$ python3 scripts/svg_check.py examples/html/after.html
+examples/html/after.html: 1 svg, 15 labels, accents 1  result: PASS (0 fail, 0 warn)
+```
+
+→ exit **0**
+
 ### 달라진 점
 
 - 한 장 11개 상자에서, 맥락 3개와 컨테이너 6개 두 장으로 나눴다.
 - 라벨 없는 화살표 10개가 모두 '무엇 / 동기·비동기 / 실패 처리'를 말한다.
 - '왜 Postgres인가'에 ADR-0001이 답한다. 버린 대안 두 개와 이유까지 남았다.
+- 슬라이드용 한 파일 HTML 도면도 svg_check.py가 밝은 판과 어두운 판에서 대비, 라벨 겹침, 외부 파일을 확인한다. 망가뜨린 examples/html/before.html은 7건 FAIL이다.
 
 ### 직접 비교하기
 
@@ -64,6 +72,7 @@ diagrams: 2, levels: ['container', 'context']  result: PASS (0 fail, 0 warn)
 cd skills/dev/explainable-architecture
 python3 scripts/arch_lint.py examples/before/design.md
 python3 scripts/arch_lint.py examples/after/design.md
+python3 scripts/svg_check.py examples/html/after.html
 ```
 
 ## 설치

@@ -86,7 +86,10 @@
   "데이터흐름",
   "mermaid",
   "architecture",
-  "adr"
+  "adr",
+  "변경점 도면",
+  "diagram-design",
+  "범위 띠"
  ],
  "safe-cleanup-of-working-files": [
   "정리",
@@ -114,7 +117,11 @@
   "자르기",
   "컷",
   "세로영상",
-  "9:16"
+  "9:16",
+  "하이라이트",
+  "클립",
+  "autoclip",
+  "썸네일 추출"
  ],
  "clear-marketing": [
   "카피",
@@ -191,7 +198,12 @@
   "보안리뷰",
   "감사",
   "audit",
-  "findings"
+  "findings",
+  "인젝션",
+  "injection",
+  "xss",
+  "코드 보안",
+  "취약한 줄"
  ],
  "independent-verification": [
   "검증",
@@ -218,7 +230,20 @@
   "화면디자인",
   "홈페이지",
   "landing",
-  "website"
+  "website",
+  "모달",
+  "드롭다운",
+  "메뉴",
+  "툴팁",
+  "토스트",
+  "캐러셀",
+  "명령 팔레트",
+  "radix",
+  "shadcn",
+  "seed",
+  "montage",
+  "axe",
+  "디자인 시스템"
  ],
  "editorial-3d-motion-web": [
   "스크롤",

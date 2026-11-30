@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="ko" data-kind="software">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>부품 예시: 접근 가능한 구현</title>
+<style>
+:root{--bg:#fafaf9;--surface:#fff;--text:#1c1917;--muted:#57534e;--line:#d6d3d1;--accent:#0f766e;--radius:8px}
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,sans-serif;background:var(--bg);color:var(--text)}
+main{max-width:960px;margin:0 auto;padding:32px 24px;display:grid;gap:32px}
+section{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+h1{font-size:28px;margin:0}h2{font-size:18px;margin:0 0 12px}
+button,input{font:inherit}button{min-height:44px;padding:8px 16px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);color:var(--text);cursor:pointer}
+button:focus-visible,input:focus-visible,[tabindex]:focus-visible,[role=menuitem]:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.menu{position:absolute;margin-top:4px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:4px;min-width:160px;list-style:none}
+.menu [role=menuitem]{display:block;padding:8px 12px;border-radius:6px}
+.wrap{position:relative;display:inline-block}
+[role=tooltip]{position:absolute;top:calc(100% + 6px);left:0;background:var(--text);color:#fff;padding:4px 8px;border-radius:6px;font-size:14px;white-space:nowrap}
+dialog{border:1px solid var(--line);border-radius:var(--radius);padding:24px;max-width:min(420px,calc(100vw - 32px))}
+dialog::backdrop{background:rgb(0 0 0/.4)}
+.track{display:flex;transition:transform .3s}.slide{flex:0 0 100%;padding:24px;background:var(--bg);border-radius:var(--radius)}
+.car{overflow:hidden}
+#sort li{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;border:1px solid var(--line);border-radius:var(--radius);margin-bottom:8px;list-style:none}
+#sort{padding:0;margin:0}
+[role=listbox]{list-style:none;padding:0;margin:8px 0 0}[role=option]{padding:8px 12px;border-radius:6px}[role=option][aria-selected=true]{background:var(--bg);outline:1px solid var(--accent)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+figure{margin:0}figcaption{color:var(--muted);font-size:14px}
+@media (prefers-reduced-motion:reduce){.track{transition:none}}
+</style>
+</head>
+<body>
+<main>
+<h1>부품 예시: 키보드로 모두 쓸 수 있다</h1>
+
+<section aria-labelledby="h-dialog"><h2 id="h-dialog">대화상자와 메뉴</h2>
+<div class="row">
+ <button id="open" aria-haspopup="dialog" aria-controls="dlg">요금제 바꾸기</button>
+ <div class="wrap">
+  <button id="mbtn" aria-haspopup="menu" aria-expanded="false" aria-controls="menu">내보내기</button>
+  <ul id="menu" class="menu" role="menu" aria-labelledby="mbtn" hidden>
+   <li role="none"><span role="menuitem" tabindex="-1">CSV로 받기</span></li>
+   <li role="none"><span role="menuitem" tabindex="-1">PDF로 받기</span></li>
+  </ul>
+ </div>
+ <div class="wrap">
+  <button id="help" aria-describedby="tip" aria-label="도움말">
+   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>
+  </button>
+  <span id="tip" role="tooltip" hidden>요금은 다음 결제일부터 바뀝니다</span>
+ </div>
+ <button aria-label="설정"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button>
+</div>
+<dialog id="dlg" aria-labelledby="dlg-h">
+ <h2 id="dlg-h">요금제 바꾸기</h2><p>팀 요금제로 바꾸면 다음 결제일부터 월 29,000원입니다.</p>
+ <div class="row"><button id="dlg-ok">팀 요금제로 바꾸기</button><button id="dlg-close">닫기</button></div>
+</dialog>
+</section>
+
+<section aria-labelledby="h-toast"><h2 id="h-toast">알림</h2>
+<button id="save">초안 저장</button>
+<div class="toaster" role="status" aria-live="polite"></div>
+</section>
+
+<section aria-labelledby="h-car"><h2 id="h-car">캐러셀</h2>
+<div class="car" aria-roledescription="carousel" aria-label="고객 사례">
+ <div class="row"><button id="prev" aria-label="이전 사례">‹</button><button id="next" aria-label="다음 사례">›</button></div>
+ <div class="track" data-track>
+  <div class="slide" aria-roledescription="slide" aria-label="1 / 3">배포 시간 40분 → 6분</div>
+  <div class="slide" aria-roledescription="slide" aria-label="2 / 3">장애 알림 오탐 절반으로</div>
+  <div class="slide" aria-roledescription="slide" aria-label="3 / 3">신규 입사자 첫 배포 1일차</div>
+ </div>
+</div>
+</section>
+
+<section aria-labelledby="h-sort"><h2 id="h-sort">순서 바꾸기</h2>
+<p id="sort-help" class="sr">항목에서 스페이스로 집고, 위아래 화살표로 옮기고, 스페이스로 놓습니다.</p>
+<ul id="sort">
+ <li draggable="true" tabindex="0" aria-describedby="sort-help">1. 저장소 연결</li>
+ <li draggable="true" tabindex="0" aria-describedby="sort-help">2. 환경 변수</li>
+ <li draggable="true" tabindex="0" aria-describedby="sort-help">3. 첫 배포</li>
+</ul>
+<p class="sr" aria-live="assertive" id="sort-live"></p>
+</section>
+
+<section aria-labelledby="h-cmd"><h2 id="h-cmd">명령 찾기</h2>
+<input id="cmd" role="combobox" aria-expanded="true" aria-controls="cmd-list" aria-autocomplete="list" aria-label="명령 찾기" placeholder="명령 이름">
+<ul id="cmd-list" role="listbox" aria-label="명령">
+ <li role="option" id="o1">새 프로젝트</li><li role="option" id="o2">팀원 초대</li><li role="option" id="o3">결제 내역</li>
+</ul>
+</section>
+
+<section aria-labelledby="h-chart"><h2 id="h-chart">차트</h2>
+<figure>
+ <svg role="img" aria-labelledby="ch-t" viewBox="0 0 320 120" width="100%" height="140">
+  <title id="ch-t">월별 배포 수, 1월 12회에서 4월 31회로 증가</title>
+  <rect x="20" y="84" width="48" height="24" fill="#0f766e"/><rect x="96" y="66" width="48" height="42" fill="#0f766e"/>
+  <rect x="172" y="48" width="48" height="60" fill="#0f766e"/><rect x="248" y="22" width="48" height="86" fill="#0f766e"/>
+ </svg>
+ <figcaption>월별 배포 수</figcaption>
+ <details><summary>표로 보기</summary><table><tr><th>월</th><th>배포</th></tr><tr><td>1월</td><td>12</td></tr><tr><td>2월</td><td>18</td></tr><tr><td>3월</td><td>24</td></tr><tr><td>4월</td><td>31</td></tr></table></details>
+</figure>
+</section>
+</main>
+<script>
+const $ = s => document.querySelector(s);
+// dialog: showModal keeps focus inside, Escape closes, focus returns (browser does both)
+$('#open').onclick = () => $('#dlg').showModal();
+$('#dlg-close').onclick = $('#dlg-ok').onclick = () => $('#dlg').close();
+// menu button: roving focus, arrows, Escape
+const mbtn = $('#mbtn'), menu = $('#menu'), items = [...menu.querySelectorAll('[role=menuitem]')];
+const openMenu = () => { menu.hidden = false; mbtn.setAttribute('aria-expanded', 'true'); items[0].focus(); };
+const closeMenu = () => { menu.hidden = true; mbtn.setAttribute('aria-expanded', 'false'); mbtn.focus(); };
+mbtn.onclick = () => menu.hidden ? openMenu() : closeMenu();
+mbtn.onkeydown = e => { if (e.key === 'ArrowDown') { e.preventDefault(); openMenu(); } };
+menu.onkeydown = e => { const i = items.indexOf(document.activeElement);
+  if (e.key === 'ArrowDown') { e.preventDefault(); items[(i + 1) % items.length].focus(); }
+  if (e.key === 'ArrowUp') { e.preventDefault(); items[(i - 1 + items.length) % items.length].focus(); }
+  if (e.key === 'Escape') closeMenu(); };
+items.forEach(it => it.onclick = closeMenu);
+// tooltip: focus and hover, Escape hides
+const help = $('#help'), tip = $('#tip');
+['focus', 'mouseenter'].forEach(ev => help.addEventListener(ev, () => tip.hidden = false));
+['blur', 'mouseleave'].forEach(ev => help.addEventListener(ev, () => tip.hidden = true));
+help.addEventListener('keydown', e => { if (e.key === 'Escape') tip.hidden = true; });
+// toast into a live region
+$('#save').onclick = () => { $('.toaster').textContent = '초안을 저장했습니다'; };
+// carousel: buttons only, no autoplay
+let at = 0; const track = $('[data-track]');
+const go = d => { at = (at + d + 3) % 3; track.style.transform = `translateX(${-100 * at}%)`; };
+$('#next').onclick = () => go(1); $('#prev').onclick = () => go(-1);
+// sortable: keyboard alternative to drag
+let held = null; const list = $('#sort'), live = $('#sort-live');
+list.addEventListener('keydown', e => { const li = e.target.closest('li'); if (!li) return;
+  if (e.key === ' ') { e.preventDefault(); held = held ? null : li; live.textContent = held ? `${li.innerText} 집음` : `${li.innerText} 놓음`; }
+  if (held && (e.key === 'ArrowUp' || e.key === 'ArrowDown')) { e.preventDefault();
+    const sib = e.key === 'ArrowUp' ? held.previousElementSibling : held.nextElementSibling;
+    if (sib) { e.key === 'ArrowUp' ? list.insertBefore(held, sib) : list.insertBefore(sib, held); held.focus(); } } });
+// command: filter + active option
+const cmd = $('#cmd'), opts = [...document.querySelectorAll('#cmd-list [role=option]')]; let act = -1;
+const vis = () => opts.filter(o => !o.hidden);
+const mark = () => { opts.forEach(o => o.setAttribute('aria-selected', 'false')); const v = vis();
+  if (v[act]) { v[act].setAttribute('aria-selected', 'true'); cmd.setAttribute('aria-activedescendant', v[act].id); } };
+cmd.oninput = () => { opts.forEach(o => o.hidden = !o.innerText.includes(cmd.value.trim())); act = 0; mark(); };
+cmd.onkeydown = e => { if (e.key === 'ArrowDown') { e.preventDefault(); act = Math.min(act + 1, vis().length - 1); mark(); }
+  if (e.key === 'ArrowUp') { e.preventDefault(); act = Math.max(act - 1, 0); mark(); } };
+</script>
+</body>
+</html>
