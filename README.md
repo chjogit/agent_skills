@@ -5,7 +5,7 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
 Skills for coding agents, each with a checker that turns its rules into code: run it, read the exit code, fix, rerun.
-28 skills in 16 categories, plus a router and an MCP server so an agent can pick the right skill without reading every SKILL.md.
+29 skills in 17 categories, plus a router and an MCP server so an agent can pick the right skill without reading every SKILL.md.
 
 **Live status.** Each badge below is the result of actually running that skill's example "after" commands in CI (`tools/status.py`), refreshed on every push to `main` and once a day.
 `on` = every command exited 0, `off` = something broke, `n/a` = the runner lacked a tool. Tap a badge for the run.
@@ -29,6 +29,7 @@ Skills for coding agents, each with a checker that turns its rules into code: ru
 - [![status](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fchjogit%2Fagent_skills%2Fbadges%2F3d-intentional.json)](https://github.com/chjogit/agent_skills/actions/workflows/skills.yml) **[3d-intentional](skills/3d/3d-intentional)** <sub>3D</sub><br>Purposeful 3D assets, non-destructive workflow, function-matching topology
 - [![status](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fchjogit%2Fagent_skills%2Fbadges%2F2d-visual-system.json)](https://github.com/chjogit/agent_skills/actions/workflows/skills.yml) **[2d-visual-system](skills/2d/2d-visual-system)** <sub>2D</sub><br>One visual language: grid, stroke, caps/joins, radius, colour roles
 - [![status](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fchjogit%2Fagent_skills%2Fbadges%2Flogo-design-studio.json)](https://github.com/chjogit/agent_skills/actions/workflows/skills.yml) **[logo-design-studio](skills/2d/logo-design-studio)** <sub>2D</sub><br>Brand marks as SVG: a reference board on gallery axes, 2–3 of 20 logo techniques, real `<mask>` cutouts, one file per background
+- [![status](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fchjogit%2Fagent_skills%2Fbadges%2Fdeck-craft.json)](https://github.com/chjogit/agent_skills/actions/workflows/skills.yml) **[deck-craft](skills/slides/deck-craft)** <sub>Slides</sub><br>Decks and PPT: sources with confidence, SCQA answer first, a ghost deck of action titles, named layouts, checked as HTML or PPTX
 - [![status](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fchjogit%2Fagent_skills%2Fbadges%2Fprecise-editing.json)](https://github.com/chjogit/agent_skills/actions/workflows/skills.yml) **[precise-editing](skills/edit/precise-editing)** <sub>EDIT</sub><br>Clarity-focused content & video editing, safe ffmpeg wrapper
 - [![status](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fchjogit%2Fagent_skills%2Fbadges%2Fintentional-audio.json)](https://github.com/chjogit/agent_skills/actions/workflows/skills.yml) **[intentional-audio](skills/music/intentional-audio)** <sub>MUSIC</sub><br>Purposeful sound design
 - [![status](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fchjogit%2Fagent_skills%2Fbadges%2Faudio-plugin-dsp.json)](https://github.com/chjogit/agent_skills/actions/workflows/skills.yml) **[audio-plugin-dsp](skills/audio/audio-plugin-dsp)** <sub>AUDIO</sub><br>VST3 / ARA / AU / CLAP plugins and DSP: real-time safety, latency, rate and block invariance
@@ -61,6 +62,7 @@ Skills for coding agents, each with a checker that turns its rules into code: ru
 - **3d-intentional**: `blend_budget.py` tris, materials, textures, transforms, orphans · `blend_topology.py` n-gons/poles on deforming meshes, non-manifold, loose, applied generators, live modifier/geo-node stack (Blender or `pip install bpy`)
 - **2d-visual-system**: `svg_system.py` fill/outline mix, effective stroke weights (with transforms), colour count, gradients/filters/raster, caps/joins, radii, off-grid coordinates
 - **logo-design-studio**: `logo_gen.py` 6 parametric modes (golden ratio, isometric, negative space, monoline monogram, generative, primitive with 8 shapes), wordmark `--case` / `--width` / `--italic`, `--font` outlines text, `--on-dark`, reference tags in each SVG · `logo_check.py` transparent background, white-fill cutouts, contrast per background, opacity/gradients lost in 1-colour print, strokes under 1px at favicon size, brand colour family vs `--color` · `board_check.py` reference board (3+ linked references on style / colour / shape axes, no copied images, a differ-on axis the drafts really differ on, no draft matching one reference's shape + letter + colour; axes after [Logggos](https://www.logggos.club/))
+- **deck-craft**: `deck_plan.py` ghost deck: audience / ask / mode / density / governing message, claim titles not topic labels, layout from a named list, exhibit fits the message relation, every number tied to a source with locator and confidence (unverified never, low never in a title), bullets and words per density, business decks open on the summary and end on the ask, academic decks end on conclusions + references, no thank-you ending · `deck_check.py` built deck as HTML (Playwright, 1920×1080 stage) or PPTX (python-pptx): 16:9, nothing outside the slide, no overlapping text, nothing under 24px / 12 pt, contrast, words per slide, titles match the plan. Ideas from Oria's PowerPoint skills, pyramid-principle, high-quality-slides, frontend-slides, guizang-ppt-skill (see its `NOTICE.md`)
 - **precise-editing**: `check_video.py` aspect, fps, length, LUFS, peak, silence · `check_srt.py` timing, cps, line length · `check_safe_zone.py` subtitles under the shorts player UI (.ass / .srt) · `ff.py` probe, cut, fit, two-pass loudnorm, burn subtitles, silence, thumbnail frame: prints the ffmpeg command, never overwrites the input, probes the output · `clip_plan.py` long video → shorts plan: 15–60 s clips on subtitle boundaries, a hook in the first 3 s, no overlaps, thumbnail inside the clip, per-platform post limits, source credit
 - **intentional-audio**: `loudness.py` LUFS, true peak, LRA, spread across files · `ducking.py` dialogue-over-music gap and ducking depth from stems
 - **audio-plugin-dsp**: `rt_lint.py` allocation, locks, I/O, throw, sleep in the audio callback (two call levels), denormals, smoothing, latency reporting · `dsp_check.py` generates test signals and analyses renders: latency vs reported, silence in/out, block-size and sample-rate invariance, bypass null and latency, zipper (automation vs steady), NaN, DC, tails, subnormals
@@ -172,6 +174,7 @@ Ideas rewritten in our own words, with credit in each SKILL.md: diagram-design (
 - `axe-core` (optional, `npm install -g axe-core`): accessibility rules inside `widgets.py`
 - Blender 3.x+ or the `bpy` pip module: 3D
 - `fonttools` (optional): `logo_gen.py --font` outlines text
+- `python-pptx`: Slides `deck_check.py` on .pptx
 - `PyYAML` (optional): YAML ladders in explainable-modeling
 - `psycopg[binary]` and `DATABASE_URL`: Data
 - git (optional): Security tracked-.env check, Motion MOTIONS diff
@@ -218,6 +221,7 @@ skills/
 ├── 3d/        3d-intentional/                (blend_budget.py, blend_topology.py)
 ├── 2d/        2d-visual-system/              (svg_system.py)
 │              logo-design-studio/            (logo_gen.py, logo_check.py, board_check.py, references/reference-axes.md)
+├── slides/    deck-craft/                    (deck_plan.py, deck_check.py, references/ storyline·exhibits·review, NOTICE.md)
 ├── edit/      precise-editing/               (check_video.py, check_srt.py, check_safe_zone.py, ff.py, clip_plan.py)
 ├── music/     intentional-audio/             (loudness.py, ducking.py)
 ├── audio/     audio-plugin-dsp/              (rt_lint.py, dsp_check.py, wavio.py)

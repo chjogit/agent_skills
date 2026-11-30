@@ -127,6 +127,22 @@
 | elementalsouls/Claude-BugHunter | MIT | security-first 허가 범위·증거 | 변경 없음. 방어용 원칙만 두고 공격 기법은 넣지 않음 |
 | mvanhorn/last30days-skill, kajisho5/ffmpeg-skill | MIT | source-research, ff.py | 변경 없음(이미 반영) |
 
+## 8. PPT 스킬 저장소 점검 (2026-11-30)
+
+사용자가 고른 PPT 저장소 6곳을 기획 계열과 디자인 계열로 나눠 봤다. 결론: 새 분류 `slides`에 **deck-craft** 하나를 두고, 기획은 고스트 덱·피라미드·근거 계약으로, 디자인은 anti-ui-slop-pro 규칙에 덱 전용 규칙(16:9 고정 무대, 글자 크기, 밀도)을 더했다.
+
+| 저장소 | 라이선스 | 핵심 | 가져온 생각 |
+|---|---|---|---|
+| andreworia/claude-powerpoint-skills | MIT | 컨설팅 덱 12개: 고스트 덱, 행동 제목, 그림 고르기, 파트너 리뷰 | 고스트 덱 시험, 메시지 관계 → 그림 표, 리뷰 순서와 Blocker/Major/Minor |
+| tyroneross/pyramid-principle | Apache-2.0 | 민토 피라미드, 근거·위치·확신도 계약 | SCQA, MECE, 근거마다 위치·확신도(`deck_plan.py`가 검사) |
+| zengguohao1996-alt/academic-pptx-skill | LICENSE는 MIT, SKILL.md는 "Proprietary" | 학회 덱: 행동 제목, 참고문헌, 결론으로 끝 | 일반 점검 항목만(표기 충돌로 문장은 가져오지 않음). `mode: academic` |
+| andyqiu847-ai/high-quality-slides | MIT | 5단계 관문, 레이아웃 14·스타일 12, HTML 덱 | 단계 관문, 이름 붙은 레이아웃 목록 |
+| zarazhangrui/frontend-slides | MIT | 1920×1080 고정 무대, 밀도 두 가지, 시안 3개 | 고정 무대, speaking/reading 밀도, 시안 고르기 |
+| op7418/guizang-ppt-skill | AGPL-3.0 | 매거진·스위스 스타일, 이름 붙은 레이아웃만 | "레이아웃을 발명하지 않는다"는 생각만. 코드·템플릿은 AGPL이라 쓰지 않음 |
+| anti AI-slop | (이 저장소) | | anti-ui-slop-pro를 덱 디자인 규칙으로 연결 |
+
+데이터·사실 위주 덱은 `mode: academic`, 나머지는 `mode: business`가 기본(사용자 제안과 같음).
+
 ### 다음 차례
 
 - 컴플라이언스 갭 분석(SOC 2, GDPR)과 RICE 우선순위 계산(borghei, pm-claude-skills).
