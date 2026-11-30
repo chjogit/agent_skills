@@ -1,7 +1,7 @@
 {
- "checked": "2026-11-29 16:33 UTC",
+ "checked": "2026-11-30 01:25 UTC",
  "counts": {
-  "on": 22,
+  "on": 28,
   "off": 0,
   "n/a": 0
  },
@@ -52,10 +52,28 @@
     "exit 0: python3 scripts/code_health.py same \"python3 examples/before/report.py examples/orders.json\" \"python3 examples/after/report.py examples/orders.json\""
    ]
   },
+  "domain-language": {
+   "state": "on",
+   "notes": [
+    "exit 0: python3 scripts/glossary_check.py examples/after/GLOSSARY.md examples/after"
+   ]
+  },
   "explainable-architecture": {
    "state": "on",
    "notes": [
     "exit 0: python3 scripts/arch_lint.py examples/after/design.md"
+   ]
+  },
+  "lean-context": {
+   "state": "on",
+   "notes": [
+    "exit 0: python3 scripts/trim_log.py examples/pytest.log"
+   ]
+  },
+  "mcp-server-check": {
+   "state": "on",
+   "notes": [
+    "exit 0: python3 scripts/mcp_probe.py --call search_notes '{\"query\": \"kiri\"}' -- python3 examples/after/server.py"
    ]
   },
   "safe-cleanup-of-working-files": {
@@ -68,13 +86,20 @@
    "state": "on",
    "notes": [
     "exit 0: python3 scripts/check_srt.py examples/after/shorts.srt --video-duration 60 --max-chars 18",
-    "exit 0: python3 scripts/check_safe_zone.py examples/after/shorts.ass"
+    "exit 0: python3 scripts/check_safe_zone.py examples/after/shorts.ass",
+    "exit 0: python3 scripts/ff.py selftest"
    ]
   },
   "clear-marketing": {
    "state": "on",
    "notes": [
     "exit 0: python3 scripts/lint_copy.py examples/after/landing.md"
+   ]
+  },
+  "seo-check": {
+   "state": "on",
+   "notes": [
+    "exit 0: python3 scripts/seo_check.py examples/after/index.html"
    ]
   },
   "kinetic-typo-engine": {
@@ -90,10 +115,17 @@
     "exit 0: python3 scripts/ducking.py --dialogue examples/stems/voice.flac --music examples/after/stems/music-bed.flac"
    ]
   },
+  "knowledge-vault": {
+   "state": "on",
+   "notes": [
+    "exit 0: python3 scripts/vault_lint.py examples/after/vault --require tags,created"
+   ]
+  },
   "product-clarity": {
    "state": "on",
    "notes": [
-    "exit 0: python3 scripts/spec_lint.py examples/after/spec.md"
+    "exit 0: python3 scripts/spec_lint.py examples/after/spec.md",
+    "exit 0: python3 scripts/tickets_check.py examples/after/spec.md examples/after/tickets.md"
    ]
   },
   "task-contract-and-progress": {
@@ -108,10 +140,17 @@
     "exit 0: python3 scripts/release_check.py examples/after --version 1.3.0 --install-cmd \"unzip -q {artifact} -d {tmp} && python3 {tmp}/app/main.py --version\""
    ]
   },
+  "source-research": {
+   "state": "on",
+   "notes": [
+    "exit 0: python3 scripts/sources_check.py examples/after/note.md --window 60 --today 2026-11-29"
+   ]
+  },
   "security-first": {
    "state": "on",
    "notes": [
-    "exit 0: python3 scripts/scan_secrets.py examples/after"
+    "exit 0: python3 scripts/scan_secrets.py examples/after",
+    "exit 0: python3 scripts/findings_check.py examples/review/findings.json"
    ]
   },
   "independent-verification": {
