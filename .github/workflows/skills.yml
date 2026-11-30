@@ -50,6 +50,9 @@ jobs:
       - name: MCP server self-test
         run: python tools/mcp/server.py --selftest
 
+      - name: MCP server probe (as a real client sees it)
+        run: python skills/dev/mcp-server-check/scripts/mcp_probe.py -- python tools/mcp/server.py
+
       - name: Run every skill's after commands
         id: status
         run: |
