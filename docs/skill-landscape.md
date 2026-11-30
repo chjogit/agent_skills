@@ -108,6 +108,25 @@
 | tradermonty/claude-trading-skills | 상승 중 | MIT | 시장 분석·포트폴리오 | equity-research 플러그인, kic-* | 없음(외부로 충분) |
 | 큐레이션 목록 4곳 | ~80k 등 | MIT·CC·없음 | 스킬 목록 | `tools/route.py` | 없음(스킬이 아니라 목록) |
 
+## 7. UI 도구·저장소·디자인 시스템 점검 (2026-11-30)
+
+사용자가 준 UI 도구 17개, 저장소 10개, 한국 디자인 시스템 2개, diagram-design을 이 저장소와 맞대 봤다.
+스킬이 아닌 앱(minimind, astryx, daily_stock_analysis, nod, univer)은 범위 밖이라 뺐다.
+
+| 대상 | 라이선스 | 있던 것 | 이번에 더한 것 |
+|---|---|---|---|
+| Radix·shadcn/ui, Floating UI, cmdk, Sonner, Embla, dnd kit, Recharts, Lucide | MIT 등 | 없음(부품을 직접 짜는 쪽) | anti-ui-slop-pro `references/components.md`(부품마다 쓸 라이브러리와 지킬 계약) + **`widgets.py`**(키보드·포커스·화면 안 배치 검사) |
+| axe-core | MPL-2.0 | 없음 | `widgets.py`가 설치된 axe를 페이지 안에서 돌림(critical·serious FAIL), CI에 설치 단계 |
+| Playwright | Apache-2.0 | render.py | 그대로 + widgets.py·svg_check.py도 씀 |
+| Tailwind, Motion, Magic UI, Storybook, Penpot, UI UX Pro Max | MIT 등 | 규칙 일부 | `components.md`에 쓰는 자리 정리(Magic UI 효과는 software·tech·gaming만, Storybook 스토리 URL을 widgets.py·render.py에) |
+| daangn/seed-design | Apache-2.0 | 없음 | `references/design-systems.md`(패키지 고르기, palette vs fg/bg 토큰), `ui_gate.py --ds seed` |
+| wanteddev/montage-web | MIT(비공개 레지스트리·회사 계정 MCP) | 없음 | 생각만: 규칙은 lint로 강제, 더미 골격은 `data-dummy`로 표시하고 출시 전에 제거 |
+| cathrynlavery/diagram-design | MIT | explainable-architecture(Mermaid·C4·ADR) | `references/diagram-types.md`(질문으로 도면 고르기, 그릴 가치, 변경 도면, 범위 띠, 다른 형식에서 옮기기), arch_lint `%% view: delta`, **`svg_check.py`**(한 파일 HTML/SVG: 외부 파일 없음, 이름·설명, 밝은·어두운 판 대비, 라벨 겹침·넘침, 강조색, 4px 격자) |
+| zhouxiaoka/autoclip | MIT | precise-editing(자르기·자막 검사) | **`clip_plan.py`**(클립 길이, 자막 경계 컷, 첫 3초 훅, 겹침, 썸네일, 플랫폼별 글 한도, 출처) + `ff.py thumb` |
+| alibaba/open-code-review | Apache-2.0 | security-first(비밀값, findings 검증) | **`review_rules.py`**(Python·JS 줄 단위 규칙, `--diff`로 바뀐 줄만, findings.json 초안) |
+| elementalsouls/Claude-BugHunter | MIT | security-first 허가 범위·증거 | 변경 없음. 방어용 원칙만 두고 공격 기법은 넣지 않음 |
+| mvanhorn/last30days-skill, kajisho5/ffmpeg-skill | MIT | source-research, ff.py | 변경 없음(이미 반영) |
+
 ### 다음 차례
 
 - 컴플라이언스 갭 분석(SOC 2, GDPR)과 RICE 우선순위 계산(borghei, pm-claude-skills).

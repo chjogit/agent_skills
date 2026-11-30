@@ -26,6 +26,7 @@
   "run": [
    "python3 scripts/check_srt.py examples/after/shorts.srt --video-duration 60 --max-chars 18",
    "python3 scripts/check_safe_zone.py examples/after/shorts.ass",
+   "python3 scripts/clip_plan.py examples/clips/after.json --srt examples/clips/source.srt",
    "python3 scripts/ff.py selftest"
   ]
  },
@@ -33,7 +34,8 @@
   "오류 5건(겹침, 너무 짧음, 줄 길이, 영상 밖)에서 0건이 되었다.",
   "자막 하나가 말 한 덩어리만 담는다. 줄바꿈은 쉼표나 문장 끝에서만 일어난다.",
   "플레이어 UI에 가리는 자막이 5개에서 0개가 되었다.",
-  "편집은 ff.py로: 자르기·9:16 맞추기·-14 LUFS·자막 굽기를 3초 시험 영상에서 돌려 결과 길이·크기·라우드니스를 다시 잰다."
+  "편집은 ff.py로: 자르기·9:16 맞추기·-14 LUFS·자막 굽기를 3초 시험 영상에서 돌려 결과 길이·크기·라우드니스를 다시 잰다.",
+  "긴 강연에서 쇼츠 3개를 뽑는 계획을 clip_plan.py가 자르기 전에 확인한다: 자막 경계 컷, 첫 3초 훅, 썸네일, 플랫폼별 글 한도, 출처 줄. examples/clips/before.json은 12건 FAIL이다."
  ],
  "max_lines": 10
 }

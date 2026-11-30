@@ -33,5 +33,10 @@ This skill is MIT-licensed. It contains content derived from the works below, ea
 - Overlapping principles (Design Contract, real states, count checks, separate-context critique, handoff) come from the user's own brief and the open-source works above, written independently.
 - `SKILL.md` mentions Uizze only as an optional tool the user installs separately for reference.
 
+## Design systems and component libraries (referenced, not included)
+- SEED Design (daangn/seed-design, Apache-2.0) and Montage (wanteddev/montage-web, MIT): `references/design-systems.md` describes how to work with them (token naming, `ui_gate.py --ds`, lint-enforced rules, dummy scaffolds). Ideas only; no code, tokens or assets are copied.
+- `references/components.md` names Radix, shadcn/ui, Floating UI, cmdk, Sonner, Embla, dnd kit, Recharts, Lucide, Motion, Magic UI, Storybook, Penpot and UI UX Pro Max as libraries to install from their own sources. None of their code is included.
+- `scripts/widgets.py` loads axe-core (Deque, MPL-2.0) only if it is installed separately; axe-core is not bundled.
+
 ## Original to this skill
-`SKILL.md` structure, `scripts/ui_gate.py`, `scripts/render.py`, `references/defaults-to-avoid.md` (compiled), and the Korean text.
+`SKILL.md` structure, `scripts/ui_gate.py`, `scripts/render.py`, `scripts/widgets.py`, `references/defaults-to-avoid.md` (compiled), and the Korean text.

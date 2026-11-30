@@ -31,6 +31,26 @@ license: MIT
 5. **검사**: 아래 세 스크립트가 exit 0.
 6. **받는 그대로 본다**: 아래 의도 이탈 제거.
 
+## 긴 영상에서 쇼츠 뽑기
+
+강연·라이브·팟캐스트 원본에서 여러 클립을 뽑을 때는 자르기 전에 `clips.json` 계획을 쓰고 검사한다.
+(아이디어 출처: zhouxiaoka/autoclip, MIT. 하이라이트를 고르고, 클립마다 제목·썸네일·게시 글을 붙이는 흐름을 빌렸다. 코드는 새로 썼다.)
+
+1. 원본 자막(SRT)을 먼저 만든다. 컷은 자막 경계에서만 한다: 문장 중간에서 시작하거나 끝나면 FAIL.
+2. 클립마다 **훅**(처음 3초에 보는 사람이 얻는 한 줄)을 적는다. 질문, 반전, 숫자가 좋다. 첫 3초 안에 말이 시작돼야 한다.
+3. 길이는 15~60초. 클립끼리 겹치지 않는다(같은 장면을 두 번 팔지 않는다).
+4. 썸네일 시점은 클립 안에서 고른다. `ff.py thumb --at <초>`로 뽑아 작은 크기에서 읽히는지 본다.
+5. 플랫폼마다 게시 글을 따로 쓴다. 제목·본문 길이, 해시태그 수는 아래 한도 안. 남의 영상이면 모든 글에 출처 줄을 넣는다.
+6. `clip_plan.py`가 PASS면 `ff.py cut`으로 자르고, 위 검사(영상·자막·안전 영역)를 클립마다 돌린다.
+
+| 플랫폼 | 제목 | 본문 | 해시태그 |
+|---|---|---|---|
+| `youtube_shorts` | 100자 | 5,000자 | 15개 |
+| `tiktok` | 없음 | 2,200자 | 10개 |
+| `instagram_reels` | 없음 | 2,200자 | 5개 |
+
+한도는 보수적으로 잡은 값이고 변수다. 앱이 바뀌면 다시 확인해 `clip_plan.py`의 `LIMITS`를 고친다.
+
 ## 의도 이탈 제거
 
 - **받는 그대로**: 보는 사람은 편집 타임라인이 아니라 **폰에서 재생되는 영상**을 본다. 내보낸 파일을 폰(또는 9:16 창)에서 소리를 켜고 처음부터 끝까지 재생한다. 플랫폼에 올릴 거면 비공개 업로드로 실제 플레이어 UI가 덮인 화면을 본다.
@@ -43,7 +63,8 @@ license: MIT
 경로는 이 스킬 폴더 기준이다. 영상을 내보낸 뒤, 업로드 전에 실행한다. ffmpeg가 필요하다.
 
 ```bash
-python scripts/ff.py probe|cut|fit|loudnorm|burn|silence <in> ... --out <out>   # 편집 자체 (아래 표)
+python scripts/ff.py probe|cut|fit|loudnorm|burn|silence|thumb <in> ... --out <out>   # 편집 자체 (아래 표)
+python scripts/clip_plan.py <clips.json> --srt <원본.srt> [--min 15] [--max 60]       # 자르기 전 클립 계획
 python scripts/check_video.py <video.mp4> [--aspect 9:16] [--max-sec 60] [--target -14]
 python scripts/check_srt.py <subs.srt> --video-duration <초> [--max-cps 17] [--max-chars 18]
 python scripts/check_safe_zone.py <subs.ass> [--top 0.12] [--bottom 0.22] [--right 0.14] [--right-from 0.35]
@@ -54,6 +75,9 @@ python scripts/check_safe_zone.py <subs.srt> --res 1080x1920 --font-size 64 [--m
 |---|---|---|
 | 출력이 입력과 같은 파일, 이미 있는 파일(`--overwrite` 없이) | `ff.py` | 거부 |
 | 편집 결과의 길이·크기가 요청과 다름, 라우드니스 목표 ±1 LU 밖 | `ff.py` | FAIL |
+| 클립 길이 15~60초 밖, 원본 밖, 클립끼리 겹침, 자막 경계가 아닌 컷 | `clip_plan.py` | FAIL |
+| 훅 없음, 첫 3초에 말 없음, 썸네일이 클립 밖, 게시 글 길이·해시태그 한도 초과, 남의 영상인데 출처 없음 | `clip_plan.py` | FAIL |
+| 마지막 줄이 문장으로 끝나지 않음, 썸네일 시점 없음 | `clip_plan.py` | WARN |
 | 화면비, 프레임레이트, 길이 한도 초과, 오디오 없음 | `check_video.py` | FAIL |
 | 라우드니스가 목표 ±1 LU 밖, 트루피크 -1 dBTP 초과 | `check_video.py` | FAIL |
 | 앞뒤 0.5초 넘는 무음 | `check_video.py` | FAIL |

@@ -1,0 +1,14 @@
+{
+ "source": {"title": "블랙홀과 시간 (강연 원본)", "duration": 135.3},
+ "clips": [
+  {"id": "c1", "start": 10.0, "end": 45.0, "title": "블랙홀 시간",
+   "thumbnail": 50.0,
+   "posts": [
+    {"platform": "instagram_reels", "text": "대박 ㄷㄷ", "hashtags": ["#블랙홀", "#과학", "#우주", "#물리", "#shorts", "#fyp", "#viral", "# 인터스텔라"]}
+   ]},
+  {"id": "c2", "start": 40.0, "end": 130.0, "title": "블랙홀 시간",
+   "posts": [
+    {"platform": "youtube_shorts", "text": "풀버전", "hashtags": ["#블랙홀"]}
+   ]}
+ ]
+}

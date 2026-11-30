@@ -9,6 +9,8 @@ Checks per diagram:
   async or external calls say what happens on failure (WARN)
   every decision node ({ } rhombus) carries an ADR number, and that ADR exists with
   '문제 / 선택 / 버린 대안' (Context / Decision / Alternatives) sections; rejected options give a reason
+Delta view (%% view: delta): every box is marked added/removed/changed/moved/kept (:::added or
+  'class a,b added'), and at least one box is not 'kept' (FAIL otherwise).
 Document-wide: at least one context diagram (WARN).
 Exit 0 = pass, 1 = fail.
 """
@@ -27,6 +29,20 @@ ASYNC = re.compile(r"비동기|\basync\b|asynchronous|event|이벤트|queue|큐|
 FAILURE = re.compile(r"실패|fail|retry|재시도|fallback|대체|timeout|타임아웃|DLQ|롤백|rollback|캐시", re.I)
 EXTERNAL = re.compile(r"외부|external|third.?party|\bext\b", re.I)
 ADR_REF = re.compile(r"ADR-(\d{3,4})")
+CLS_INLINE = re.compile(r"([A-Za-z_][\w-]*)\s*(?:\{\{[^}]*\}\}|\{[^}]*\}|\[\[[^\]]*\]\]|\[\([^)]*\)\]|\(\[[^\]]*\]\)|\(\([^)]*\)\)|\[[^\]]*\]|\([^)]*\)|>[^\]]*\])?:::([\w-]+)")
+CLS_LINE = re.compile(r"(?m)^\s*class\s+([\w,\s-]+?)\s+([\w-]+)\s*;?\s*$")
+DELTA = ("added", "removed", "changed", "moved", "kept")
+
+
+def delta_marks(src):
+    marks = {}
+    body = "\n".join(l.split("%%")[0] for l in src.splitlines())
+    for m in CLS_INLINE.finditer(body):
+        marks.setdefault(m.group(1), set()).add(m.group(2))
+    for m in CLS_LINE.finditer(body):
+        for n in re.split(r"[,\s]+", m.group(1).strip()):
+            marks.setdefault(n, set()).add(m.group(2))
+    return {k: v & set(DELTA) for k, v in marks.items()}
 
 
 def diagrams(path):
@@ -158,6 +174,14 @@ def main():
                 ext = any(nodes.get(x, ("", ""))[1] == "ext" or EXTERNAL.search(nodes.get(x, ("",))[0]) for x in (a, b))
                 if (ASYNC.search(lab) or ext) and not FAILURE.search(lab):
                     warns.append(f"{where}: arrow {label} '{lab}' does not say what happens on failure")
+            if re.search(r"%%\s*view\s*:\s*delta\b", src):
+                marks = delta_marks(src)
+                boxes = [k for k, v in nodes.items() if v[1] != "decision"]
+                bare = [nodes[k][0] for k in boxes if not marks.get(k)]
+                if bare:
+                    fails.append(f"{where}: delta view: {len(bare)} box(es) not marked added/removed/changed/moved/kept: {', '.join(bare[:5])}")
+                if boxes and all(marks.get(k, set()) <= {"kept"} for k in boxes):
+                    fails.append(f"{where}: delta view but nothing is added/removed/changed/moved")
             refs = ADR_REF.findall(src)
             for node, lab in decisions:
                 if not ADR_REF.search(lab) and not re.search(rf"%%\s*adr\s*:\s*ADR-\d+\s*(?:for|→|:)?\s*{re.escape(node)}\b", src):

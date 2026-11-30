@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>diagram</title>
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+<style>
+  body { margin: 0; padding: 24px; background: #ffffff; font-family: sans-serif; }
+  svg { filter: drop-shadow(0 6px 12px rgba(0,0,0,.25)); }
+  .pulse { animation: pulse 1.2s infinite; }
+  @keyframes pulse { 50% { opacity: .4; } }
+</style>
+</head>
+<body>
+<svg viewBox="0 0 880 320" width="880">
+  <rect x="21" y="133" width="137" height="61" rx="18" fill="#7c3aed"/>
+  <text x="30" y="167" fill="#a78bfa" font-size="16">웹 애플리케이션 프론트엔드</text>
+  <rect x="251" y="133" width="137" height="61" rx="18" fill="#ec4899"/>
+  <text x="270" y="167" fill="#ffffff" font-size="16">API</text>
+  <text x="262" y="170" fill="#ffffff" font-size="16">게이트웨이</text>
+  <rect class="pulse" x="479" y="133" width="137" height="61" rx="18" fill="#f59e0b"/>
+  <text x="500" y="167" fill="#ffffff" font-size="16">작업 큐</text>
+  <rect x="699" y="133" width="137" height="61" rx="18" fill="#06b6d4"/>
+  <text x="720" y="167" fill="#e0f2fe" font-size="16">Neon DB</text>
+  <path d="M158 163 L251 163" stroke="#999"/>
+  <path d="M388 163 L479 163" stroke="#999"/>
+  <path d="M616 163 L699 163" stroke="#999"/>
+</svg>
+</body>
+</html>

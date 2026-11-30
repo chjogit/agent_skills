@@ -66,6 +66,13 @@ cues: 5, covered: 0
 → exit **0**
 
 ```console
+$ python3 scripts/clip_plan.py examples/clips/after.json --srt examples/clips/source.srt
+clips: 3, 101 s of 135 s source  result: PASS (0 fail, 0 warn)
+```
+
+→ exit **0**
+
+```console
 $ python3 scripts/ff.py selftest
 -- cut
 $ ffmpeg -hide_banner -n -i clip.mp4 -ss 0.5 -to 2.5 -c:v libx264 -crf 18 -c:a aac cut.mp4
@@ -80,6 +87,9 @@ loudness -41.81 -> -14.00 LUFS (target -14.0), true peak -7.54 dBTP
 -- burn
 $ ffmpeg -hide_banner -n -i clip.mp4 -vf "subtitles='s.srt':force_style='FontSize=56,MarginV=160,Outline=2'" -c:v libx264 -crf 18 -c:a copy cap.mp4
 out cap.mp4: 3.0 s  640x360  30.0 fps  h264/aac
+-- thumb
+$ ffmpeg -hide_banner -n -ss 1.5 -i clip.mp4 -frames:v 1 -vf scale=320:180 -q:v 2 thumb.jpg
+out thumb.jpg: 0.04 s  320x180  25.0 fps  mjpeg/None
 -- refuses to write over its input
 refused
 selftest: PASS
@@ -93,6 +103,7 @@ selftest: PASS
 - 자막 하나가 말 한 덩어리만 담는다. 줄바꿈은 쉼표나 문장 끝에서만 일어난다.
 - 플레이어 UI에 가리는 자막이 5개에서 0개가 되었다.
 - 편집은 ff.py로: 자르기·9:16 맞추기·-14 LUFS·자막 굽기를 3초 시험 영상에서 돌려 결과 길이·크기·라우드니스를 다시 잰다.
+- 긴 강연에서 쇼츠 3개를 뽑는 계획을 clip_plan.py가 자르기 전에 확인한다: 자막 경계 컷, 첫 3초 훅, 썸네일, 플랫폼별 글 한도, 출처 줄. examples/clips/before.json은 12건 FAIL이다.
 
 ### 직접 비교하기
 
@@ -104,6 +115,7 @@ python3 scripts/check_srt.py examples/before/shorts.srt --video-duration 60 --ma
 python3 scripts/check_safe_zone.py examples/before/shorts.ass
 python3 scripts/check_srt.py examples/after/shorts.srt --video-duration 60 --max-chars 18
 python3 scripts/check_safe_zone.py examples/after/shorts.ass
+python3 scripts/clip_plan.py examples/clips/after.json --srt examples/clips/source.srt
 python3 scripts/ff.py selftest
 ```
 

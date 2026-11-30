@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
 """anti-ui-slop-pro static gate: count checks + slop lint for HTML/CSS/JSX/TSX/Vue/Svelte.
 
-Usage: python ui_gate.py <file|dir> [...] [--accents 1] [--radius-max 3] [--allow-font NAME] [--job subscribe]
+Usage: python ui_gate.py <file|dir> [...] [--accents 1] [--radius-max 3] [--allow-font NAME] [--job subscribe] [--ds seed]
+
+--ds PREFIX: tokens that start with --PREFIX- belong to an installed design system (SEED: seed). Their palette is
+  not asked for OKLCH or reason comments; using its palette steps directly in components still FAILs.
 
 Count checks (the table printed last):
   accent colours <= --accents (distinct chromatic hue families, semantic state tokens excluded)
@@ -231,6 +234,8 @@ def main():
     radius_max = opt(args, "--radius-max", 3, int)
     allow_fonts = {opt(args, "--allow-font", "").lower()} - {""}
     job = opt(args, "--job", "")
+    ds = opt(args, "--ds", "").lower()  # an existing design system's token prefix (seed, montage, ...): its own
+    owned = (lambda t: not t.startswith(ds + "-")) if ds else (lambda t: True)  # palette is not ours to re-document
     if not args:
         print(__doc__); sys.exit(2)
     fails, warns = [], []
@@ -371,10 +376,11 @@ def main():
     if len(color_tokens) >= 3 and not semantic:
         warns.append("color-layers: colour tokens are one layer; define primitives (palette) and semantic roles that point to them")
     no_reason = [m.group(1) for m in re.finditer(r"--([\w-]+)\s*:\s*var\(\s*--[\w-]+\s*\)\s*[;}]([^\n]*?)(?=--[\w-]+\s*:|\n|$)", all_css_raw)
-                 if m.group(1) in semantic and "/*" not in m.group(2)]
+                 if m.group(1) in semantic and "/*" not in m.group(2) and owned(m.group(1))]
     if no_reason:
         warns.append(f"color-reason: semantic colour tokens without a one-line reason comment {no_reason[:5]}")
-    prim_defs = [m.group(2).strip() for m in re.finditer(r"--([\w-]+)\s*:\s*([^;{}]+)", all_css) if m.group(1) in color_tokens]
+    prim_defs = [m.group(2).strip() for m in re.finditer(r"--([\w-]+)\s*:\s*([^;{}]+)", all_css)
+                 if m.group(1) in color_tokens and owned(m.group(1))]
     non_ok = [v for v in prim_defs if "oklch(" not in v]
     if non_ok and len(non_ok) == len(prim_defs):
         warns.append(f"color-oklch: palette defined in hex/rgb ({len(non_ok)} tokens); use OKLCH with fixed L/C steps and rotate H")

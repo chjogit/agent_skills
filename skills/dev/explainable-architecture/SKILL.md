@@ -53,7 +53,18 @@ flowchart LR
   - **문제 상황** / **선택한 구조** / **포기한 대안과 이유**
 - 결정이 바뀌면 ADR을 고치지 않고 새 ADR을 쓰고, 예전 것에 `대체됨: ADR-0007`을 적는다.
 
-## 4. 절차
+## 4. 질문에 맞는 도면, 변경 도면, 한 파일 HTML
+
+구조도만 도면은 아니다. 읽는 사람의 질문으로 종류를 고른다(순서 → sequence, 상태 → state, 데이터 → ER, 담당 → 스윔레인).
+자세한 표와 예시는 `references/diagram-types.md`.
+
+- **그릴 가치부터**: 목록·장단점 비교·상자 하나짜리는 표나 문장으로 쓴다.
+- **변경 도면**: 마이그레이션은 전/후 두 장 대신 후 구조 한 장에 `%% view: delta`를 달고, 상자마다 `added / removed / changed / moved / kept`를 표시한다.
+- **범위 띠**: 권한·네트워크 경계는 `subgraph`로 감싸고, 띠 이름에 경계를 만드는 이유를 적는다("VPC: 관리자 VPN으로만 접근").
+- **한 파일 HTML/SVG**: 슬라이드·글에 넣을 도면은 오프라인에서 열리는 한 파일로. 제목과 설명(`<title>`, `<desc>`), 밝은·어두운 판 모두 대비 4.5:1, 강조색 하나, 그림자 없음, 4px 격자. `scripts/svg_check.py`로 검사한다.
+- **다른 형식에서 옮길 때**: draw.io·Excalidraw·PlantUML 도면은 상자와 화살표 목록을 먼저 Mermaid로 적어 `arch_lint.py`를 통과시킨 뒤 다시 그린다.
+
+## 5. 절차
 
 1. 고정할 것 / 변수로 둘 것을 적는다.
 2. context 도면 → 필요한 만큼 container 도면 → 필요한 컨테이너만 component 도면.
@@ -61,10 +72,11 @@ flowchart LR
 4. 검사한다:
    ```bash
    python scripts/arch_lint.py <설계 문서.md | 도면.mmd | 폴더> [--adr-dir docs/adr]
+   python scripts/svg_check.py <도면.html> [--offline]   # HTML/SVG로 내보냈을 때
    ```
 5. FAIL을 고치고 다시 돌린다. 보고할 때 계층별 도면, ADR 목록, 남은 WARN을 함께 적는다.
 
-## 5. 의도 이탈 제거
+## 6. 의도 이탈 제거
 
 - **받는 그대로**: 도면을 받는 사람은 Mermaid 코드가 아니라 **렌더된 그림**을 본다(GitHub README, 문서 사이트, 슬라이드). 실제로 올라갈 곳에서 렌더해, 라벨이 잘리거나 겹치지 않는지, 처음 보는 사람이 맥락 도면 하나만 보고 시스템이 무엇을 하는지 말할 수 있는지 확인한다.
 - 요청에 없던 것(실제로 없는 컴포넌트, 계획만 있는 서비스를 있는 것처럼 그린 상자, 근거 없는 대안 비교)이 보이면 `→ 없앰` 또는 `→ 명세에 추가: 이유`.
@@ -90,5 +102,25 @@ python scripts/arch_lint.py <설계 문서.md | 도면.mmd | 폴더> [--adr-dir 
 | 가리킨 ADR 파일이 없거나 '문제 / 선택 / 버린 대안' 중 빠진 칸 | FAIL |
 | 버린 대안에 이유가 없음 | WARN |
 | 문서 전체에 context 도면이 없음 | WARN |
+| `%% view: delta` 도면에서 표시 없는 상자, 또는 바뀐 상자가 하나도 없음 | FAIL |
 
 Mermaid `flowchart`/`graph`와 C4 문법(`Rel(a, b, "라벨")`)을 읽는다. 마크다운 안의 ```` ```mermaid ```` 블록과 `.mmd` 파일 모두 된다.
+
+## 검사 (svg_check.py)
+
+한 파일 HTML/SVG 도면을 Chromium으로 밝은 판과 어두운 판 두 번 렌더해 본다.
+
+```bash
+python scripts/svg_check.py <도면.html | 도면.svg> [--offline] [--grid 4]
+```
+
+| 항목 | 판정 |
+|---|---|
+| 밖에서 받는 스크립트·이미지·CSS | FAIL (웹 글꼴은 WARN, `--offline`이면 FAIL) |
+| 애니메이션에 `prefers-reduced-motion` 규칙 없음 | FAIL |
+| `<svg>`에 `role="img"`와 이름(`<title>`/aria) 없음 | FAIL, 설명(`<desc>`) 없음은 WARN |
+| 라벨 대비 4.5:1 미만 (밝은 판, 어두운 판 각각) | FAIL |
+| 라벨끼리 겹침, 라벨이 상자 밖으로 나감 | FAIL |
+| 어두운 판이 없음, 강조색 3개 이상, 그림자, 4px 격자 밖 좌표 10% 초과 | WARN |
+
+도면 고르기, 변경 도면, 범위 띠, 한 파일 HTML이라는 생각은 [diagram-design](https://github.com/cathrynlavery/diagram-design)(MIT, Cathryn Lavery)을 참고해 우리 말로 다시 썼다.

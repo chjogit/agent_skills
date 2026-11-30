@@ -44,11 +44,11 @@ Skills for coding agents, each with a checker that turns its rules into code: ru
 <details>
 <summary><b>What each checker looks for</b></summary>
 
-- **anti-ui-slop-pro**: `ui_gate.py` count checks (accent, radius scale, chrome emoji, gradients, duplicate labels, inert) + slop lint · `render.py` 1440/1024/768/390, long values, states, inert via listeners, line breaks only at sentence/comma, optical (glyph-ink) centring of buttons and badges measured from pixels. Spacing standard (`references/spacing.md`, `assets/spacing.css`): gutters, content width, section gaps, card padding/gap, button padding ratio, heading-to-body gap and input height, measured per width. Explainable colour (`references/color.md`): primitive → semantic OKLCH tokens with a reason per role, rendered WCAG contrast per state, 60/30/10 area. Bundles 50 Hallmark themes and refactoring-ui tokens
+- **anti-ui-slop-pro**: `ui_gate.py` count checks (accent, radius scale, chrome emoji, gradients, duplicate labels, inert) + slop lint · `render.py` 1440/1024/768/390, long values, states, inert via listeners, line breaks only at sentence/comma, optical (glyph-ink) centring of buttons and badges measured from pixels. Spacing standard (`references/spacing.md`, `assets/spacing.css`): gutters, content width, section gaps, card padding/gap, button padding ratio, heading-to-body gap and input height, measured per width. Explainable colour (`references/color.md`): primitive → semantic OKLCH tokens with a reason per role, rendered WCAG contrast per state, 60/30/10 area. `widgets.py` drives dialogs, menus, tooltips, toasts, carousels, sortable lists, command palettes, charts and icon buttons by keyboard, checks popups stay on screen at 1440 and 390, and runs axe-core (critical/serious = FAIL). Component library map (`references/components.md`) and SEED/Montage notes (`references/design-systems.md`, `ui_gate.py --ds`). Bundles 50 Hallmark themes and refactoring-ui tokens
 - **editorial-3d-motion-web**: `motion_lint.py` layout-property animation, durations outside the scale, reduced motion, layout reads in the frame, canvas a11y/DPR · `motion_probe.py` frame p95, CLS, scroll response, stuck reveals, reduced-motion behaviour, pause when hidden, per-theme contrast, phone density
 - **ux-intent-first**: `ux_flow.py` (browser) labels vs placeholder-only, submit name and wording, visible keyboard focus, Tab reaches submit, field count, status region, bundled consent, autocomplete, linked hints, 44px
 - **clean-code-agent**: `code_health.py` bare/catch-all swallowing, long functions, deep nesting, vague names, magic numbers (Python AST) · `code_health.py same` compares stdout and exit code before/after a refactor
-- **explainable-architecture**: `arch_lint.py` level declared, box budget, unlabelled arrows, sync/async, failure handling, decision → ADR with problem/choice/rejected options (Mermaid + C4)
+- **explainable-architecture**: `arch_lint.py` level declared, box budget, unlabelled arrows, sync/async, failure handling, decision → ADR with problem/choice/rejected options (Mermaid + C4), delta views marked added/removed/changed · `svg_check.py` single-file HTML/SVG diagrams: no external files, named and described, 4.5:1 labels in light and dark, no overlapping or spilling labels, one accent, 4px grid. Diagram-type choice, delta and containment bands in `references/diagram-types.md`
 - **safe-cleanup-of-working-files**: `cleanup.py` scan (SAFE/REVIEW), apply to `_to_delete/`, undo, .bak backup
 - **lean-context**: `trim_log.py` keeps error/traceback blocks with context, each warning type once with ×N, summary lines; reports tokens before → after
 - **domain-language**: `glossary_check.py` avoided synonyms from GLOSSARY.md in code and docs, code names that match no term, candidate terms not yet defined
@@ -61,11 +61,11 @@ Skills for coding agents, each with a checker that turns its rules into code: ru
 - **3d-intentional**: `blend_budget.py` tris, materials, textures, transforms, orphans · `blend_topology.py` n-gons/poles on deforming meshes, non-manifold, loose, applied generators, live modifier/geo-node stack (Blender or `pip install bpy`)
 - **2d-visual-system**: `svg_system.py` fill/outline mix, effective stroke weights (with transforms), colour count, gradients/filters/raster, caps/joins, radii, off-grid coordinates
 - **logo-design-studio**: `logo_gen.py` 6 parametric modes (golden ratio, isometric, negative space, monoline monogram, generative, primitive with 8 shapes), wordmark `--case` / `--width` / `--italic`, `--font` outlines text, `--on-dark`, reference tags in each SVG · `logo_check.py` transparent background, white-fill cutouts, contrast per background, opacity/gradients lost in 1-colour print, strokes under 1px at favicon size, brand colour family vs `--color` · `board_check.py` reference board (3+ linked references on style / colour / shape axes, no copied images, a differ-on axis the drafts really differ on, no draft matching one reference's shape + letter + colour; axes after [Logggos](https://www.logggos.club/))
-- **precise-editing**: `check_video.py` aspect, fps, length, LUFS, peak, silence · `check_srt.py` timing, cps, line length · `check_safe_zone.py` subtitles under the shorts player UI (.ass / .srt) · `ff.py` probe, cut, fit, two-pass loudnorm, burn subtitles, silence: prints the ffmpeg command, never overwrites the input, probes the output
+- **precise-editing**: `check_video.py` aspect, fps, length, LUFS, peak, silence · `check_srt.py` timing, cps, line length · `check_safe_zone.py` subtitles under the shorts player UI (.ass / .srt) · `ff.py` probe, cut, fit, two-pass loudnorm, burn subtitles, silence, thumbnail frame: prints the ffmpeg command, never overwrites the input, probes the output · `clip_plan.py` long video → shorts plan: 15–60 s clips on subtitle boundaries, a hook in the first 3 s, no overlaps, thumbnail inside the clip, per-platform post limits, source credit
 - **intentional-audio**: `loudness.py` LUFS, true peak, LRA, spread across files · `ducking.py` dialogue-over-music gap and ducking depth from stems
 - **audio-plugin-dsp**: `rt_lint.py` allocation, locks, I/O, throw, sleep in the audio callback (two call levels), denormals, smoothing, latency reporting · `dsp_check.py` generates test signals and analyses renders: latency vs reported, silence in/out, block-size and sample-rate invariance, bypass null and latency, zipper (automation vs steady), NaN, DC, tails, subnormals
 - **release-packaging**: `release_check.py` versions across manifests / installer / code / git tag / PE ProductVersion, changelog entry, versioned file names, SHA256SUMS, secrets / .git / dev paths / junk / LICENSE inside archives, certificate table, size growth, install-and-ask-version
-- **security-first**: `scan_secrets.py` hardcoded keys, DB URLs, tracked .env · `security_gate.py` secrets + `manage.py check --deploy` + `pip-audit` + `npm audit` · `findings_check.py` scope and authorization stated, evidence quoted near file:line, severity from likelihood × impact, confirmed findings checked by someone else
+- **security-first**: `scan_secrets.py` hardcoded keys, DB URLs, tracked .env · `security_gate.py` secrets + `manage.py check --deploy` + `pip-audit` + `npm audit` · `findings_check.py` scope and authorization stated, evidence quoted near file:line, severity from likelihood × impact, confirmed findings checked by someone else · `review_rules.py` line-level rules for Python and JS/TS (SQL and shell built from values, eval, yaml.load, pickle, TLS off, weak password hash, predictable tokens, innerHTML, unverified JWT), `--diff` for changed lines only, `--json` findings draft
 - **clear-marketing**: `lint_copy.py` hype, fake urgency, superlatives, claims, CTA count (KO/EN)
 - **seo-check**: `seo_check.py` title width, description length, one h1, lang, noindex, JSON-LD, img alt, canonical, OG, heading jumps, lead length, vague link text; folder mode adds duplicates, robots.txt, sitemap.xml, llms.txt
 - **kic-data-explore-clean**: `kic_profile.py` read-only null rates, freshness, safe SELECT (Neon)
@@ -159,6 +159,8 @@ Reviewed and excluded: onetake and anything2explainer (non-commercial), Remotion
 
 Merged into anti-ui-slop-pro v2 (with attribution in its `NOTICE.md` and `licenses/`): Taste Skill (MIT), Hallmark (MIT), refactoring-ui-skill (MIT), Impeccable's craft floor (Apache-2.0), Anthropic frontend-design (Apache-2.0). Uizze is referenced only, never bundled.
 
+Ideas rewritten in our own words, with credit in each SKILL.md: diagram-design (Cathryn Lavery, MIT) → explainable-architecture diagram types, delta views and single-file HTML/SVG checks; autoclip (MIT) → precise-editing clip plans; open-code-review (Alibaba, Apache-2.0) → security-first line rules; SEED Design (Apache-2.0) and Montage (MIT) → anti-ui-slop-pro design-system notes.
+
 </details>
 
 <details>
@@ -166,7 +168,8 @@ Merged into anti-ui-slop-pro v2 (with attribution in its `NOTICE.md` and `licens
 
 - Python 3.9+ for every script (standard library only, except below)
 - `ffmpeg` / `ffprobe` on PATH: EDIT, MUSIC
-- Python `playwright` (Chromium) and `pillow`: UI `render.py`, `motion_probe.py`, `ux_flow.py`
+- Python `playwright` (Chromium) and `pillow`: UI `render.py`, `widgets.py`, `motion_probe.py`, `ux_flow.py`, DEV `svg_check.py`
+- `axe-core` (optional, `npm install -g axe-core`): accessibility rules inside `widgets.py`
 - Blender 3.x+ or the `bpy` pip module: 3D
 - `fonttools` (optional): `logo_gen.py --font` outlines text
 - `PyYAML` (optional): YAML ladders in explainable-modeling
@@ -198,11 +201,11 @@ tools/status.py             runs every skill's after commands → badge files
 .github/workflows/skills.yml  CI: lint, router, MCP self-test, status, badges branch
 
 skills/
-├── ui/        anti-ui-slop-pro/              (ui_gate.py, render.py, references/ color·spacing·themes ×50, assets/, NOTICE.md, licenses/)
+├── ui/        anti-ui-slop-pro/              (ui_gate.py, render.py, widgets.py, references/ color·spacing·components·design-systems·themes ×50, assets/, NOTICE.md, licenses/)
 │              editorial-3d-motion-web/       (motion_lint.py, motion_probe.py, assets/starter/, references/)
 ├── ux/        ux-intent-first/               (ux_flow.py)
 ├── dev/       clean-code-agent/              (code_health.py)
-│              explainable-architecture/      (arch_lint.py, references/adr-template.md)
+│              explainable-architecture/      (arch_lint.py, svg_check.py, references/adr-template.md·diagram-types.md)
 │              safe-cleanup-of-working-files/ (cleanup.py)
 │              lean-context/                  (trim_log.py)
 │              domain-language/               (glossary_check.py)
@@ -215,11 +218,11 @@ skills/
 ├── 3d/        3d-intentional/                (blend_budget.py, blend_topology.py)
 ├── 2d/        2d-visual-system/              (svg_system.py)
 │              logo-design-studio/            (logo_gen.py, logo_check.py, board_check.py, references/reference-axes.md)
-├── edit/      precise-editing/               (check_video.py, check_srt.py, check_safe_zone.py, ff.py)
+├── edit/      precise-editing/               (check_video.py, check_srt.py, check_safe_zone.py, ff.py, clip_plan.py)
 ├── music/     intentional-audio/             (loudness.py, ducking.py)
 ├── audio/     audio-plugin-dsp/              (rt_lint.py, dsp_check.py, wavio.py)
 ├── release/   release-packaging/             (release_check.py)
-├── security/  security-first/                (scan_secrets.py, security_gate.py, findings_check.py)
+├── security/  security-first/                (scan_secrets.py, security_gate.py, findings_check.py, review_rules.py)
 ├── marketing/ clear-marketing/               (lint_copy.py)
 │              seo-check/                     (seo_check.py)
 ├── data/      kic-data-explore-clean/        (kic_profile.py)
