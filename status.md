@@ -1,4 +1,4 @@
-# Skill status (2026-11-30 10:43 UTC)
+# Skill status (2026-11-30 12:34 UTC)
 
 | skill | state | detail |
 |---|---|---|
@@ -11,6 +11,7 @@
 | clean-code-agent | on | exit 0: python3 scripts/code_health.py same "python3 examples/before/report.py examples/orders.json" "python3 examples/after/report.py examples/orders.json" |
 | domain-language | on | exit 0: python3 scripts/glossary_check.py examples/after/GLOSSARY.md examples/after |
 | explainable-architecture | on | exit 0: python3 scripts/svg_check.py examples/html/after.html |
+| js-workers-health | on | exit 0: node scripts/js_health.mjs examples/after --today 2026-11-30 |
 | lean-context | on | exit 0: python3 scripts/trim_log.py examples/pytest.log |
 | mcp-server-check | on | exit 0: python3 scripts/mcp_probe.py --call search_notes '{"query": "kiri"}' -- python3 examples/after/server.py |
 | safe-cleanup-of-working-files | on | exit 0: python3 scripts/cleanup.py scan examples/workspace --older-days 0 --out examples/cleanup-plan.json |
