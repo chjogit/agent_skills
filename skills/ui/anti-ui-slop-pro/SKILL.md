@@ -13,7 +13,7 @@ license: MIT
 
 ## 0. 시작 전에
 
-1. **기존 시스템부터 찾는다.** `DESIGN.md`·`design.md`, `:root` 토큰, Tailwind 설정, 폰트 링크, 컴포넌트 라이브러리가 있으면 그것을 **확장**한다. 새 토큰 체계를 만들지 않는다. 기존 토큰 이름을 유지하고 빠진 역할만 추가한다. SEED(당근)·Montage(원티드) 같은 사내·공개 디자인 시스템을 쓰는 곳이면 `references/design-systems.md`를 따르고 `ui_gate.py --ds <접두어>`로 그 토큰을 내 토큰과 구분한다.
+1. **기존 시스템부터 찾는다.** `DESIGN.md`·`design.md`, `:root` 토큰, Tailwind 설정, 폰트 링크, 컴포넌트 라이브러리가 있으면 그것을 **확장**한다. 새 토큰 체계를 만들지 않는다. 기존 토큰 이름을 유지하고 빠진 역할만 추가한다. SEED·Montage 같은 디자인 시스템이 있으면 `references/design-systems.md`와 `ui_gate.py --ds <접두어>`.
 2. 아무것도 없을 때만 `<skill>/assets/tokens.css`(refactoring-ui 스케일)나 고른 테마의 토큰으로 시작한다. 여백은 `<skill>/assets/spacing.css`(역할별 여백 토큰)를 같이 쓴다. 기존 여백 토큰이 있으면 그 이름에 `references/spacing.md`의 값을 옮긴다.
 3. 수정 대상이 기존 화면이면 범위 밖은 건드리지 않는다. 다시 디자인할 때도 사실·기능·문구의 진실은 그대로 둔다.
 
@@ -78,7 +78,7 @@ license: MIT
 - **모션**: `transition: all`·레이아웃 속성 애니메이션·스크롤 페이드인 금지, `prefers-reduced-motion` 대체.
 - **상태·긴 값**: loading·empty·error·success 네 상태(`data-state`), 긴 값은 390px에서 줄바꿈, `:focus-visible`, `overflow-x: clip`.
 - **작동하지 않는 것 0개**: 핸들러 없는 버튼·`href="#"` 금지.
-- **움직이는 부품은 검증된 것으로**: 대화상자, 메뉴, 툴팁, 토스트, 캐러셀, 정렬 목록, 명령 팔레트, 차트, 아이콘은 직접 짜지 않고 `references/components.md`의 라이브러리(Radix·shadcn, Floating UI, cmdk, Sonner, Embla, dnd kit, Recharts, Lucide)를 쓴다. 직접 짰든 가져왔든 `widgets.py`로 키보드와 화면 안 배치를 확인한다.
+- **움직이는 부품은 검증된 것으로**: 대화상자·메뉴·툴팁·토스트·캐러셀·차트 등은 `references/components.md`의 라이브러리로 만들고 `widgets.py`로 확인한다.
 
 ## 6. 검사 → 별도 관점 크리틱 → 고치기 (최대 3라운드)
 
@@ -94,12 +94,12 @@ python <skill>/scripts/widgets.py <index.html|URL> [--width 1440] [--axe-path ax
 |---|---|---|
 | **Floor** | 어떤 브리프로도 넘을 수 없는 바닥: 토큰 밖 색, 컴포넌트의 원시 토큰 직접 사용, 보라, 아이브로우, 대문자 라벨, 한 단어 강조, 캡션, 카드 속 카드, 가짜 근거, 상태 누락, 포커스·모션 접근성, 카운트표 6항목 | `ui_gate.py` FAIL |
 | **Reflex** | 주제와 상관없이 나오는 AI 기본값: 크림+테라코타, 블랙+애시드, 틴트 블랙, 카드 키트, 섹션 페이드업, 작은 모노 라벨, 링크 끝 화살표, 가운데 점 메타, 'WORD — 조각' 라벨, 01/02/03 | `ui_gate.py`의 `reflex-*` FAIL. 브리프가 요구하면 근거를 남기고 허용 |
-| **Finish** | 실제로 그려진 결과: 4폭, 실측 대비(상태별 포함)와 면적 비율, 줄바꿈, 글꼴 기준 가운데, 잘린 글자, 여백 표, 상태, 터치, inert, kind별 WebGL(software·tech·gaming만, 최대 4개, 모션 줄이기면 0), 자리표시 문구, Contract에 없는 주소·전화번호(`--facts`), 페이지 무게·이미지 크기·lazy·자리 확보, 섹션 좌우 가장자리와 화면당 한 섹션, 두 배 긴 헤드라인, 부품의 키보드·포커스·화면 안 배치, axe 접근성, 그리고 별도 관점 크리틱 | `render.py` + `widgets.py` + 3단계 크리틱 |
+| **Finish** | 실제로 그려진 결과: 4폭 넘침·줄바꿈·대비·면적·여백·상태·터치·inert, kind별 WebGL, 자리표시와 없는 사실(`--facts`), 페이지 무게, 부품의 키보드·배치와 axe, 그리고 별도 관점 크리틱(전체는 build-rules.md 끝) | `render.py` + `widgets.py` + 3단계 크리틱 |
 | **Intent** | 사람이 실제로 받는 결과물(페이지, 스크린샷, README 그림)이 요청과 Contract에서 벗어난 곳: 요청하지 않은 기능·문구, 중간 상태로 찍힌 그림, 잘리거나 겹친 글자 | 아래 '의도 이탈 제거' |
 
 1. **ui_gate(정적, 브라우저 없음):** Floor와 Reflex를 판정한다. 마지막 줄의 카운트표(액센트, radius 스케일, 크롬 이모지, 무이유 그라디언트, 중복 라벨, inert 컨트롤)가 모두 기준 안이어야 한다.
 2. **render(실제 브라우저):** 1440·1024·768·390에서 찍고 넘침, 줄바꿈 위치, 실측 대비와 면적 비율, 버튼 글자 세로 가운데, 잘린 글자, 여백 표, 깨진 이미지, 터치 크기, 반응 없는 컨트롤을 잰다(항목 전체는 `references/build-rules.md` 끝).
-   **widgets(실제 브라우저, 키보드):** ARIA 역할로 부품을 찾아 키보드로 조작한다. 대화상자는 열면 포커스가 안으로, Tab이 안에 갇히고, Escape로 닫히면 포커스가 돌아와야 한다. 메뉴는 화살표로 움직이고 팝업이 화면 안에 있어야 한다(390에서도). 토스트는 live 영역, 캐러셀은 이름 붙은 이전/다음 버튼과 모션 줄이기, 정렬 목록은 키보드 안내, 명령 팔레트는 입력으로 거르기, 차트는 이름과 표 대안, 아이콘 버튼은 이름. 마지막에 axe-core를 돌려 critical·serious를 FAIL로 본다(axe가 없으면 n/a). Storybook이 있으면 스토리 iframe URL마다 돌린다.
+   **widgets(키보드):** 움직이는 부품을 키보드로 조작하고 팝업 배치와 axe-core를 본다. 항목은 `references/components.md` 끝.
 3. **별도 관점 크리틱:** 만든 사람이 아닌 시선으로 본다. 서브에이전트를 쓸 수 있으면 Design Contract와 스크린샷만 주고 "출시를 거절할 이유 5개, 임팩트 순"을 받는다. 없으면 역할을 바꿔 선언하고 같은 질문에 답한다. 기준: figma.com·x.ai 수준의 전문 회사 사이트로 보이는가, 차별점이 첫 화면에서 클릭 없이 증명되는가, 템플릿 냄새가 나는가.
 4. **가장 임팩트 있는 문제만** 고친다(한 라운드에 1~3개). 다시 1~2를 돌린다. 라운드마다 "나가기 전 거울 앞에서 액세서리 하나를 뺀다": 브리프에 도움이 안 되는 장식 하나를 지운다.
 5. **3라운드에서 멈춘다.** 남은 문제는 보고서에 적는다. 거짓 PASS는 그 자체로 슬롭이다.
@@ -120,15 +120,9 @@ FAIL이 틀렸다고 판단되면 코드에서 해당 줄에 `/* ui-gate: allow 
 
 ## 7. 보고와 핸드오프
 
-- 게이트 결과(Floor·Reflex·Finish별 FAIL/WARN, 카운트표, 허용한 항목과 근거), 렌더 결과와 스크린샷 경로, 크리틱 라운드별 고친 것.
-- kind, 고른 테마 또는 custom, 팔레트(이름 붙은 hex), 서체, 차별점.
-- 의도 이탈 목록과 처리(없앰 / 명세에 추가), 새로 더한 검사.
-- 검증하지 못한 것, 대체 사진 목록(출처·라이선스)과 사용자가 채워야 할 자료 슬롯.
-
-**핸드오프 묶음**: 프로젝트 안 `DESIGN-HANDOFF.md`에 Contract·플랜, 바뀐 파일과 토큰 대응, 상태 미리보기, 재검사 명령과 결과, 열린 위험, 버린 방향을 남긴다. 항목은 `references/handoff.md`.
+- 게이트·렌더 결과(층별 FAIL/WARN, 카운트표, 허용 항목과 근거, 스크린샷 경로), 라운드별 고친 것, kind·테마·팔레트·서체·차별점, 의도 이탈 처리, 검증하지 못한 것, 대체 사진(출처·라이선스), 사용자가 채울 자료 슬롯.
+- 프로젝트 안 `DESIGN-HANDOFF.md`에 남긴다. 항목은 `references/handoff.md`.
 
 ## 출처와 라이선스
 
-이 스킬은 아래 작업의 규칙을 사용자 기준으로 다시 쓰고 합쳤다. 어느 규칙을 어디서 가져왔고 무엇을 바꿨는지는 `NOTICE.md`, 원문 라이선스는 `licenses/`.
-Taste Skill (Leonxlnx, MIT), Hallmark (Nutlope, MIT, 테마 50종 `references/themes/`), refactoring-ui-skill (s0xDk, MIT, `assets/tokens.css`), Impeccable (pbakaus, Apache-2.0), frontend-design (anthropics/skills, Apache-2.0).
-Uizze는 포함하지 않는다(약관상 재배포 불가). 따로 설치해 보는 선택 도구로만 언급한다.
+Taste Skill·Hallmark·refactoring-ui-skill(MIT), Impeccable·frontend-design(Apache-2.0)의 규칙을 다시 쓰고 합쳤다. 무엇을 어디서 가져왔는지는 `NOTICE.md`, 원문 라이선스는 `licenses/`. Uizze는 포함하지 않는다(약관상 재배포 불가).

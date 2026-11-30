@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>성수 2호점 출점 제안</title>
+<!-- 예제용 가상 회사와 가상 수치다. 근거 번호는 deck.md의 근거 노트. -->
+<style>
+  :root { --paper: #f7f6f2; --ink: #1c1c1a; --muted: #55534d; --line: #cfccc4; --accent: #0b5d4b; --accent-soft: #dcebe6; }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { height: 100%; background: #2a2a28; }
+  body { font-family: "Noto Sans CJK KR", "Noto Sans KR", "Apple SD Gothic Neo", sans-serif; color: var(--ink); word-break: keep-all; overflow: hidden; }
+  .viewport { position: fixed; inset: 0; }
+  .stage { width: 1920px; height: 1080px; position: absolute; left: 50%; top: 50%; transform-origin: center; transform: translate(-50%, -50%); }
+  .slide { position: absolute; inset: 0; background: var(--paper); padding: 112px 144px; display: none; flex-direction: column; gap: 48px; }
+  .slide.active { display: flex; }
+  h1, h2 { font-size: 60px; line-height: 1.25; font-weight: 700; max-width: 1560px; }
+  h1 { font-size: 72px; }
+  .lead { font-size: 40px; line-height: 1.5; color: var(--muted); max-width: 1400px; }
+  ul { padding-left: 1.1em; font-size: 40px; line-height: 1.55; display: grid; gap: 16px; }
+  .src { margin-top: auto; font-size: 26px; color: var(--muted); }
+  .ask { background: var(--accent-soft); border-left: 8px solid var(--accent); padding: 32px 40px; font-size: 44px; font-weight: 700; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 96px; align-items: start; }
+  .num { font-size: 120px; font-weight: 700; color: var(--accent); line-height: 1; }
+  .cap { font-size: 36px; color: var(--muted); margin-top: 16px; }
+  svg text { font-family: inherit; }
+  table { border-collapse: collapse; font-size: 36px; width: 100%; }
+  th, td { padding: 20px 24px; border-bottom: 2px solid var(--line); text-align: left; }
+  td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+  tr.win td { color: var(--accent); font-weight: 700; }
+  .tag { font-size: 28px; color: var(--muted); }
+  @media (prefers-reduced-motion: no-preference) { .slide.active { animation: in .25s ease-out; } @keyframes in { from { opacity: 0; } } }
+</style>
+</head>
+<body>
+<div class="viewport"><div class="stage" id="stage">
+
+<section class="slide active">
+  <h1>성수 2호점은 14개월 안에 투자금 4억 원을 회수한다</h1>
+  <ul>
+    <li>주말 대기로 매달 1,200명이 돌아간다</li>
+    <li>성수 상권 유동 인구는 2년 사이 30% 늘었다</li>
+  </ul>
+  <p class="ask">요청: 12월 15일 출점 예산 4억 원 승인</p>
+  <p class="src">근거: POS 대기 기록 7~9월, 서울시 생활인구, 출점 재무 모델 요약 시트</p>
+</section>
+
+<section class="slide">
+  <h2>주말 대기 때문에 매달 손님 1,200명을 놓친다</h2>
+  <svg viewBox="0 0 1632 560" width="1632" height="560" role="img" aria-label="7월 900명, 8월 1,100명, 9월 1,200명이 대기 중 돌아감">
+    <line x1="0" y1="480" x2="1632" y2="480" stroke="#cfccc4" stroke-width="2"/>
+    <rect x="160" y="180" width="240" height="300" fill="#b9b6ae"/><text x="280" y="160" font-size="40" text-anchor="middle" fill="#1c1c1a">900</text><text x="280" y="540" font-size="36" text-anchor="middle" fill="#55534d">7월</text>
+    <rect x="696" y="113" width="240" height="367" fill="#b9b6ae"/><text x="816" y="93" font-size="40" text-anchor="middle" fill="#1c1c1a">1,100</text><text x="816" y="540" font-size="36" text-anchor="middle" fill="#55534d">8월</text>
+    <rect x="1232" y="80" width="240" height="400" fill="#0b5d4b"/><text x="1352" y="60" font-size="40" font-weight="700" text-anchor="middle" fill="#0b5d4b">1,200명</text><text x="1352" y="540" font-size="36" text-anchor="middle" fill="#55534d">9월</text>
+  </svg>
+  <p class="src">근거: 1호점 POS 대기 기록, 2026년 7~9월. 대기 40분 넘는 주말이 석 달째.</p>
+</section>
+
+<section class="slide">
+  <h2>성수 유동 인구는 2년 사이 30% 늘었고 같은 가격대 카페는 두 곳뿐이다</h2>
+  <div class="cols">
+    <div><p class="num">+30%</p><p class="cap">성수1가2동 생활인구, 2024년 9월 대비 2026년 9월</p></div>
+    <div><p class="num">2곳</p><p class="cap">반경 500m, 같은 가격대 카페 (현장 조사 1회)</p></div>
+  </div>
+  <p class="src">근거: 서울시 생활인구 데이터, 현장 조사 메모 2026-10-12</p>
+</section>
+
+<section class="slide">
+  <h2>첫해 매출 6억 원이면 14개월 만에 회수한다</h2>
+  <svg viewBox="0 0 1632 520" width="1632" height="520" role="img" aria-label="투자 4억에서 월 영업이익 2,900만 원씩 14개월에 회수">
+    <line x1="0" y1="440" x2="1632" y2="440" stroke="#cfccc4" stroke-width="2"/>
+    <rect x="80" y="80" width="280" height="360" fill="#b9b6ae"/><text x="220" y="60" font-size="40" text-anchor="middle" fill="#1c1c1a">투자 4억</text>
+    <rect x="520" y="80" width="280" height="180" fill="#b9b6ae"/><text x="660" y="300" font-size="36" text-anchor="middle" fill="#1c1c1a">1~7개월 회수</text>
+    <rect x="960" y="260" width="280" height="180" fill="#0b5d4b"/><text x="1100" y="240" font-size="40" font-weight="700" text-anchor="middle" fill="#0b5d4b">8~14개월 회수</text>
+    <text x="1400" y="430" font-size="40" fill="#1c1c1a">= 0</text>
+  </svg>
+  <p class="lead">임대료가 20% 오르면 회수는 18개월로 늦어진다.</p>
+  <p class="src">근거: 출점 재무 모델 요약 시트 C4:C18 (가정에 따라 달라짐)</p>
+</section>
+
+<section class="slide">
+  <h2>1호점을 넓히는 안은 공사 중 3개월 매출을 잃어 더 늦다</h2>
+  <table>
+    <thead><tr><th>안</th><th class="n">투자</th><th class="n">공사 중 매출 손실</th><th class="n">회수</th></tr></thead>
+    <tbody>
+      <tr class="win"><td>성수 2호점</td><td class="n">4억 원</td><td class="n">없음</td><td class="n">14개월</td></tr>
+      <tr><td>1호점 확장</td><td class="n">2.5억 원</td><td class="n">3개월</td><td class="n">22개월</td></tr>
+    </tbody>
+  </table>
+  <p class="src">근거: 출점 재무 모델, 1호점 확장 공사 견적서 p.2</p>
+</section>
+
+<section class="slide">
+  <h2>12월 15일에 출점 예산 4억 원을 승인해 주십시오</h2>
+  <ul>
+    <li>승인하면 1월 계약, 4월 개점</li>
+  </ul>
+  <p class="ask">결정할 것: 성수 2호점 출점 예산 4억 원</p>
+  <p class="src">근거: 출점 일정표 4~6행</p>
+</section>
+
+<section class="slide">
+  <h2>매출 가정은 1호점 첫해 실적의 90%로 잡았다</h2>
+  <p class="tag">부록</p>
+  <table>
+    <thead><tr><th>항목</th><th class="n">1호점 첫해</th><th class="n">2호점 가정</th></tr></thead>
+    <tbody>
+      <tr><td>매출</td><td class="n">6.7억 원</td><td class="n">6억 원</td></tr>
+      <tr><td>객단가</td><td class="n">9,800원</td><td class="n">9,800원</td></tr>
+    </tbody>
+  </table>
+  <p class="src">근거: 출점 재무 모델 요약 시트</p>
+</section>
+
+</div></div>
+<script>
+  const slides = [...document.querySelectorAll('.slide')]; let i = 0;
+  const stage = document.getElementById('stage');
+  const fit = () => { const k = Math.min(innerWidth / 1920, innerHeight / 1080); stage.style.transform = `translate(-50%, -50%) scale(${k})`; };
+  const go = n => { slides[i].classList.remove('active'); i = Math.max(0, Math.min(slides.length - 1, n)); slides[i].classList.add('active'); };
+  addEventListener('resize', fit); fit();
+  addEventListener('keydown', e => { if (['ArrowRight', 'PageDown', ' '].includes(e.key)) go(i + 1); if (['ArrowLeft', 'PageUp'].includes(e.key)) go(i - 1); });
+</script>
+</body>
+</html>
