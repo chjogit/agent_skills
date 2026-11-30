@@ -1,0 +1,21 @@
+{
+ "scenario": "VocalTuner 판매 페이지 배포 전에 검색에 잘 잡히는지 봐 줘.",
+ "before": {
+  "title": "사람 눈에만 맞춘 페이지",
+  "desc": "제목은 'Home', 설명 없음, h1 두 개, 검색 차단(noindex)이 켜진 채다. 구조화 데이터는 쉼표 하나 때문에 읽히지 않는다.",
+  "show": [{"file": "examples/before/index.html", "lines": 18}],
+  "run": ["python3 scripts/seo_check.py examples/before/index.html"]
+ },
+ "after": {
+  "title": "검색 결과 한 줄에 답이 보이는 페이지",
+  "desc": "제목과 첫 문단이 '무엇이고 누구를 위한 것인지'에 답한다. 구조화 데이터는 페이지에 있는 사실(가격, 운영체제)만 적었다.",
+  "show": [{"file": "examples/after/index.html", "from": 1, "lines": 26}],
+  "run": ["python3 scripts/seo_check.py examples/after/index.html"]
+ },
+ "changes": [
+  "FAIL 7개(제목, 설명, h1 두 개, lang, noindex, JSON-LD 오류, alt)를 모두 고쳤다.",
+  "제목 'Home'(폭 4)을 무엇인지 말하는 제목(폭 47)으로 바꿨다.",
+  "첫 문단을 140자에서 59자로 줄여, 무엇이고 무엇을 바꾸지 않는지 먼저 말한다.",
+  "'여기' 링크를 'Windows용 14일 체험판 받기'로 바꿨다."
+ ]
+}

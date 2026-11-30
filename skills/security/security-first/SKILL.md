@@ -30,6 +30,7 @@ license: MIT
 3. **비밀값**: `.env.example`에 이름만 빈칸으로 남기고 값은 환경 변수로.
 4. **게이트**: 커밋·PR 전에 `scan_secrets.py`, 배포 전에 `security_gate.py`가 exit 0.
 5. **사람이 볼 것**: 입력 검증, 권한 확인, 오류 메시지는 코드로 판정할 수 없으니 직접 리뷰한다.
+6. **보안 리뷰 결과는 `findings.json`으로**: 자기 코드이거나 서면 허가가 있는 범위만 본다(`scope`, `authorization`). 발견마다 파일·줄·그 줄의 실제 코드(evidence), 가능성 × 영향으로 정한 심각도, 상태를 적는다. 확정(confirmed)은 찾은 사람이 아닌 다른 리뷰어(또는 다른 에이전트)가 재현해야 한다. 근거가 모자라면 `needs_validation`과 빠진 사실 하나를 적는다. 다른 겹이 이미 막는 빈틈은 취약점이 아니라 `hardening`(low 이하)이다. 아이디어 출처: cloudflare/security-audit-skill(MIT)의 검증 원칙, elementalsouls/Claude-BugHunter(MIT)의 허가 범위·증거 위생. 공격 기법은 이 스킬에 넣지 않는다.
 
 ## 의도 이탈 제거
 
@@ -44,6 +45,7 @@ license: MIT
 ```bash
 python scripts/scan_secrets.py <repo_dir>                       # 커밋·PR 전
 python scripts/security_gate.py <repo_dir> [--strict] [--skip secrets,django,pip,npm] [--npm-level high]   # 배포 전
+python scripts/findings_check.py <findings.json> [--root 코드 폴더]   # 보안 리뷰 결과를 넘기기 전
 ```
 
 | 항목 | 도구 | 판정 |
@@ -54,8 +56,12 @@ python scripts/security_gate.py <repo_dir> [--strict] [--skip secrets,django,pip
 | `pip-audit`이 requirements·pyproject 의존성에서 알려진 취약점을 찾음 | `security_gate.py` | FAIL |
 | `npm audit --omit=dev`가 기준 등급 이상 취약점을 찾음 | `security_gate.py` | FAIL |
 | 도구가 없어 못 돌린 검사 | `security_gate.py` | SKIP(WARN), `--strict`면 FAIL |
+| 범위·허가 없음, 없는 파일·줄, 그 줄 근처에 없는 evidence | `findings_check.py` | FAIL |
+| 가능성 × 영향과 맞지 않는 심각도, low보다 높은 hardening, 찾은 사람이 스스로 확정 | `findings_check.py` | FAIL |
+| 빠진 사실 없는 needs_validation, 고칠 방법 없는 confirmed, 같은 자리 중복 | `findings_check.py` | WARN |
 
 - 출력은 비밀값을 가려서 보여 준다.
 - `check --deploy`는 배포와 같은 환경 변수(`DJANGO_SETTINGS_MODULE`, `DJANGO_SECRET_KEY` 등)를 넣고 돌린다. 개발 설정으로 돌리면 개발 설정을 검사한다.
 - `pip-audit`·`npm audit`은 취약점 DB를 인터넷에서 받는다. 결과는 그날의 DB 기준이다.
+- `examples/review/views.py`에는 리뷰 예제용으로 일부러 넣은 SQL 인젝션이 있다.
 - `examples/before/settings.py`에는 일부러 넣은 가짜 비밀값이 있어 저장소 전체 검사에 걸린다(예제용).

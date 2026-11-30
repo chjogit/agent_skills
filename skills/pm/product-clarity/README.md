@@ -34,11 +34,21 @@ result: FAIL (4 fail, 1 warn)
 
 성공 지표 하나, 하는 것 두 개, 이번에 하지 않는 것 목록, 구현 전에 정한 완료 조건.
 
-예제: [`examples/after/spec.md`](examples/after/spec.md)
+예제: [`examples/after/spec.md`](examples/after/spec.md), [`examples/after/tickets.md`](examples/after/tickets.md)
 
 ```console
 $ python3 scripts/spec_lint.py examples/after/spec.md
 sections: metric, scope, nongoals, accept  scope items: 2  non-goals: 1  acceptance: 3
+result: PASS (0 fail, 0 warn)
+```
+
+→ exit **0**
+
+```console
+$ python3 scripts/tickets_check.py examples/after/spec.md examples/after/tickets.md
+tickets 3, spec conditions 3, covered 3
+  step 1 (start now): T1 구매 메일로 키 조회 (API + 화면 한 줄)
+  step 2: T2 구매 기록 없음 안내, T3 PC 해제
 result: PASS (0 fail, 0 warn)
 ```
 
@@ -50,6 +60,7 @@ result: PASS (0 fail, 0 warn)
 - 성공을 숫자 하나(인증 문의 주 12건 → 4건 이하)로 판단한다.
 - 빠진 기능 다섯 가지는 '하지 않는 것'에 적어, 범위가 다시 늘어나는 것을 막는다.
 - 완료 조건 3개가 모두 테스트 경로나 화면 문구로 확인된다. '최대한 빨리, 완성도 높게'는 사라졌다.
+- 완료 조건 3개를 티켓 3개로 나눴다. T1을 먼저, T2와 T3은 그 뒤에 함께 할 수 있다.
 
 ### 직접 비교하기
 
@@ -59,6 +70,7 @@ result: PASS (0 fail, 0 warn)
 cd skills/pm/product-clarity
 python3 scripts/spec_lint.py examples/before/spec.md
 python3 scripts/spec_lint.py examples/after/spec.md
+python3 scripts/tickets_check.py examples/after/spec.md examples/after/tickets.md
 ```
 
 ## 설치

@@ -1,0 +1,130 @@
+[
+ [
+  "로고 시안 뽑아줘",
+  "logo-design-studio"
+ ],
+ [
+  "자막 싱크 맞는지 확인해줘",
+  "precise-editing"
+ ],
+ [
+  "배포 전에 보안 검사",
+  "security-first"
+ ],
+ [
+  "작업 폴더 정리해줘",
+  "safe-cleanup-of-working-files"
+ ],
+ [
+  "테스트가 가끔 실패해",
+  "robust-testing"
+ ],
+ [
+  "블렌더 모델 폴리곤 줄여줘",
+  "3d-intentional"
+ ],
+ [
+  "release build installer",
+  "release-packaging"
+ ],
+ [
+  "판매 페이지 카피 다듬어줘",
+  "clear-marketing"
+ ],
+ [
+  "랜딩 페이지 UI 만들어줘",
+  "anti-ui-slop-pro"
+ ],
+ [
+  "스크롤 3D 포트폴리오 사이트",
+  "editorial-3d-motion-web"
+ ],
+ [
+  "가사 영상 만들어줘",
+  "kinetic-typo-engine"
+ ],
+ [
+  "작업 이어서 해줘",
+  "task-contract-and-progress"
+ ],
+ [
+  "kic 결측치 확인",
+  "kic-data-explore-clean"
+ ],
+ [
+  "음원 라우드니스 맞춰줘",
+  "intentional-audio"
+ ],
+ [
+  "VST 플러그인 오디오 스레드 검사",
+  "audio-plugin-dsp"
+ ],
+ [
+  "아이콘 세트 그려줘",
+  "2d-visual-system"
+ ],
+ [
+  "아키텍처 구조도 그려줘",
+  "explainable-architecture"
+ ],
+ [
+  "회원가입 폼 흐름 설계",
+  "ux-intent-first"
+ ],
+ [
+  "새 기능 요구사항 정리",
+  "product-clarity"
+ ],
+ [
+  "이 함수 리팩터링해줘",
+  "clean-code-agent"
+ ],
+ [
+  "분류 모델 골라줘",
+  "explainable-modeling"
+ ],
+ [
+  "완료 보고 전에 검증",
+  "independent-verification"
+ ],
+ [
+  "판매 페이지 SEO 점검해줘",
+  "seo-check"
+ ],
+ [
+  "MCP 서버 붙여도 되는지 봐줘",
+  "mcp-server-check"
+ ],
+ [
+  "최근 30일 동향 조사해서 출처 달아줘",
+  "source-research"
+ ],
+ [
+  "테스트 로그가 너무 길어 토큰 아껴줘",
+  "lean-context"
+ ],
+ [
+  "용어집 만들고 같은 말로 통일해줘",
+  "domain-language"
+ ],
+ [
+  "옵시디언 노트 링크 정리해줘",
+  "knowledge-vault"
+ ],
+ [
+  "기획서를 티켓으로 쪼개줘",
+  "product-clarity"
+ ],
+ [
+  "보안 리뷰 결과 검증해줘",
+  "security-first"
+ ],
+ [
+  "ffmpeg로 세로 영상 만들어줘",
+  "precise-editing"
+ ],
+ [
+  "날씨 알려줘",
+  null
+ ]
+]

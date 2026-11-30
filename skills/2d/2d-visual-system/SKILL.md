@@ -53,4 +53,4 @@ python scripts/svg_system.py <icons.svg | 폴더> [--max-colors 2] [--allow-grad
 | 그라데이션, 필터, 래스터 이미지 | FAIL (`--allow-gradient`로 허용) |
 | 끝·이음 모양이 다름, 모서리 반경 여러 개, 격자 밖 좌표 20% 초과, 파일마다 다른 viewBox, 아이콘 안의 글자 | WARN |
 
-웹에 넣은 뒤의 색 개수와 대비는 `anti-ui-slop-pro`의 `ui_gate.py`, `render.py`가 이어서 본다.
+브랜드 로고(마크 하나, 배경별 판, 파비콘)는 `logo-design-studio`가 맡는다. 웹에 넣은 뒤의 색 개수와 대비는 `anti-ui-slop-pro`의 `ui_gate.py`, `render.py`가 이어서 본다.

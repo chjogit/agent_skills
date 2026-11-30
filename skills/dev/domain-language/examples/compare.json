@@ -1,0 +1,20 @@
+{
+ "scenario": "VocalTuner 라이선스 안내문과 코드를 정리해 줘. 사용자들이 '등록'이랑 '인증'이 다른 건지 물어봐.",
+ "before": {
+  "title": "한 가지 일을 다섯 가지 말로",
+  "desc": "안내문과 코드가 같은 일을 인증, 등록, 라이선스 등록, register로 부르고, 자리는 슬롯·slot, 빼는 일은 로그아웃·반납·삭제로 부른다.",
+  "show": [{"file": "examples/before/README.md"}, {"file": "examples/before/src/license.py"}],
+  "run": ["python3 scripts/glossary_check.py examples/before/GLOSSARY.md examples/before"]
+ },
+ "after": {
+  "title": "용어 셋, 어디서나 같은 말",
+  "desc": "활성화·해제·좌석 세 용어로 안내문, 오류 문구, 함수 이름을 맞췄다. 사용자는 이제 두 가지 일이 있는지 묻지 않아도 된다.",
+  "show": [{"file": "examples/after/GLOSSARY.md"}, {"file": "examples/after/README.md"}, {"file": "examples/after/src/license.py"}],
+  "run": ["python3 scripts/glossary_check.py examples/after/GLOSSARY.md examples/after"]
+ },
+ "changes": [
+  "피할 말 16곳(안내문 6, 코드 10)을 용어 세 개로 바꿨다.",
+  "함수 이름이 register_pc·remove_pc에서 activate·deactivate로, MAX_SLOTS가 SEATS로 바뀌었다.",
+  "용어집의 세 용어가 모두 안내문과 코드에서 쓰인다."
+ ]
+}

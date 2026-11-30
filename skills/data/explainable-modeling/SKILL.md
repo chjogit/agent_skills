@@ -70,6 +70,13 @@ CSV도 된다: `contrib_<변수>` 열을 기여도로, `base_value`·`prediction
 
 ## 검사
 
+경로는 이 스킬 폴더 기준이다.
+
+```bash
+python scripts/model_ladder.py ladder.json
+python scripts/check_explain.py predictions.jsonl [--min-features 1] [--tol 0.01]
+```
+
 | 항목 | 도구 | 판정 |
 |---|---|---|
 | 0단계가 규칙·선형이 아님 | `model_ladder.py` | FAIL |

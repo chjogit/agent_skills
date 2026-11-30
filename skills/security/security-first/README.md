@@ -41,10 +41,19 @@ secrets: 0
 
 → exit **0**
 
+```console
+$ python3 scripts/findings_check.py examples/review/findings.json
+findings 3  confirmed 1  hardening 1  needs_validation 1
+result: PASS (0 fail, 0 warn)
+```
+
+→ exit **0**
+
 ### 달라진 점
 
 - 코드에 박힌 비밀값 4건에서 0건으로 줄었다.
 - 출력은 값을 가려서 보여 준다. 검사 기록에도 비밀이 새지 않는다.
+- 보안 리뷰 결과 3건이 모두 실제 코드 줄을 가리키고, 심각도가 가능성 × 영향 표와 맞으며, 확정 1건은 다른 리뷰어가 재현했다.
 
 ### 직접 비교하기
 
@@ -54,6 +63,7 @@ secrets: 0
 cd skills/security/security-first
 python3 scripts/scan_secrets.py examples/before
 python3 scripts/scan_secrets.py examples/after
+python3 scripts/findings_check.py examples/review/findings.json
 ```
 
 ## 설치

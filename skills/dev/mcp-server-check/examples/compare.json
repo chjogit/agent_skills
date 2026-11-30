@@ -1,0 +1,20 @@
+{
+ "scenario": "노트 검색 MCP 서버를 만들었어. Claude에 붙여도 되는지 봐 줘.",
+ "before": {
+  "title": "사람이 터미널에서 돌려 보기만 한 서버",
+  "desc": "시작할 때 stdout에 로그를 찍고, 도구 이름에 공백이 있고, 모르는 요청에는 답하지 않는다. 없는 노트를 부르면 예외로 죽는다.",
+  "show": [{"file": "examples/before/server.py", "from": 4, "lines": 22}],
+  "run": ["python3 scripts/mcp_probe.py --timeout 2 -- python3 examples/before/server.py"]
+ },
+ "after": {
+  "title": "모델이 고르고 실패해도 이어지는 서버",
+  "desc": "로그는 stderr로, 도구마다 무엇을 돌려주는지 설명과 입력 스키마, 실패는 isError로 답한다. 대표 호출 하나의 크기와 속도도 잰다.",
+  "show": [{"file": "examples/after/server.py", "from": 6, "lines": 22}],
+  "run": ["python3 scripts/mcp_probe.py --call search_notes '{\"query\": \"kiri\"}' -- python3 examples/after/server.py"]
+ },
+ "changes": [
+  "FAIL 9개가 0개로: stdout 로그, 이름 형식, 스키마, 설명, 오류 응답, 서버 종료를 고쳤다.",
+  "도구 목록은 약 120토큰, 대표 호출 답은 약 16토큰이다.",
+  "없는 도구를 불러도 서버가 죽지 않고 isError로 답한다."
+ ]
+}

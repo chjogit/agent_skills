@@ -1,0 +1,19 @@
+{
+ "scope": "examples/review/views.py, license lookup and PC release endpoints",
+ "authorization": "own repo (VocalTuner), defensive review before release",
+ "findings": [
+  {"id": "F1", "title": "SQL injection in license lookup", "file": "views.py", "line": 8,
+   "evidence": "cur.execute(f\"SELECT key FROM licenses WHERE email = '{email}'\")",
+   "likelihood": "high", "impact": "high", "severity": "critical", "status": "confirmed",
+   "found_by": "reviewer-a", "validated_by": "reviewer-b",
+   "fix": "cur.execute(\"SELECT key FROM licenses WHERE email = %s\", [email])"},
+  {"id": "F2", "title": "License key returned to anyone who knows an email", "file": "views.py", "line": 10,
+   "evidence": "return JsonResponse({\"key\": row[0] if row else None})",
+   "likelihood": "medium", "impact": "high", "severity": "high", "status": "needs_validation",
+   "found_by": "reviewer-a", "unresolved": "whether the lookup page sends the key by email or shows it on screen"},
+  {"id": "F3", "title": "release_pc has no view-level login check", "file": "views.py", "line": 14,
+   "evidence": "# login_required is applied in urls.py",
+   "likelihood": "low", "impact": "medium", "severity": "low", "status": "hardening",
+   "found_by": "reviewer-a", "fix": "also decorate the view with @login_required"}
+ ]
+}

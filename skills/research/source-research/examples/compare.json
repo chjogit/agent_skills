@@ -1,0 +1,20 @@
+{
+ "scenario": "요즘 많이 쓰는 에이전트 스킬이 뭔지 조사해서 메모로 남겨 줘.",
+ "before": {
+  "title": "기억에서 꺼낸 숫자",
+  "desc": "숫자는 그럴듯하지만 어디서 왔는지 없다. '전문가들은', '알려져 있다'로 근거를 대신했다.",
+  "show": [{"file": "examples/before/note.md"}],
+  "run": ["python3 scripts/sources_check.py examples/before/note.md"]
+ },
+ "after": {
+  "title": "숫자마다 다시 열어 볼 수 있는 메모",
+  "desc": "주장마다 [n], 출처마다 URL과 날짜. 출처 없는 전망은 쓰지 않는다고 적었다. 60일 기간 안의 출처만 썼다.",
+  "show": [{"file": "examples/after/note.md"}],
+  "run": ["python3 scripts/sources_check.py examples/after/note.md --window 60 --today 2026-11-29"]
+ },
+ "changes": [
+  "출처 없는 숫자 4개가 0개로 줄었다. 숫자는 출처에 적힌 값(442,000회, 686.9K)으로 바꿨다.",
+  "'전문가들은 … 볼 것'이라는 전망은 출처가 없어 뺐다.",
+  "출처 3개, 사이트 3곳, 모두 기준일로부터 60일 안이다."
+ ]
+}

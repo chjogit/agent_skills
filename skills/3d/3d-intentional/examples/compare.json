@@ -9,7 +9,8 @@
    }
   ],
   "run": [
-   "python3 scripts/blend_topology.py examples/before.blend"
+   "python3 scripts/blend_topology.py examples/before.blend",
+   "python3 scripts/blend_budget.py examples/before.blend -- --max-tris 20000"
   ]
  },
  "after": {
@@ -21,13 +22,15 @@
    }
   ],
   "run": [
-   "python3 scripts/blend_topology.py examples/after.blend"
+   "python3 scripts/blend_topology.py examples/after.blend",
+   "python3 scripts/blend_budget.py examples/after.blend -- --max-tris 20000"
   ]
  },
  "changes": [
   "변형 메쉬의 n-각형 2개와 비다양체 엣지 1개가 없어졌다.",
   "바닥의 원본 면 수가 25,600에서 100으로 줄었다. 디테일은 모디파이어 값 하나로 바꾼다.",
-  "살아 있는 모디파이어 스택이 1개에서 3개로 늘었다. 고칠 때 처음부터 다시 만들지 않는다."
+  "살아 있는 모디파이어 스택이 1개에서 3개로 늘었다. 고칠 때 처음부터 다시 만들지 않는다.",
+  "웹용 예산(삼각형 2만 개) 안에 든다: 51,263개에서 3,452개로 줄었다."
  ],
  "drop": "Read blend|Blender quit|EGL|^Info:"
 }

@@ -65,11 +65,34 @@ cues: 5, covered: 0
 
 → exit **0**
 
+```console
+$ python3 scripts/ff.py selftest
+-- cut
+$ ffmpeg -hide_banner -n -i clip.mp4 -ss 0.5 -to 2.5 -c:v libx264 -crf 18 -c:a aac cut.mp4
+out cut.mp4: 2.0 s  640x360  30.0 fps  h264/aac
+-- fit
+$ ffmpeg -hide_banner -n -i clip.mp4 -filter_complex 'split[a][b];[a]scale=360:640:force_original_aspect_ratio=increase,crop=360:640,boxblur=20[bg];[b]scale=360:640:force_original_aspect_ratio=decrease[fg];[bg][fg]overlay=(W-w)/2:(H-h)/2,setsar=1' -c:v libx264 -crf 18 -c:a copy v.mp4
+out v.mp4: 3.0 s  360x640  30.0 fps  h264/aac
+-- loudnorm
+$ ffmpeg -hide_banner -n -i clip.mp4 -c:v copy -af loudnorm=I=-14.0:TP=-1.0:LRA=11:measured_I=-41.81:measured_TP=-37.27:measured_LRA=0.10:measured_thresh=-51.81:offset=0.00:linear=true -ar 48000 -c:a aac loud.mp4
+out loud.mp4: 3.01 s  640x360  30.0 fps  h264/aac
+loudness -41.81 -> -14.00 LUFS (target -14.0), true peak -7.54 dBTP
+-- burn
+$ ffmpeg -hide_banner -n -i clip.mp4 -vf "subtitles='s.srt':force_style='FontSize=56,MarginV=160,Outline=2'" -c:v libx264 -crf 18 -c:a copy cap.mp4
+out cap.mp4: 3.0 s  640x360  30.0 fps  h264/aac
+-- refuses to write over its input
+refused
+selftest: PASS
+```
+
+→ exit **0**
+
 ### 달라진 점
 
 - 오류 5건(겹침, 너무 짧음, 줄 길이, 영상 밖)에서 0건이 되었다.
 - 자막 하나가 말 한 덩어리만 담는다. 줄바꿈은 쉼표나 문장 끝에서만 일어난다.
 - 플레이어 UI에 가리는 자막이 5개에서 0개가 되었다.
+- 편집은 ff.py로: 자르기·9:16 맞추기·-14 LUFS·자막 굽기를 3초 시험 영상에서 돌려 결과 길이·크기·라우드니스를 다시 잰다.
 
 ### 직접 비교하기
 
@@ -81,6 +104,7 @@ python3 scripts/check_srt.py examples/before/shorts.srt --video-duration 60 --ma
 python3 scripts/check_safe_zone.py examples/before/shorts.ass
 python3 scripts/check_srt.py examples/after/shorts.srt --video-duration 60 --max-chars 18
 python3 scripts/check_safe_zone.py examples/after/shorts.ass
+python3 scripts/ff.py selftest
 ```
 
 ## 설치

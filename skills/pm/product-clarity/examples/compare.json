@@ -19,16 +19,22 @@
    {
     "file": "examples/after/spec.md",
     "lines": 20
+   },
+   {
+    "file": "examples/after/tickets.md",
+    "lines": 10
    }
   ],
   "run": [
-   "python3 scripts/spec_lint.py examples/after/spec.md"
+   "python3 scripts/spec_lint.py examples/after/spec.md",
+   "python3 scripts/tickets_check.py examples/after/spec.md examples/after/tickets.md"
   ]
  },
  "changes": [
   "범위를 '대시보드 전체'에서 '라이선스 조회와 PC 해제' 두 가지로 줄였다.",
   "성공을 숫자 하나(인증 문의 주 12건 → 4건 이하)로 판단한다.",
   "빠진 기능 다섯 가지는 '하지 않는 것'에 적어, 범위가 다시 늘어나는 것을 막는다.",
-  "완료 조건 3개가 모두 테스트 경로나 화면 문구로 확인된다. '최대한 빨리, 완성도 높게'는 사라졌다."
+  "완료 조건 3개가 모두 테스트 경로나 화면 문구로 확인된다. '최대한 빨리, 완성도 높게'는 사라졌다.",
+  "완료 조건 3개를 티켓 3개로 나눴다. T1을 먼저, T2와 T3은 그 뒤에 함께 할 수 있다."
  ]
 }
